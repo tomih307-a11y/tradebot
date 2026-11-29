@@ -187,6 +187,8 @@ def work(s):
         return None
     sg = 1 if long_ else -1
     e = m["open"][i0] * (1 + sg * SLIP / 100)
+    if abs(e / s["entry"] - 1) > 0.20:
+        return None  # posted price far from the market (typo / wrong ticker)
     stop_rel, tp_rel = s["stop"] / s["entry"] - 1, [t / s["entry"] - 1 for t in s["tps"]]
     # signal outcomes use absolute posted levels, as in channel_eval
     base = {}
