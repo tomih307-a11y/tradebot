@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Scan
-        run: pip install -q numpy && python3 sama_backtest.py 2>&1 | tee scan.txt | tail -80
+        run: pip install -q numpy && python3 dip_search.py 2>&1 | tee scan.txt | tail -60
       - name: Publish
         if: always()
         run: |
