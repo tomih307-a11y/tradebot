@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test
-        run: pip install -q numpy && python3 sama_verify.py 2>&1 | tee ml.txt | tail -80
+        run: pip install -q numpy scikit-learn joblib && python3 sama_trail_search.py 2>&1 | tee ml.txt | tail -90
       - name: Publish
         if: always()
         run: |
