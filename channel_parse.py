@@ -16,19 +16,49 @@ def flat(m):
     return t.translate(AR)
 
 
+def nums(x):
+    return [float(v) for v in re.findall(r"[0-9]+(?:\.[0-9]+)?", x.replace(",", ""))]
+
+
+def _clean(x):
+    x = re.sub(r"[0-9]+(?:\.[0-9]+)?\s*(?:دقيقة|دقائق|ساعة|ساعات|ساعه|يوم|%|[MmHhDd]\b)", " ", x)
+    x = re.sub(r"\(.*?\)", " ", x)
+    return x
+
+
+def _section(t, key, stops):
+    m = re.search(key, t)
+    if not m:
+        return None
+    seg = t[m.end(): m.end() + 200]
+    cut = len(seg)
+    for st in stops:
+        k = seg.find(st)
+        if 0 <= k < cut:
+            cut = k
+    return seg[:cut]
+
+
 def parse_signal(t):
-    coin = re.search(r"العملة:\s*([A-Z0-9]+)\s*/\s*USDT", t) or re.search(r"🔥\s*([A-Z0-9]+)\s*\|\s*LONG", t)
+    """All formats seen: coin from 'العملة: X / USDT' | 'XUSDT' | '🔥 X | LONG'; entry single or range; stop after 'وقف الخسارة|الوقف|SL' ('إغلاق أسفل X', 'كسر X', 'إغلاق 15 دقيقة تحت X'); TP1..TPn."""
+    coin = re.search(r"العملة\s*:?\s*\$?([A-Z0-9]{2,15}?)(?:\s*/\s*USDT|USDT)?\b", t) or re.search(r"🔥\s*([A-Z0-9]+)\s*\|\s*(?:LONG|SHORT)", t)
     if not coin:
         return None
-    entry = re.search(r"(?:منطقة الدخول|الدخول)\s*:?\s*" + NUM, t)
-    stop = re.search(r"(?:وقف الخسارة|الوقف)\s*:?\s*" + NUM, t)
+    es = _section(t, r"(?:منطقة الدخول|سعر الدخول|الدخول)", ["⛔", "🛑", "وقف", "ــ", "⸻", "🎯", "الأهداف", "⚙"])
+    ss = _section(t, r"(?:وقف الخسارة|الوقف|\bSL\b)", ["ــ", "⸻", "🎯", "TP1", "الأهداف", "أهداف", "⏱", "📌", "—"])
     tps = [float(x) for x in re.findall(r"TP\d\s*[:—-]\s*" + NUM, t)]
-    if not (entry and stop and tps):
+    if es is None or ss is None or not tps:
         return None
+    ev, sv = nums(_clean(es)), nums(_clean(ss))
+    if not ev or not sv:
+        return None
+    entry = sum(ev[:2]) / 2 if len(ev) >= 2 and abs(ev[0] - ev[1]) / max(ev[0], 1e-12) < 0.1 else ev[0]
+    head = re.split(r"الأهداف|أهداف|TP1", t)[0]
+    short = bool(re.search(r"SHORT|شورت", head))
     lev = re.search(r"الرافعة:\s*(\d+)\s*[Xx]", t)
     tf = re.search(r"الفريم:\s*([0-9]+\s*[MmHh])", t)
-    return {"coin": coin.group(1), "direction": "SHORT" if "SHORT" in t or "🔴" in t.split("الاتجاه")[-1][:12] else "LONG", "entry": float(entry.group(1)), "stop": float(stop.group(1)),
-            "tps": tps, "leverage": int(lev.group(1)) if lev else None, "tf": tf.group(1).replace(" ", "") if tf else None,
+    return {"coin": coin.group(1), "direction": "SHORT" if short else "LONG", "entry": entry, "entry_range": ev[:2], "stop": sv[0], "tps": tps, "leverage": int(lev.group(1)) if lev else None,
+            "tf": tf.group(1).replace(" ", "") if tf else None,
             "market": "futures" if ("فيوتشرز" in t and "سبوت" not in t) else ("spot" if "سبوت" in t and "فيوتشرز" not in t else "both" if "سبوت" in t else None)}
 
 
@@ -41,7 +71,7 @@ def main(path, out="signals.json"):
         t = flat(m)
         s = parse_signal(t)
         if s:
-            s.update(id=m["id"], date=m["date"], text=t[:300], events=[])
+            s.update(id=m["id"], date=m["date"], ts=int(m.get("date_unixtime", 0)), text=t[:300], events=[])
             sigs.append(s); by_id[m["id"]] = s
     ev_re = [("tp", r"تحقق الهدف|تم الهدف|TP\d\s*—"), ("partial", r"إغلاق جزئي"), ("stop", r"إغلاق على وقف|ضرب وقف|🛑 إغلاق|🏁 إغلاق الصفقة"), ("done", r"ختام الأهداف")]
     for m in msgs:
