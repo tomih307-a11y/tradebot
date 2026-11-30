@@ -86,9 +86,10 @@ def scan(info):
         i = n - 1
         ext20 = (price / M[20][i] - 1) * 100
         stop0 = float(L[i - 9:i + 1].min() * 0.997)
+        stop1 = max(stop0, float(M[10][i]) * 0.985)      # types 1 and 3: tied to the MA10 exit rule so the stop is never absurdly far
         high10 = float(H[-120:].max())
         if ratio >= 5 and v24 >= 3e6 and -5 <= chg <= 40 and price > M[20][i] and ext20 <= 60:
-            out.append({"type": 1, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "ext20": ext20, "ma10": float(M[10][i]), "stop": stop0, "high10": high10})
+            out.append({"type": 1, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "ext20": ext20, "ma10": float(M[10][i]), "stop": stop1, "high10": high10})
         for back in (0, 1):
             j = n - 1 - back
             if C[j] > top[j] and C[j - 1] <= top[j - 1] and M[5][j] > M[10][j] and (spread[j - 20:j] <= 3).sum() >= 10 and v24 >= 1e6:
@@ -99,7 +100,7 @@ def scan(info):
     if chg >= 50 and ratio >= 10:
         r3 = {"type": 3, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund}
         if len(m["time"]) >= 90:
-            r3["stop"] = float(m["low"][-10:].min() * 0.997); r3["high10"] = float(m["high"][-120:].max())
+            r3["stop"] = max(float(m["low"][-10:].min() * 0.997), float(M[10][-1]) * 0.985); r3["high10"] = float(m["high"][-120:].max())
         out.append(r3)
     return out
 
@@ -153,14 +154,15 @@ for a in sorted(found, key=lambda a: (a["type"], -a["ratio"])):
     key = f"{a['sym']}#{a['type']}"
     if now - STATE["last"].get(key, 0) < COOL[a["type"]]:
         prev = next((r for r in reversed(STATE["alerts"]) if r["sym"] == a["sym"] and r["type"] == a["type"]), None)
-        if prev is not None and "stop" not in prev and a.get("stop") and a["stop"] < prev["price"]:
-            prev["stop"] = a["stop"]; prev["high10"] = a.get("high10")
+        if prev is not None and prev.get("stopv") != 2 and a.get("stop") and a["stop"] < prev["price"] and "ev24" not in prev:
+            risk = prev["price"] - a["stop"]
+            prev.update({"stop": a["stop"], "high10": a.get("high10"), "entry": prev["price"], "t1": prev["price"] + risk, "t2": prev["price"] + 2 * risk, "t3": prev["price"] + 3 * risk, "stopv": 2})
         continue
     STATE["last"][key] = now
     rec = dict(a, ts=now, sent=False)
     lv0 = levels(a)
     if lv0:
-        rec.update({"entry": lv0["entry"], "t1": lv0["t1"], "t2": lv0["t2"], "t3": lv0["t3"]})
+        rec.update({"entry": lv0["entry"], "t1": lv0["t1"], "t2": lv0["t2"], "t3": lv0["t3"], "stopv": 2})
     rec["sent"] = send(fmt(a))
     STATE["alerts"].append(rec); new.append(a)
 # ---------------- evaluation of old alerts
