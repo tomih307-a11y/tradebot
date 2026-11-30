@@ -85,7 +85,7 @@ def work(sym):
     for tfname, (itv, step, hold) in TFS.items():
         m = fetch(sym, itv, step)
         n = len(m["time"])
-        if n < 150:
+        if n < 60 + hold + 40:
             continue
         T, O, H, L, C = (m[k] for k in ("time", "open", "high", "low", "close"))
         A = atr(H, L, C)
