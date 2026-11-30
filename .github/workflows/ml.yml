@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test
-        run: pip install -q numpy && python3 ma_squeeze.py 2>&1 | tee ml.txt | tail -90
+        run: pip install -q numpy && python3 ma_watch.py 2>&1 | tee ml.txt | tail -90
       - name: Publish
         if: always()
         run: |
