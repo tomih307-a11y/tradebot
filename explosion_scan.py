@@ -1,0 +1,176 @@
+"""EVAA-like scanner + alert sender (runs on GitHub Actions every ~30 min). All thresholds come from the EVAA study.
+Types (liquid MEXC USDT futures, 24h turnover >= $1M, crypto only):
+ 1 'تسارع حجم مبكر'  : 24h turnover >= 5x the median daily turnover of days 10-40 ago, >= $3M, 24h change -5%..+40%, price above 2H MA20 and <= 60% above it.
+ 2 'اختراق انضغاط'   : the user's circle rule on 2H (SMA 5/10/20/30/60 squeezed <= 3% on >= 10 of the 20 bars, first close above all, MA5 > MA10).
+ 3 'انفجار جارٍ'      : 24h change >= +50% and turnover >= 10x baseline (late; information only).
+Each alert is logged with its price; after 24h/72h the scanner records what happened (return, run-up, drawdown) and prints its own track record.
+Telegram: set repo secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID; without them it only writes alerts.txt. State: alerts.json (restored from the alerts-results branch)."""
+import json
+import os
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+import numpy as np
+import scanner as S
+
+now = int(time.time())
+ETF = {"SOXL", "SOXS", "MUU", "MVLL", "DRAM", "SKHY", "QQQ", "SPY", "NVIDIA", "US30", "TESLA", "BITO", "SPCX"}
+STABLE = {"USDC", "DAI", "TUSD", "BUSD", "USDP", "FDUSD", "USDD", "GUSD", "PYUSD", "EURC", "USDE", "USD1", "FRAX"}
+PER = (5, 10, 20, 30, 60)
+u3 = lambda x: (datetime.fromtimestamp(x, timezone.utc) + timedelta(hours=3)).strftime("%d %H:%M")
+STATE = json.load(open("alerts.json")) if os.path.exists("alerts.json") else {"alerts": [], "last": {}}
+TOKEN, CHAT = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+COOL = {1: 12 * 3600, 2: 12 * 3600, 3: 24 * 3600}
+NAME = {1: "🔎 تسارع حجم مبكر", 2: "📐 اختراق انضغاط المتوسطات", 3: "🚀 انفجار جارٍ (متأخر)"}
+
+
+def kl(sym, itv, a, b):
+    out = {k: [] for k in ("time", "open", "high", "low", "close", "amount")}
+    step = {"Min60": 3600, "Day1": 86400}[itv]
+    while a < b:
+        e = min(a + step * 1000, b)
+        d = None
+        for r in range(3):
+            try:
+                d = S.get(f"https://contract.mexc.com/api/v1/contract/kline/{sym}?interval={itv}&start={a}&end={e}")["data"]; break
+            except Exception:
+                time.sleep(1 + r)
+        if d and d.get("time"):
+            n = len(d["time"])
+            for k in out:
+                out[k] += d.get(k) or [0] * n
+        a = e
+    seen, keep = set(), []
+    for i, t in enumerate(out["time"]):
+        if t not in seen:
+            seen.add(t); keep.append(i)
+    return {k: np.array([out[k][i] for i in keep], float) for k in out}
+
+
+def resample(m, hours=2):
+    t = (m["time"] // (hours * 3600)).astype(int)
+    O, H, L, C, T = [], [], [], [], []
+    for k in np.unique(t):
+        sel = np.where(t == k)[0]
+        if len(sel) < hours:
+            continue
+        O.append(m["open"][sel[0]]); H.append(m["high"][sel].max()); L.append(m["low"][sel].min()); C.append(m["close"][sel[-1]]); T.append(int(k * hours * 3600))
+    return {"time": np.array(T), "open": np.array(O), "high": np.array(H), "low": np.array(L), "close": np.array(C)}
+
+
+def sma(x, n):
+    c = np.cumsum(np.insert(x, 0, 0)); r = np.full(len(x), np.nan); r[n - 1:] = (c[n:] - c[:-n]) / n
+    return r
+
+
+def scan(info):
+    sym, tk = info
+    price = float(tk["lastPrice"]); v24 = float(tk.get("amount24") or 0); chg = float(tk.get("riseFallRate") or 0) * 100
+    fund = float(tk.get("fundingRate") or 0) * 100
+    dd = kl(sym, "Day1", now - 60 * 86400, now)
+    if len(dd["time"]) < 45:
+        return []
+    base = max(float(np.median(dd["amount"][-41:-10])), 3e5)
+    ratio = v24 / base
+    m = resample(kl(sym, "Min60", now - 25 * 86400, now))
+    if len(m["time"]) >= 2 and m["time"][-1] + 7200 > now:
+        m = {k: v[:-1] for k, v in m.items()}
+    out = []
+    if len(m["time"]) >= 90:
+        C, H, L = m["close"], m["high"], m["low"]
+        M = {p: sma(C, p) for p in PER}
+        top = np.maximum.reduce([M[p] for p in PER]); bot = np.minimum.reduce([M[p] for p in PER])
+        spread = (top - bot) / C * 100
+        n = len(C)
+        i = n - 1
+        ext20 = (price / M[20][i] - 1) * 100
+        if ratio >= 5 and v24 >= 3e6 and -5 <= chg <= 40 and price > M[20][i] and ext20 <= 60:
+            out.append({"type": 1, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "ext20": ext20, "ma10": float(M[10][i])})
+        for back in (0, 1):
+            j = n - 1 - back
+            if C[j] > top[j] and C[j - 1] <= top[j - 1] and M[5][j] > M[10][j] and (spread[j - 20:j] <= 3).sum() >= 10 and v24 >= 1e6:
+                stop = float(L[j - 9:j + 1].min() * 0.997)
+                if price > stop and (price - stop) / price <= 0.15:
+                    out.append({"type": 2, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "stop": stop, "ma10": float(M[10][-1]), "spread": float(spread[j - 1])})
+                    break
+    if chg >= 50 and ratio >= 10:
+        out.append({"type": 3, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund})
+    return out
+
+
+def send(text):
+    if not (TOKEN and CHAT):
+        return False
+    try:
+        req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=json.dumps({"chat_id": CHAT, "text": text}).encode(), headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=15).read()
+        return True
+    except Exception as e:
+        print("telegram failed:", type(e).__name__)
+        return False
+
+
+def fmt(a):
+    s = f"{NAME[a['type']]}\n{a['sym'][:-5]}/USDT · السعر {a['price']:.5g}\nحجم 24س {a['v24']/1e6:.1f} مليون$ ({a['ratio']:.1f}× المعتاد) · تغير 24س {a['chg']:+.0f}% · تمويل {a['fund']:+.3f}%"
+    if a["type"] == 1:
+        s += f"\nالسعر فوق MA20 (2س) بـ {a['ext20']:.0f}% · قاعدة الخروج: إغلاق ساعتين تحت MA10 = {a['ma10']:.5g}"
+    if a["type"] == 2:
+        s += f"\nاخترق حزمة متوسطات منضغطة ({a['spread']:.1f}%) · وقف تحت {a['stop']:.5g} ({-(a['price']-a['stop'])/a['price']*100:.1f}%) · خروج: إغلاق ساعتين تحت MA10 = {a['ma10']:.5g}"
+    if a["type"] == 3:
+        s += "\nمتأخر: العملة انفجرت بالفعل؛ للمتابعة فقط، والتراجع الحاد وارد."
+    return s
+
+
+# ---------------- run
+tick = {x["symbol"]: x for x in S.get("https://contract.mexc.com/api/v1/contract/ticker")["data"]}
+det = {x["symbol"]: x for x in S.get("https://contract.mexc.com/api/v1/contract/detail")["data"]}
+uni = [(s, t) for s, t in tick.items() if s.endswith("_USDT") and s in det and S.is_crypto(det[s]) and float(t.get("amount24") or 0) >= 1e6
+       and not s[:-5].endswith("STOCK") and s[:-5] not in ETF and s[:-5] not in STABLE]
+with ThreadPoolExecutor(6) as ex:
+    found = [a for part in ex.map(scan, uni) for a in part]
+new = []
+for a in sorted(found, key=lambda a: (a["type"], -a["ratio"])):
+    key = f"{a['sym']}#{a['type']}"
+    if now - STATE["last"].get(key, 0) < COOL[a["type"]]:
+        continue
+    STATE["last"][key] = now
+    rec = dict(a, ts=now, sent=False)
+    rec["sent"] = send(fmt(a))
+    STATE["alerts"].append(rec); new.append(a)
+# ---------------- evaluation of old alerts
+def evaluate(rec, hours):
+    t0 = rec["ts"]
+    m = kl(rec["sym"], "Min60", t0 - 3600, t0 + hours * 3600 + 3600)
+    if len(m["time"]) < hours // 2:
+        return None
+    j0 = int(np.searchsorted(m["time"], t0))
+    j1 = int(np.searchsorted(m["time"], t0 + hours * 3600))
+    if j1 >= len(m["time"]):
+        j1 = len(m["time"]) - 1
+    p0 = rec["price"]
+    return {"ret": (m["close"][j1] / p0 - 1) * 100, "up": (m["high"][j0:j1 + 1].max() / p0 - 1) * 100, "dn": (m["low"][j0:j1 + 1].min() / p0 - 1) * 100}
+
+
+for rec in STATE["alerts"][-300:]:
+    for hrs, key in ((24, "ev24"), (72, "ev72")):
+        if key not in rec and now - rec["ts"] >= hrs * 3600 + 3600:
+            rec[key] = evaluate(rec, hrs)
+STATE["alerts"] = STATE["alerts"][-500:]
+json.dump(STATE, open("alerts.json", "w"), ensure_ascii=False)
+# ---------------- report
+with open("alerts.txt", "w") as o:
+    o.write(f"فحص {u3(now)} (UTC+3) · عملات مفحوصة {len(uni)} · حالات مطابقة {len(found)} · تنبيهات جديدة {len(new)} · تيليجرام {'مفعّل' if TOKEN and CHAT else 'غير مفعّل (لا أسرار)'}\n\n")
+    for a in new:
+        o.write(fmt(a) + "\n\n")
+    ev = [r for r in STATE["alerts"] if r.get("ev24")]
+    o.write("== سجل أداء التنبيهات السابقة (ما حدث بعد 24 ساعة من كل تنبيه)\n")
+    for t in (1, 2, 3):
+        x = [r["ev24"] for r in ev if r["type"] == t]
+        if len(x) >= 3:
+            ret = np.array([e["ret"] for e in x]); up = np.array([e["up"] for e in x]); dn = np.array([e["dn"] for e in x])
+            o.write(f"  {NAME[t]}: n={len(x)} · متوسط العائد {ret.mean():+.1f}% · موجب {np.mean(ret>0)*100:.0f}% · وسيط {np.median(ret):+.1f}% · أعلى صعود وسيط {np.median(up):+.1f}% · أسوأ تراجع وسيط {np.median(dn):+.1f}% · وصل +20% {np.mean(up>=20)*100:.0f}% · هبط -10% {np.mean(dn<=-10)*100:.0f}%\n")
+        else:
+            o.write(f"  {NAME[t]}: عدد التقييمات {len(x)} (يحتاج 3 على الأقل)\n")
+    o.write(f"\nإجمالي التنبيهات المسجلة: {len(STATE['alerts'])}\n")
+print(open("alerts.txt").read())
