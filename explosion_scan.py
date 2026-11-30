@@ -142,6 +142,36 @@ def fmt(a):
     return s
 
 
+
+
+def status(rec):
+    """live P/L of one logged alert vs its entry price"""
+    sym = rec["sym"]; e = rec["price"]; st = rec.get("stop"); t0 = rec["ts"]
+    cur = float(tick[sym]["lastPrice"])
+    m1 = kl(sym, "Min60", t0 - 3600, now)
+    j0 = int(np.searchsorted(m1["time"], t0))
+    hi = m1["high"][j0:].max() if j0 < len(m1["time"]) else cur
+    lo = m1["low"][j0:].min() if j0 < len(m1["time"]) else cur
+    hi, lo = max(hi, cur), min(lo, cur)
+    first, hit = None, {"t1": False, "t2": False, "t3": False}
+    if st and rec.get("t1"):
+        for j in range(j0, len(m1["time"])):
+            if m1["low"][j] <= st:
+                first = "stop"; break
+            for k in ("t1", "t2", "t3"):
+                if m1["high"][j] >= rec[k]:
+                    hit[k] = True
+    # MA10 exit on 2H closes after the alert
+    m2 = resample(kl(sym, "Min60", now - 25 * 86400, now))
+    ma_exit = None
+    if len(m2["time"]) > 40:
+        c2 = m2["close"]; ma10 = sma(c2, 10)
+        for j in range(len(c2)):
+            if m2["time"][j] + 7200 > t0 and m2["time"][j] + 7200 <= now and not np.isnan(ma10[j]) and c2[j] < ma10[j]:
+                ma_exit = (int(m2["time"][j] + 7200), float(c2[j])); break
+    R = (cur - e) / (e - st) if st and e > st else None
+    return {"cur": cur, "pl": (cur / e - 1) * 100, "R": R, "hi": (hi / e - 1) * 100, "lo": (lo / e - 1) * 100, "stop_hit": first == "stop", **hit, "ma_exit": ma_exit}
+
 # ---------------- run
 tick = {x["symbol"]: x for x in S.get("https://contract.mexc.com/api/v1/contract/ticker")["data"]}
 det = {x["symbol"]: x for x in S.get("https://contract.mexc.com/api/v1/contract/detail")["data"]}
@@ -206,6 +236,17 @@ with open("alerts.txt", "w") as o:
     o.write("== كل الحالات المطابقة الآن:\n")
     for a in sorted(found, key=lambda a: (a["type"], -a["ratio"])):
         o.write(("[جديد] " if (a["sym"], a["type"]) in newk else "[مكرر قبل أقل من 12 ساعة] ") + fmt(a) + "\n\n")
+    o.write("== حالة كل تنبيه الآن (الربح/الخسارة من سعر الدخول):\n")
+    for r in [x for x in STATE["alerts"] if now - x["ts"] <= 7 * 86400][-20:]:
+        try:
+            q = status(r)
+        except Exception as ex_:
+            o.write(f"  {r['sym'][:-5]}: تعذر الحساب ({type(ex_).__name__})\n"); continue
+        flag = "❌ الوقف ضُرب" if q["stop_hit"] else ("✅ " + ("3R" if q["t3"] else "2R" if q["t2"] else "1R" if q["t1"] else "") + " بلغ" if (q["t1"]) else "مفتوحة")
+        mx = f" · ⚠️ إغلاق ساعتين تحت MA10 في {u3(q['ma_exit'][0])} عند {q['ma_exit'][1]:.6g}" if q["ma_exit"] else ""
+        rr = f" · {q['R']:+.2f}R" if q["R"] is not None else ""
+        o.write(f"  {u3(r['ts'])} {r['sym'][:-5]:8s} {NAME[r['type']][:12]} | دخول {r['price']:.6g} → الآن {q['cur']:.6g} = {q['pl']:+.2f}%{rr} | أعلى {q['hi']:+.1f}% · أدنى {q['lo']:+.1f}% | {flag}{mx}\n")
+    o.write("\n")
     ev = [r for r in STATE["alerts"] if r.get("ev24")]
     o.write("== سجل أداء التنبيهات السابقة (ما حدث بعد 24 ساعة من كل تنبيه)\n")
     for t in (1, 2, 3):
