@@ -64,7 +64,11 @@ def rsi(c, n=14):
 
 
 def sma(x, n):
-    c = np.cumsum(np.insert(x, 0, 0)); r = np.full(len(x), np.nan); r[n - 1:] = (c[n:] - c[:-n]) / n
+    r = np.full(len(x), np.nan)
+    for i in range(n - 1, len(x)):
+        w = x[i - n + 1:i + 1]
+        if not np.isnan(w).any():
+            r[i] = w.mean()
     return r
 
 
@@ -155,7 +159,7 @@ def work(sym):
 
 detail = {x["symbol"]: x for x in S.get("https://contract.mexc.com/api/v1/contract/detail")["data"]}
 tick = [x["symbol"] for x in S.get("https://contract.mexc.com/api/v1/contract/ticker")["data"] if x["symbol"].endswith("_USDT") and x["symbol"] in detail
-        and S.is_crypto(detail[x["symbol"]]) and float(x.get("amount24") or 0) >= 1_000_000 and not x["symbol"][:-5].endswith("STOCK")
+        and S.is_crypto(detail[x["symbol"]]) and float(x.get("amount24") or 0) >= 300_000 and not x["symbol"][:-5].endswith("STOCK")
         and x["symbol"][:-5] not in ETF and x["symbol"][:-5] not in STABLE][:150]
 with ThreadPoolExecutor(6) as ex:
     res = [r for part in ex.map(work, tick) for r in part]
