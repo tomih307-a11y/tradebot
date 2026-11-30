@@ -161,8 +161,10 @@ json.dump(STATE, open("alerts.json", "w"), ensure_ascii=False)
 # ---------------- report
 with open("alerts.txt", "w") as o:
     o.write(f"فحص {u3(now)} (UTC+3) · عملات مفحوصة {len(uni)} · حالات مطابقة {len(found)} · تنبيهات جديدة {len(new)} · تيليجرام {'مفعّل' if TOKEN and CHAT else 'غير مفعّل (لا أسرار)'}\n\n")
-    for a in new:
-        o.write(fmt(a) + "\n\n")
+    newk = {(a["sym"], a["type"]) for a in new}
+    o.write("== كل الحالات المطابقة الآن:\n")
+    for a in sorted(found, key=lambda a: (a["type"], -a["ratio"])):
+        o.write(("[جديد] " if (a["sym"], a["type"]) in newk else "[مكرر قبل أقل من 12 ساعة] ") + fmt(a) + "\n\n")
     ev = [r for r in STATE["alerts"] if r.get("ev24")]
     o.write("== سجل أداء التنبيهات السابقة (ما حدث بعد 24 ساعة من كل تنبيه)\n")
     for t in (1, 2, 3):
