@@ -174,3 +174,43 @@ for tf in TFS:
         for r in te:
             mo.setdefault(datetime.fromtimestamp(r[2], timezone.utc).strftime("%Y-%m"), []).append(r[3][ci] - COST)
         print("  حسب الشهر: " + " · ".join(f"{m}: n={len(v)} {np.mean(v):+.2f}%" for m, v in sorted(mo.items())))
+
+
+# ===== regime test: BTC daily close above its EMA20 (last completed day) at the signal time =====
+def ema_(x, n):
+    a, r, v = 2 / (n + 1), np.empty(len(x)), None
+    for i, c in enumerate(x):
+        v = c if v is None else a * c + (1 - a) * v
+        r[i] = v
+    return r
+
+
+bt = fetch("BTC_USDT", "Day1", 86400)
+bt_ema = ema_(bt["close"], 20); bt_close_t = bt["time"] + 86400
+def regime(t):
+    j = np.searchsorted(bt_close_t, t, side="right") - 1
+    return bool(j >= 20 and bt["close"][j] > bt_ema[j])
+print("\n########## فلتر الاتجاه: البيتكوين (إغلاق يومي) فوق EMA20 وقت الإشارة")
+for tf in TFS:
+    R = [r for r in res if r[1] == tf]
+    if len(R) < 40:
+        continue
+    up = [regime(r[2]) for r in R]
+    print(f"\n== {tf}: إشارات في اتجاه صاعد {sum(up)} · هابط/محايد {len(up)-sum(up)}")
+    print(f"{'وقف(ATR)':>9s} {'هدف':>9s} | {'صاعد: n':>8s} {'متوسط':>8s} {'فوز':>5s} | {'هابط: n':>8s} {'متوسط':>8s} {'فوز':>5s} | عشوائي صاعد/هابط")
+    for ci, (k, (nm, rr)) in enumerate(CFG):
+        a = [(r[3][ci] - COST, r[4]) for r, u in zip(R, up) if u and r[3][ci] is not None]
+        b = [(r[3][ci] - COST, r[4]) for r, u in zip(R, up) if (not u) and r[3][ci] is not None]
+        if len(a) < 20 or len(b) < 20:
+            continue
+        ca = np.mean([c[ci] - COST for _, cs in a for c in cs if c[ci] is not None]); cb = np.mean([c[ci] - COST for _, cs in b for c in cs if c[ci] is not None])
+        va = np.array([x for x, _ in a]); vb = np.array([x for x, _ in b])
+        print(f"{k:9.2f} {nm:>9s} | {len(va):8d} {va.mean():+7.2f}% {np.mean(va>0)*100:4.0f}% | {len(vb):8d} {vb.mean():+7.2f}% {np.mean(vb>0)*100:4.0f}% | {ca:+.2f}% / {cb:+.2f}%")
+    # time-split check for the up-regime with the fixed 3R, 0.25 ATR config
+    ci = CFG.index((0.25, ("fix3", 3.0)))
+    cut = np.quantile([r[2] for r in R], 0.6)
+    for lab, sel in (("تدريب", lambda r: r[2] < cut), ("اختبار", lambda r: r[2] >= cut)):
+        a = np.array([r[3][ci] - COST for r, u in zip(R, up) if u and sel(r) and r[3][ci] is not None])
+        b = np.array([r[3][ci] - COST for r, u in zip(R, up) if (not u) and sel(r) and r[3][ci] is not None])
+        if len(a) > 5 and len(b) > 5:
+            print(f"  (0.25 ATR، fix3) {lab}: صاعد n={len(a)} {a.mean():+.2f}% · هابط n={len(b)} {b.mean():+.2f}%")
