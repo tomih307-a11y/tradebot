@@ -176,8 +176,9 @@ for nm in ("4 ساعات", "يومي"):
             print(f"  بيع عند إعادة اختبار {nm}: دخول {e:.5g} ({(e/price-1)*100:+.1f}% من الآن) · وقف {stop:.5g} (+{sd:.1f}%) · هدف {tp:.5g} ({(tp/e-1)*100:+.1f}%) · R={R:.1f} · " + " · ".join(f"{'✔' if v else '✘'} {k}" for k, v in ok))
 if not cands:
     print("  لا توجد مناطق أوردر بلوك قابلة للإعادة الآن بهذه الشروط")
-# ---- recent behaviour around the Nov 26 channel signal
-print("\n== مسار العملة منذ توصية القناة (دخول 0.09577 يوم 26 نوفمبر 13:00)")
+# ---- recent behaviour
 m = m15
 j0 = int(np.searchsorted(m["time"], now - 4 * 86400))
-print(f"  أعلى سعر منذ 4 أيام {m['high'][j0:].max():.5g} · أدنى {m['low'][j0:].min():.5g} · الآن {price:.5g}")
+print(f"\n== آخر 4 أيام (15د): أعلى {m['high'][j0:].max():.5g} · أدنى {m['low'][j0:].min():.5g} · الآن {price:.5g}")
+if COIN == "ELSA":
+    print("   (توصية القناة 26 نوفمبر: دخول 0.09577)")
