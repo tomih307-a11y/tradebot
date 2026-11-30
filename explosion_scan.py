@@ -85,17 +85,22 @@ def scan(info):
         n = len(C)
         i = n - 1
         ext20 = (price / M[20][i] - 1) * 100
+        stop0 = float(L[i - 9:i + 1].min() * 0.997)
+        high10 = float(H[-120:].max())
         if ratio >= 5 and v24 >= 3e6 and -5 <= chg <= 40 and price > M[20][i] and ext20 <= 60:
-            out.append({"type": 1, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "ext20": ext20, "ma10": float(M[10][i])})
+            out.append({"type": 1, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "ext20": ext20, "ma10": float(M[10][i]), "stop": stop0, "high10": high10})
         for back in (0, 1):
             j = n - 1 - back
             if C[j] > top[j] and C[j - 1] <= top[j - 1] and M[5][j] > M[10][j] and (spread[j - 20:j] <= 3).sum() >= 10 and v24 >= 1e6:
                 stop = float(L[j - 9:j + 1].min() * 0.997)
                 if price > stop and (price - stop) / price <= 0.15:
-                    out.append({"type": 2, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "stop": stop, "ma10": float(M[10][-1]), "spread": float(spread[j - 1])})
+                    out.append({"type": 2, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "stop": stop, "ma10": float(M[10][-1]), "spread": float(spread[j - 1]), "high10": high10})
                     break
     if chg >= 50 and ratio >= 10:
-        out.append({"type": 3, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund})
+        r3 = {"type": 3, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund}
+        if len(m["time"]) >= 90:
+            r3["stop"] = float(m["low"][-10:].min() * 0.997); r3["high10"] = float(m["high"][-120:].max())
+        out.append(r3)
     return out
 
 
@@ -111,6 +116,15 @@ def send(text):
         return False
 
 
+def levels(a):
+    """entry = alert price; stop as logged; targets at 1R/2R/3R above the entry"""
+    st = a.get("stop")
+    if not st or st >= a["price"]:
+        return None
+    risk = a["price"] - st
+    return {"entry": a["price"], "stop": st, "risk_pct": risk / a["price"] * 100, "t1": a["price"] + risk, "t2": a["price"] + 2 * risk, "t3": a["price"] + 3 * risk}
+
+
 def fmt(a):
     s = f"{NAME[a['type']]}\n{a['sym'][:-5]}/USDT · السعر {a['price']:.5g}\nحجم 24س {a['v24']/1e6:.1f} مليون$ ({a['ratio']:.1f}× المعتاد) · تغير 24س {a['chg']:+.0f}% · تمويل {a['fund']:+.3f}%"
     if a["type"] == 1:
@@ -119,6 +133,11 @@ def fmt(a):
         s += f"\nاخترق حزمة متوسطات منضغطة ({a['spread']:.1f}%) · وقف تحت {a['stop']:.5g} ({-(a['price']-a['stop'])/a['price']*100:.1f}%) · خروج: إغلاق ساعتين تحت MA10 = {a['ma10']:.5g}"
     if a["type"] == 3:
         s += "\nمتأخر: العملة انفجرت بالفعل؛ للمتابعة فقط، والتراجع الحاد وارد."
+    lv = levels(a)
+    if lv:
+        s += f"\n📍 الدخول {lv['entry']:.6g} · الوقف {lv['stop']:.6g} ({-lv['risk_pct']:.1f}%) · أهداف: 1R={lv['t1']:.6g} · 2R={lv['t2']:.6g} · 3R={lv['t3']:.6g}"
+        if a.get("high10"):
+            s += f" · قمة 10 أيام {a['high10']:.6g} ({(a['high10']/a['price']-1)*100:+.0f}%)"
     return s
 
 
@@ -133,9 +152,15 @@ new = []
 for a in sorted(found, key=lambda a: (a["type"], -a["ratio"])):
     key = f"{a['sym']}#{a['type']}"
     if now - STATE["last"].get(key, 0) < COOL[a["type"]]:
+        prev = next((r for r in reversed(STATE["alerts"]) if r["sym"] == a["sym"] and r["type"] == a["type"]), None)
+        if prev is not None and "stop" not in prev and a.get("stop") and a["stop"] < prev["price"]:
+            prev["stop"] = a["stop"]; prev["high10"] = a.get("high10")
         continue
     STATE["last"][key] = now
     rec = dict(a, ts=now, sent=False)
+    lv0 = levels(a)
+    if lv0:
+        rec.update({"entry": lv0["entry"], "t1": lv0["t1"], "t2": lv0["t2"], "t3": lv0["t3"]})
     rec["sent"] = send(fmt(a))
     STATE["alerts"].append(rec); new.append(a)
 # ---------------- evaluation of old alerts
@@ -149,7 +174,21 @@ def evaluate(rec, hours):
     if j1 >= len(m["time"]):
         j1 = len(m["time"]) - 1
     p0 = rec["price"]
-    return {"ret": (m["close"][j1] / p0 - 1) * 100, "up": (m["high"][j0:j1 + 1].max() / p0 - 1) * 100, "dn": (m["low"][j0:j1 + 1].min() / p0 - 1) * 100}
+    res = {"ret": (m["close"][j1] / p0 - 1) * 100, "up": (m["high"][j0:j1 + 1].max() / p0 - 1) * 100, "dn": (m["low"][j0:j1 + 1].min() / p0 - 1) * 100}
+    st = rec.get("stop")
+    if st and st < p0 and rec.get("t1"):
+        first = None
+        hit = {"t1": False, "t2": False, "t3": False}
+        for j in range(j0, j1 + 1):
+            if m["low"][j] <= st:
+                first = first or "stop"; break      # stop first inside a candle
+            for k in ("t1", "t2", "t3"):
+                if m["high"][j] >= rec[k]:
+                    hit[k] = True
+            first = first or ("t1" if hit["t1"] else None)
+        res.update({"stopped": first == "stop" or (first is None and False), "first": first, **hit})
+        res["stopped"] = any(m["low"][j] <= st for j in range(j0, j1 + 1))
+    return res
 
 
 for rec in STATE["alerts"][-300:]:
@@ -171,7 +210,9 @@ with open("alerts.txt", "w") as o:
         x = [r["ev24"] for r in ev if r["type"] == t]
         if len(x) >= 3:
             ret = np.array([e["ret"] for e in x]); up = np.array([e["up"] for e in x]); dn = np.array([e["dn"] for e in x])
-            o.write(f"  {NAME[t]}: n={len(x)} · متوسط العائد {ret.mean():+.1f}% · موجب {np.mean(ret>0)*100:.0f}% · وسيط {np.median(ret):+.1f}% · أعلى صعود وسيط {np.median(up):+.1f}% · أسوأ تراجع وسيط {np.median(dn):+.1f}% · وصل +20% {np.mean(up>=20)*100:.0f}% · هبط -10% {np.mean(dn<=-10)*100:.0f}%\n")
+            sx = [e for e in x if "stopped" in e]
+            extra = (f" · لمس الوقف {np.mean([e['stopped'] for e in sx])*100:.0f}% · بلغ 1R {np.mean([e['t1'] for e in sx])*100:.0f}% · 2R {np.mean([e['t2'] for e in sx])*100:.0f}% · 3R {np.mean([e['t3'] for e in sx])*100:.0f}% (n={len(sx)})") if len(sx) >= 3 else ""
+            o.write(f"  {NAME[t]}: n={len(x)} · متوسط العائد {ret.mean():+.1f}% · موجب {np.mean(ret>0)*100:.0f}% · وسيط {np.median(ret):+.1f}% · أعلى صعود وسيط {np.median(up):+.1f}% · أسوأ تراجع وسيط {np.median(dn):+.1f}% · وصل +20% {np.mean(up>=20)*100:.0f}% · هبط -10% {np.mean(dn<=-10)*100:.0f}%{extra}\n")
         else:
             o.write(f"  {NAME[t]}: عدد التقييمات {len(x)} (يحتاج 3 على الأقل)\n")
     o.write(f"\nإجمالي التنبيهات المسجلة: {len(STATE['alerts'])}\n")
