@@ -237,7 +237,7 @@ with open("alerts.txt", "w") as o:
     for a in sorted(found, key=lambda a: (a["type"], -a["ratio"])):
         o.write(("[جديد] " if (a["sym"], a["type"]) in newk else "[مكرر قبل أقل من 12 ساعة] ") + fmt(a) + "\n\n")
     o.write("== حالة كل تنبيه الآن (الربح/الخسارة من سعر الدخول):\n")
-    for r in [x for x in STATE["alerts"] if now - x["ts"] <= 7 * 86400][-20:]:
+    for r in [x for x in STATE["alerts"] if now - x["ts"] <= 7 * 86400][-45:]:
         try:
             q = status(r)
         except Exception as ex_:
