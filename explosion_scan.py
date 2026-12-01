@@ -2,6 +2,7 @@
 Types (liquid MEXC USDT futures, 24h turnover >= $1M, crypto only):
  1 'تسارع حجم مبكر'  : 24h turnover >= 5x the median daily turnover of days 10-40 ago, >= $3M, 24h change -5%..+40%, price above 2H MA20 and <= 60% above it.
  2 'اختراق انضغاط'   : the user's circle rule on 2H (SMA 5/10/20/30/60 squeezed <= 3% on >= 10 of the 20 bars, first close above all, MA5 > MA10).
+ 4 'اختراق انضغاط 4 ساعات': same rule on 4H candles (from the timeframe test: 4H is the strongest frame; breakout volume >= 2x flagged).
  3 'انفجار جارٍ'      : 24h change >= +50% and turnover >= 10x baseline (late; information only).
 Each alert is logged with its price; after 24h/72h the scanner records what happened (return, run-up, drawdown) and prints its own track record.
 Telegram: set repo secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID; without them it only writes alerts.txt. State: alerts.json (restored from the alerts-results branch)."""
@@ -21,8 +22,8 @@ PER = (5, 10, 20, 30, 60)
 u3 = lambda x: (datetime.fromtimestamp(x, timezone.utc) + timedelta(hours=3)).strftime("%d %H:%M")
 STATE = json.load(open("alerts.json")) if os.path.exists("alerts.json") else {"alerts": [], "last": {}}
 TOKEN, CHAT = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-COOL = {1: 12 * 3600, 2: 12 * 3600, 3: 24 * 3600}
-NAME = {1: "🔎 تسارع حجم مبكر", 2: "📐 اختراق انضغاط المتوسطات", 3: "🚀 انفجار جارٍ (متأخر)"}
+COOL = {1: 12 * 3600, 2: 12 * 3600, 3: 24 * 3600, 4: 24 * 3600}
+NAME = {1: "🔎 تسارع حجم مبكر", 2: "📐 اختراق انضغاط المتوسطات", 3: "🚀 انفجار جارٍ (متأخر)", 4: "📐 اختراق انضغاط 4 ساعات"}
 
 
 def kl(sym, itv, a, b):
@@ -73,9 +74,13 @@ def scan(info):
         return []
     base = max(float(np.median(dd["amount"][-41:-10])), 3e5)
     ratio = v24 / base
-    m = resample(kl(sym, "Min60", now - 25 * 86400, now))
+    h1 = kl(sym, "Min60", now - 25 * 86400, now)
+    m = resample(h1)
     if len(m["time"]) >= 2 and m["time"][-1] + 7200 > now:
         m = {k: v[:-1] for k, v in m.items()}
+    m4 = resample(h1, 4)
+    if len(m4["time"]) >= 2 and m4["time"][-1] + 14400 > now:
+        m4 = {k: v[:-1] for k, v in m4.items()}
     out = []
     if len(m["time"]) >= 90:
         C, H, L = m["close"], m["high"], m["low"]
@@ -97,6 +102,20 @@ def scan(info):
                 if price > stop and (price - stop) / price <= 0.15:
                     out.append({"type": 2, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "stop": stop, "ma10": float(M[10][-1]), "spread": float(spread[j - 1]), "high10": high10,
                                 "vr": float(m["amount"][j] / max(m["amount"][j - 20:j].mean(), 1e-9))})
+                    break
+    if len(m4["time"]) >= 90 and v24 >= 1e6:
+        C4, H4, L4 = m4["close"], m4["high"], m4["low"]
+        M4 = {p: sma(C4, p) for p in PER}
+        top4 = np.maximum.reduce([M4[p] for p in PER]); bot4 = np.minimum.reduce([M4[p] for p in PER])
+        sp4 = (top4 - bot4) / C4 * 100
+        n4 = len(C4)
+        for back in (0, 1):
+            j = n4 - 1 - back
+            if C4[j] > top4[j] and C4[j - 1] <= top4[j - 1] and M4[5][j] > M4[10][j] and (sp4[j - 20:j] <= 3).sum() >= 10:
+                stop = float(L4[j - 9:j + 1].min() * 0.997)
+                if price > stop and (price - stop) / price <= 0.15:
+                    out.append({"type": 4, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "stop": stop, "ma10": float(M4[10][-1]), "spread": float(sp4[j - 1]),
+                                "high10": float(H4[-60:].max()), "vr": float(m4["amount"][j] / max(m4["amount"][j - 20:j].mean(), 1e-9))})
                     break
     if chg >= 50 and ratio >= 10:
         r3 = {"type": 3, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund}
@@ -131,10 +150,10 @@ def fmt(a):
     s = f"{NAME[a['type']]}\n{a['sym'][:-5]}/USDT · السعر {a['price']:.5g}\nحجم 24س {a['v24']/1e6:.1f} مليون$ ({a['ratio']:.1f}× المعتاد) · تغير 24س {a['chg']:+.0f}% · تمويل {a['fund']:+.3f}%"
     if a["type"] == 1:
         s += f"\nالسعر فوق MA20 (2س) بـ {a['ext20']:.0f}% · قاعدة الخروج: إغلاق ساعتين تحت MA10 = {a['ma10']:.5g}"
-    if a["type"] == 2:
+    if a["type"] in (2, 4):
         if a.get("vr") is not None:
             s += f"\n{'🔥 حجم اختراق مرتفع' if a['vr'] >= 2 else 'حجم اختراق عادي'}: {a['vr']:.1f}× متوسط آخر 20 شمعة (فرضية قيد التتبع: ≥2× أفضل، لم تثبت بعد)"
-        s += f"\nاخترق حزمة متوسطات منضغطة ({a['spread']:.1f}%) · وقف تحت {a['stop']:.5g} ({-(a['price']-a['stop'])/a['price']*100:.1f}%) · خروج: إغلاق ساعتين تحت MA10 = {a['ma10']:.5g}"
+        s += f"\nاخترق حزمة متوسطات منضغطة ({a['spread']:.1f}%) · وقف تحت {a['stop']:.5g} ({-(a['price']-a['stop'])/a['price']*100:.1f}%) · خروج: إغلاق {'4 ساعات' if a['type'] == 4 else 'ساعتين'} تحت MA10 = {a['ma10']:.5g}"
     if a["type"] == 3:
         s += "\nمتأخر: العملة انفجرت بالفعل؛ للمتابعة فقط، والتراجع الحاد وارد."
     lv = levels(a)
@@ -165,13 +184,14 @@ def status(rec):
                 if m1["high"][j] >= rec[k]:
                     hit[k] = True
     # MA10 exit on 2H closes after the alert
-    m2 = resample(kl(sym, "Min60", now - 25 * 86400, now))
+    hh = 4 if rec["type"] == 4 else 2
+    m2 = resample(kl(sym, "Min60", now - 25 * 86400, now), hh)
     ma_exit = None
     if len(m2["time"]) > 40:
         c2 = m2["close"]; ma10 = sma(c2, 10)
         for j in range(len(c2)):
-            if m2["time"][j] + 7200 > t0 and m2["time"][j] + 7200 <= now and not np.isnan(ma10[j]) and c2[j] < ma10[j]:
-                ma_exit = (int(m2["time"][j] + 7200), float(c2[j])); break
+            if m2["time"][j] + hh * 3600 > t0 and m2["time"][j] + hh * 3600 <= now and not np.isnan(ma10[j]) and c2[j] < ma10[j]:
+                ma_exit = (int(m2["time"][j] + hh * 3600), float(c2[j])); break
     R = (cur - e) / (e - st) if st and e > st else None
     return {"cur": cur, "pl": (cur / e - 1) * 100, "R": R, "hi": (hi / e - 1) * 100, "lo": (lo / e - 1) * 100, "stop_hit": first == "stop", **hit, "ma_exit": ma_exit}
 
@@ -248,11 +268,11 @@ with open("alerts.txt", "w") as o:
         flag = "❌ الوقف ضُرب" if q["stop_hit"] else ("✅ " + ("3R" if q["t3"] else "2R" if q["t2"] else "1R" if q["t1"] else "") + " بلغ" if (q["t1"]) else "مفتوحة")
         mx = f" · ⚠️ إغلاق ساعتين تحت MA10 في {u3(q['ma_exit'][0])} عند {q['ma_exit'][1]:.6g}" if q["ma_exit"] else ""
         rr = f" · {q['R']:+.2f}R" if q["R"] is not None else ""
-        o.write(f"  {u3(r['ts'])} {r['sym'][:-5]:8s} {NAME[r['type']][:12]} | دخول {r['price']:.6g} → الآن {q['cur']:.6g} = {q['pl']:+.2f}%{rr} | أعلى {q['hi']:+.1f}% · أدنى {q['lo']:+.1f}% | {flag}{mx}\n")
+        o.write(f"  {u3(r['ts'])} {r['sym'][:-5]:8s} {NAME[r['type']][:12]}{' 4س' if r['type'] == 4 else ''} | دخول {r['price']:.6g} → الآن {q['cur']:.6g} = {q['pl']:+.2f}%{rr} | أعلى {q['hi']:+.1f}% · أدنى {q['lo']:+.1f}% | {flag}{mx}\n")
     o.write("\n")
     ev = [r for r in STATE["alerts"] if r.get("ev24")]
     o.write("== سجل أداء التنبيهات السابقة (ما حدث بعد 24 ساعة من كل تنبيه)\n")
-    for t in (1, 2, 3):
+    for t in (1, 2, 3, 4):
         x = [r["ev24"] for r in ev if r["type"] == t]
         if len(x) >= 3:
             ret = np.array([e["ret"] for e in x]); up = np.array([e["up"] for e in x]); dn = np.array([e["dn"] for e in x])
