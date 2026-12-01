@@ -180,3 +180,24 @@ for hrs in (2, 4):
     for fn, f in FILT.items():
         for x in ("ma10", "be_ma10"):
             print(line(f"{fn} | {x}", [r["ex"][x] for r in te if f(r)]))
+
+print("\n\n################ فحص قاعدة حجم الاختراق: عتبات متعددة، تدريب/اختبار، بدون أفضل 3، وأشهر الاختبار")
+def months(rs):
+    import collections
+    from datetime import datetime, timezone
+    d = collections.defaultdict(list)
+    for r in rs: d[datetime.fromtimestamp(r["t"], timezone.utc).strftime("%Y-%m")].append(r["ex"]["ma10"])
+    return d
+for hrs in (2, 4):
+    S_ = [r for r in R if r["hrs"] == hrs and r["sig"]]
+    cut = np.quantile([r["t"] for r in S_], 0.6)
+    print(f"\n-- فريم {hrs} ساعة (خروج MA10 مع الوقف)")
+    for th in (1.0, 1.5, 2, 3, 4):
+        for nm, sub in (("تدريب", [r for r in S_ if r["t"] < cut and r["vr"] >= th]), ("اختبار", [r for r in S_ if r["t"] >= cut and r["vr"] >= th])):
+            v = np.array([r["ex"]["ma10"] for r in sub])
+            if len(v) < 8: print(f"  حجم≥{th}× {nm}: n={len(v)}"); continue
+            print(f"  حجم≥{th}× {nm}: n={len(v):4d} · رابحة {np.mean(v>0)*100:3.0f}% · متوسط {v.mean():+6.2f}% · وسيط {np.median(v):+5.2f}% · بدون أفضل 3 {np.sort(v)[:-3].mean():+.2f}% · بدون أفضل 5 {np.sort(v)[:-5].mean():+.2f}%")
+    sub = [r for r in S_ if r["vr"] >= 2]
+    print("  حسب الشهر (حجم≥2×):", " | ".join(f"{k}: n={len(v)} {np.mean(v):+.1f}%" for k, v in sorted(months(sub).items())))
+allv = np.array([r["ex"]["ma10"] for r in R if r["sig"] and r["vr"] >= 2 and r["t"] >= np.quantile([q["t"] for q in R if q["sig"] and q["hrs"] == r["hrs"]], 0.6)])
+print(f"\nالفريمان معاً، اختبار، حجم≥2×: n={len(allv)} متوسط {allv.mean():+.2f}% رابحة {np.mean(allv>0)*100:.0f}% وسيط {np.median(allv):+.2f}% بدون أفضل 5 {np.sort(allv)[:-5].mean():+.2f}%")
