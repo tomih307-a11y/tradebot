@@ -50,13 +50,13 @@ def kl(sym, itv, a, b):
 
 def resample(m, hours=2):
     t = (m["time"] // (hours * 3600)).astype(int)
-    O, H, L, C, T = [], [], [], [], []
+    O, H, L, C, T, A = [], [], [], [], [], []
     for k in np.unique(t):
         sel = np.where(t == k)[0]
         if len(sel) < hours:
             continue
-        O.append(m["open"][sel[0]]); H.append(m["high"][sel].max()); L.append(m["low"][sel].min()); C.append(m["close"][sel[-1]]); T.append(int(k * hours * 3600))
-    return {"time": np.array(T), "open": np.array(O), "high": np.array(H), "low": np.array(L), "close": np.array(C)}
+        O.append(m["open"][sel[0]]); H.append(m["high"][sel].max()); L.append(m["low"][sel].min()); C.append(m["close"][sel[-1]]); T.append(int(k * hours * 3600)); A.append(m["amount"][sel].sum() if "amount" in m else 0.0)
+    return {"time": np.array(T), "open": np.array(O), "high": np.array(H), "low": np.array(L), "close": np.array(C), "amount": np.array(A)}
 
 
 def sma(x, n):
@@ -95,7 +95,8 @@ def scan(info):
             if C[j] > top[j] and C[j - 1] <= top[j - 1] and M[5][j] > M[10][j] and (spread[j - 20:j] <= 3).sum() >= 10 and v24 >= 1e6:
                 stop = float(L[j - 9:j + 1].min() * 0.997)
                 if price > stop and (price - stop) / price <= 0.15:
-                    out.append({"type": 2, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "stop": stop, "ma10": float(M[10][-1]), "spread": float(spread[j - 1]), "high10": high10})
+                    out.append({"type": 2, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund, "stop": stop, "ma10": float(M[10][-1]), "spread": float(spread[j - 1]), "high10": high10,
+                                "vr": float(m["amount"][j] / max(m["amount"][j - 20:j].mean(), 1e-9))})
                     break
     if chg >= 50 and ratio >= 10:
         r3 = {"type": 3, "sym": sym, "price": price, "ratio": ratio, "v24": v24, "chg": chg, "fund": fund}
@@ -131,6 +132,8 @@ def fmt(a):
     if a["type"] == 1:
         s += f"\nالسعر فوق MA20 (2س) بـ {a['ext20']:.0f}% · قاعدة الخروج: إغلاق ساعتين تحت MA10 = {a['ma10']:.5g}"
     if a["type"] == 2:
+        if a.get("vr") is not None:
+            s += f"\n{'🔥 حجم اختراق مرتفع' if a['vr'] >= 2 else 'حجم اختراق عادي'}: {a['vr']:.1f}× متوسط آخر 20 شمعة (فرضية قيد التتبع: ≥2× أفضل، لم تثبت بعد)"
         s += f"\nاخترق حزمة متوسطات منضغطة ({a['spread']:.1f}%) · وقف تحت {a['stop']:.5g} ({-(a['price']-a['stop'])/a['price']*100:.1f}%) · خروج: إغلاق ساعتين تحت MA10 = {a['ma10']:.5g}"
     if a["type"] == 3:
         s += "\nمتأخر: العملة انفجرت بالفعل؛ للمتابعة فقط، والتراجع الحاد وارد."
