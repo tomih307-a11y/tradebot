@@ -117,4 +117,5 @@ def sama():
     compare("إشارات SAMA الحية (دخول بعد الإشارة، خروج 4 ساعات أو الوقف، تكاليف 0.4%)", out)
 
 
-channel(); sama()
+if __name__ == "__main__":
+    channel(); sama()
