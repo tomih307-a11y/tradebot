@@ -1,0 +1,166 @@
+{
+ "models": {
+  "D": {
+   "variant": "D_T2",
+   "exit": "X2",
+   "sel_exp_R": -0.32149761614621836,
+   "n_sel": 353,
+   "basis": "validation"
+  },
+  "E": null,
+  "F": {
+   "variant": "F_edge",
+   "exit": "X3",
+   "sel_exp_R": -0.09426074175638433,
+   "n_sel": 56,
+   "basis": "validation"
+  },
+  "G": {
+   "variant": "G_clv75",
+   "exit": "X2",
+   "sel_exp_R": -0.080918358013652,
+   "n_sel": 153,
+   "basis": "validation"
+  },
+  "H": {
+   "variant": "H_comp_T0",
+   "exit": "X1",
+   "sel_exp_R": -0.44841013583727707,
+   "n_sel": 207,
+   "basis": "validation"
+  },
+  "A": {
+   "variant": "A",
+   "exit": "X1",
+   "baseline": true
+  },
+  "B": {
+   "variant": "B",
+   "exit": "X1",
+   "baseline": true
+  },
+  "C": {
+   "variant": "C",
+   "exit": "X1",
+   "baseline": true
+  }
+ },
+ "variants": [
+  [
+   "D",
+   "D_T2"
+  ],
+  [
+   "F",
+   "F_edge"
+  ],
+  [
+   "G",
+   "G_clv75"
+  ],
+  [
+   "H",
+   "H_comp_T0"
+  ],
+  [
+   "A",
+   "A"
+  ],
+  [
+   "B",
+   "B"
+  ],
+  [
+   "C",
+   "C"
+  ]
+ ],
+ "triples": [
+  [
+   "D",
+   "D_T2",
+   "X2"
+  ],
+  [
+   "F",
+   "F_edge",
+   "X3"
+  ],
+  [
+   "G",
+   "G_clv75",
+   "X2"
+  ],
+  [
+   "H",
+   "H_comp_T0",
+   "X1"
+  ],
+  [
+   "A",
+   "A",
+   "X1"
+  ],
+  [
+   "B",
+   "B",
+   "X1"
+  ],
+  [
+   "C",
+   "C",
+   "X1"
+  ]
+ ],
+ "cfg": {
+  "PIV": 3,
+  "RECLAIM_BARS": 3,
+  "SWEEP_BREAK": 0.001,
+  "DEPTH_MIN": 0.001,
+  "DEPTH_MAX": 0.04,
+  "STOP_BUF": 0.002,
+  "RISK_MIN": 0.002,
+  "RISK_MAX": 0.08,
+  "RR_MIN": 2.0,
+  "CAP": 36,
+  "CHASE": 0.02,
+  "COOLDOWN": 16,
+  "FEE": 0.16,
+  "SLIP": 0.1,
+  "FUND_8H": 0.01,
+  "ATR_STOP_MULT": 1.5,
+  "TIME_STOP_BARS": 12,
+  "TIME_STOP_MFE_R": 0.5,
+  "MIN_BARS": 2000,
+  "MIN_SEG": 300,
+  "EQL_TOL": 0.003,
+  "EQL_MIN_GAP": 6,
+  "EQL_MAX_AGE": 150,
+  "POOL_MAX_AGE": 80,
+  "BSL_MAX_AGE": 300,
+  "BSL_MIN_DIST": 0.003,
+  "VOL_WIN": 20,
+  "DISP_ATR": 1.5,
+  "DISP_CLOSE_TOP": 0.6,
+  "DISP_WINDOW": 12,
+  "FILL_WINDOW": 24,
+  "CLEAR_LOW_ATR": 2.0,
+  "COMP_Q": 30,
+  "COMP_VOL": 0.8,
+  "EXEC_MULTS": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "STEP": 7200
+ },
+ "cuts": {
+  "t0": 1749520800.0,
+  "t1": 1796162400.0,
+  "cut1": 1777505760.0,
+  "cut2": 1786834080.0,
+  "margin_bars": 120
+ },
+ "rules_sha256": "9d80feec643e7bf3782cff757291e6e8a3f8089d0ff36cd8c59201c1943210be",
+ "frozen_utc": "2026-12-02 09:53:43"
+}
