@@ -1,0 +1,181 @@
+{
+ "models": {
+  "D": {
+   "variant": "D_T2",
+   "exit": "X3",
+   "sel_exp_R": -0.42909558872811404,
+   "n_sel": 101,
+   "basis": "validation"
+  },
+  "E": {
+   "variant": "E_R50",
+   "exit": "X3",
+   "sel_exp_R": -0.031414763103608856,
+   "n_sel": 89,
+   "basis": "pooled dev+val (n_val<40 everywhere)"
+  },
+  "F": {
+   "variant": "F_edge",
+   "exit": "X3",
+   "sel_exp_R": -0.2747134951284072,
+   "n_sel": 277,
+   "basis": "validation"
+  },
+  "G": {
+   "variant": "G_clv75",
+   "exit": "X1",
+   "sel_exp_R": -0.3423001190429371,
+   "n_sel": 454,
+   "basis": "validation"
+  },
+  "H": {
+   "variant": "H_comp_T1",
+   "exit": "X2",
+   "sel_exp_R": -0.3546153694626802,
+   "n_sel": 52,
+   "basis": "validation"
+  },
+  "A": {
+   "variant": "A",
+   "exit": "X1",
+   "baseline": true
+  },
+  "B": {
+   "variant": "B",
+   "exit": "X1",
+   "baseline": true
+  },
+  "C": {
+   "variant": "C",
+   "exit": "X1",
+   "baseline": true
+  }
+ },
+ "variants": [
+  [
+   "D",
+   "D_T2"
+  ],
+  [
+   "E",
+   "E_R50"
+  ],
+  [
+   "F",
+   "F_edge"
+  ],
+  [
+   "G",
+   "G_clv75"
+  ],
+  [
+   "H",
+   "H_comp_T1"
+  ],
+  [
+   "A",
+   "A"
+  ],
+  [
+   "B",
+   "B"
+  ],
+  [
+   "C",
+   "C"
+  ]
+ ],
+ "triples": [
+  [
+   "D",
+   "D_T2",
+   "X3"
+  ],
+  [
+   "E",
+   "E_R50",
+   "X3"
+  ],
+  [
+   "F",
+   "F_edge",
+   "X3"
+  ],
+  [
+   "G",
+   "G_clv75",
+   "X1"
+  ],
+  [
+   "H",
+   "H_comp_T1",
+   "X2"
+  ],
+  [
+   "A",
+   "A",
+   "X1"
+  ],
+  [
+   "B",
+   "B",
+   "X1"
+  ],
+  [
+   "C",
+   "C",
+   "X1"
+  ]
+ ],
+ "cfg": {
+  "PIV": 3,
+  "RECLAIM_BARS": 3,
+  "SWEEP_BREAK": 0.001,
+  "DEPTH_MIN": 0.001,
+  "DEPTH_MAX": 0.04,
+  "STOP_BUF": 0.002,
+  "RISK_MIN": 0.002,
+  "RISK_MAX": 0.08,
+  "RR_MIN": 2.0,
+  "CAP": 96,
+  "CHASE": 0.02,
+  "COOLDOWN": 16,
+  "FEE": 0.16,
+  "SLIP": 0.1,
+  "FUND_8H": 0.01,
+  "ATR_STOP_MULT": 1.5,
+  "TIME_STOP_BARS": 12,
+  "TIME_STOP_MFE_R": 0.5,
+  "MIN_BARS": 2000,
+  "MIN_SEG": 1000,
+  "EQL_TOL": 0.003,
+  "EQL_MIN_GAP": 6,
+  "EQL_MAX_AGE": 150,
+  "POOL_MAX_AGE": 80,
+  "BSL_MAX_AGE": 300,
+  "BSL_MIN_DIST": 0.003,
+  "VOL_WIN": 20,
+  "DISP_ATR": 1.5,
+  "DISP_CLOSE_TOP": 0.6,
+  "DISP_WINDOW": 12,
+  "FILL_WINDOW": 24,
+  "CLEAR_LOW_ATR": 2.0,
+  "COMP_Q": 30,
+  "COMP_VOL": 0.8,
+  "EXEC_MULTS": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "STEP": 900
+ },
+ "cuts": {
+  "t0": 1770252300.0,
+  "t1": 1796171400.0,
+  "cut1": 1785803760.0,
+  "cut2": 1790987580.0,
+  "margin_bars": 150
+ },
+ "rules_sha256": "b72ad710ebcad0d01ab1d0a35f73717a00adc016b1b97d212d0bec452ab3089c",
+ "frozen_utc": "2026-12-02 01:34:38"
+}
