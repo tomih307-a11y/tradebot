@@ -1,0 +1,24 @@
+# Crypto Hunter — example settings (NO secrets here; real keys live in environment variables only)
+exchange:
+  name: MEXC
+  market: usdt_perpetual_futures
+  api_key_env: MEXC_API_KEY          # export / setx these locally; never commit them, never paste them in chat
+  api_secret_env: MEXC_API_SECRET
+  permissions_required: [read_market_data]   # trading permission only after paper-trading is accepted; NEVER enable withdrawal
+strategy:
+  direction: long_only
+  signal_timeframe: 1h
+  entry_refinement_timeframe: 15m
+  model: null                         # no model passed the acceptance gate yet
+risk:
+  risk_per_trade: 0.02                # fraction of equity risked per trade (position size = risk / stop distance)
+  max_leverage: 5
+  max_concurrent_positions: 5
+  max_total_open_risk: 0.08
+  max_daily_loss: 0.04
+  kill_switch_file: STOP              # creating this file halts all order activity immediately
+costs_assumed:
+  taker_fee_per_side_pct: 0.02        # read per-contract takerFeeRate from /contract/detail at runtime
+  slippage_per_market_side_pct: 0.05
+  funding_per_8h_pct: 0.01
+mode: backtest                        # backtest | paper | live  (live requires manual change AND a signed-off paper report)

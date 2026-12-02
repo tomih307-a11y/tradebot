@@ -1,0 +1,45 @@
+== ping / server time
+200 {'success': True, 'code': 0, 'data': 1796242052016} server_ts vs local: 1796242052016 1796242051
+
+== contract detail
+contracts total 1186 USDT-margined 1104 states: {0: 1104}
+fields: ['amountScale', 'apiAllowed', 'appraisal', 'askLimitPriceRate', 'automaticDelivery', 'baseCoin', 'baseCoinIconUrl', 'baseCoinId', 'baseCoinName', 'bidLimitPriceRate', 'conceptPlate', 'conceptPlateId', 'contractSize', 'countryConfigContractMaxLeverage', 'createTime', 'depthStepList', 'displayName', 'displayNameEn', 'feeRateMode', 'feeRateType', 'fn', 'futureType', 'id', 'indexOrigin', 'initialMarginRate', 'isHidden', 'isHot', 'isMaxLeverage', 'isNew', 'isZeroFeeRate', 'isZeroFeeSymbol', 'leverageFeeRates', 'limitMaxVol', 'liquidationFeeRate', 'maintenanceMarginRate', 'makerFeeRate', 'marketOrderMaxLevel', 'marketOrderPriceLimitRate1', 'marketOrderPriceLimitRate2', 'maxLeverage', 'maxNumOrders', 'maxVol', 'minLeverage', 'minVol', 'openingCountdownOption', 'openingTime', 'positionOpenType', 'preMarket', 'priceCoefficientVariation', 'priceScale', 'priceUnit', 'quoteCoin', 'quoteCoinName', 'regularMaxLeverage', 'riskBaseVol', 'riskIncrImr', 'riskIncrMmr', 'riskIncrVol', 'riskLevelLimit', 'riskLimitCustom', 'riskLimitMode', 'riskLimitType', 'riskLongShortSwitch', 'settleCoin', 'showAppraisalCountdown', 'showBeforeOpen', 'state', 'stopOnlyFair', 'symbol', 'tagIdList', 'takerFeeRate', 'tempMaxLeverageLimited', 'threshold', 'tieredFeeRates', 'triggerProtect', 'type', 'typeLabel', 'vid', 'volScale', 'volUnit']
+BTC_USDT {'contractSize': 0.0001, 'priceUnit': 0.1, 'volUnit': 1, 'minVol': 1, 'maxVol': 400000, 'takerFeeRate': 0.0001, 'makerFeeRate': 0, 'minLeverage': 1, 'maxLeverage': 500, 'state': 0, 'createTime': 1591242684000, 'openingTime': 0, 'apiAllowed': True, 'isNew': False, 'isHot': False, 'indexOrigin': ['BITGET', 'BYBIT', 'BINANCE', 'HTX', 'UPBIT', 'OKX', 'MEXC', 'KUCOIN']}
+ETH_USDT {'contractSize': 0.01, 'priceUnit': 0.01, 'volUnit': 1, 'minVol': 1, 'maxVol': 70000, 'takerFeeRate': 0.0002, 'makerFeeRate': 0, 'minLeverage': 1, 'maxLeverage': 500, 'state': 0, 'createTime': 1591243107000, 'openingTime': 0, 'apiAllowed': True, 'isNew': False, 'isHot': False, 'indexOrigin': ['BITGET', 'BYBIT', 'BINANCE', 'HTX', 'UPBIT', 'OKX', 'MEXC', 'KUCOIN']}
+EVAA_USDT {'contractSize': 0.1, 'priceUnit': 0.0001, 'volUnit': 1, 'minVol': 1, 'maxVol': 27000, 'takerFeeRate': 0, 'makerFeeRate': 0, 'minLeverage': 1, 'maxLeverage': 50, 'state': 0, 'createTime': 1759405310000, 'openingTime': 1759486200000, 'apiAllowed': True, 'isNew': False, 'isHot': True, 'indexOrigin': ['BITGET', 'LBANK', 'BINANCE_FUTURE', 'BINANCETICKER', 'MEXC', 'KUCOIN']}
+apiAllowed values: {'False': 8, 'True': 1096}
+takerFeeRate distribution: {'0': 119, '0.0001': 5, '0.0002': 529, '0.0004': 449, '0.001': 2}
+createTime present: 1104 of 1104
+
+== ticker (OI / funding / volume now)
+ticker fields: ['amount24', 'ask1', 'bid1', 'contractId', 'fairPrice', 'fundingRate', 'high24Price', 'holdVol', 'indexPrice', 'lastPrice', 'lower24Price', 'maxBidPrice', 'minAskPrice', 'riseFallRate', 'riseFallRates', 'riseFallRatesOfTimezone', 'riseFallValue', 'symbol', 'timestamp', 'volume24']
+BTC: {'contractId': 10, 'symbol': 'BTC_USDT', 'lastPrice': 59690.5, 'bid1': 59690.5, 'ask1': 59690.6, 'volume24': 498561999, 'amount24': 2981237706.11518, 'holdVol': 971973360, 'lower24Price': 59186.7, 'high24Price': 60727.7, 'riseFallRate': 0.0003, 'riseFallValue': 23.4, 'indexPrice': 59706, 'fairPrice': 59690.5, 'fundingRate': 7.1e-05, 'maxBidPrice': 65676.6, 'minAskPrice': 53735.4, 'timestamp': 1796242050862, 'riseFallRates': {'zone': 'UTC+8', 'r': 0.0003, 'v': 23.4, 'r7': 0.0236, 'r30': -0.2295, 'r90': -0.2659, 'r180': -0.0118, 'r365': -0.3426}, 'riseFallRatesOfTimezone': [-0.0154, 0.0003, 0.0003]}
+
+== kline depth (earliest bar returned when asking from 1000 days ago, 1500 bars per request)
+Min1 bars from -1000d: 0 | from -400d: 0 first None | from -60d: 0 | fields: ['amount', 'close', 'high', 'low', 'open', 'realClose', 'realHigh', 'realLow', 'realOpen', 'time', 'vol']
+Min5 bars from -1000d: 0 | from -400d: 0 first None | from -60d: 1500 | fields: ['amount', 'close', 'high', 'low', 'open', 'realClose', 'realHigh', 'realLow', 'realOpen', 'time', 'vol']
+Min15 bars from -1000d: 0 | from -400d: 0 first None | from -60d: 1500 | fields: ['amount', 'close', 'high', 'low', 'open', 'realClose', 'realHigh', 'realLow', 'realOpen', 'time', 'vol']
+Min60 bars from -1000d: 1500 | from -400d: 1500 first 2025-10-28 | from -60d: 1440 | fields: ['amount', 'close', 'high', 'low', 'open', 'realClose', 'realHigh', 'realLow', 'realOpen', 'time', 'vol']
+Hour4 bars from -1000d: 1500 | from -400d: 1500 first 2025-10-29 | from -60d: 360 | fields: ['amount', 'close', 'high', 'low', 'open', 'realClose', 'realHigh', 'realLow', 'realOpen', 'time', 'vol']
+Day1 bars from -1000d: 1000 | from -400d: 400 first 2025-10-29 | from -60d: 60 | fields: ['amount', 'close', 'high', 'low', 'open', 'realClose', 'realHigh', 'realLow', 'realOpen', 'time', 'vol']
+
+== funding rate history
+BTC_USDT 200 keys ['pageSize', 'totalCount', 'totalPage', 'currentPage', 'resultList'] totalCount 1618 pages 17 sample {'symbol': 'BTC_USDT', 'fundingRate': 7.6e-05, 'settleTime': 1796227200000, 'collectCycle': 8, 'fundingType': 0}
+   oldest page first/last settleTime: 1750147200000 1749657600000
+EVAA_USDT 200 keys ['pageSize', 'totalCount', 'totalPage', 'currentPage', 'resultList'] totalCount 2553 pages 26 sample {'symbol': 'EVAA_USDT', 'fundingRate': -0.00091, 'settleTime': 1796241600000, 'collectCycle': 4, 'fundingType': 0}
+   oldest page first/last settleTime: 1760241600000 1759492800000
+
+== order book / trades / OI history (snapshots only?)
+depth 200 {'success': True, 'code': 0, 'data': {'cts': None, 'asks': [[59690.6, 180589, 1], [59690.7, 29995, 1], [59690.8, 14191, 1], [59690.9, 6715, 1], [59691, 7142, 1]], 'bids': [[59690.5, 145839, 1], [59690.4, 6744, 1], [59690.3, 6713, 1], [59690.2, 6709, 1], [59690.1, 6705, 1]], 'version': 44091354190, '
+deals 200 {'success': True, 'code': 0, 'data': [{'p': 59690.6, 'v': 6222, 'T': 1, 'O': 2, 'M': 2, 't': 1796242059329, 'i': '17256159149', 'cts': '1796242059329'}, {'p': 59690.6, 'v': 538, 'T': 1, 'O': 2, 'M': 2, 't': 1796242059320, 'i': '17256159148', 'cts': '1796242059320'}, {'p': 59697.5, 'v': 4, 'T': 2, 'O
+/api/v1/contract/open_interest/BTC_USDT -> HTTPError HTTP Error 404: Not Found None
+/api/v1/contract/openInterest?symbol=BTC_USDT -> HTTPError HTTP Error 404: Not Found None
+/api/v1/contract/ticker?symbol=BTC_USDT -> 200 {'success': True, 'code': 0, 'data': {'contractId': 10, 'symbol': 'BTC_USDT', 'lastPrice': 59697.6, 'bid1': 59697.5, 'ask1': 59697.6, 'volume24': 498562492, 'amount24': 2981240649.1537, 'holdVol': 971
+/api/v1/contract/index_price/BTC_USDT -> 200 {'success': True, 'code': 0, 'data': {'symbol': 'BTC_USDT', 'indexPrice': 59714.8, 'timestamp': 1796242061094}}
+/api/v1/contract/fair_price/BTC_USDT -> 200 {'success': True, 'code': 0, 'data': {'symbol': 'BTC_USDT', 'fairPrice': 59697.5, 'timestamp': 1796242061447}}
+/api/v1/contract/funding_rate/BTC_USDT -> 200 {'success': True, 'code': 0, 'data': {'symbol': 'BTC_USDT', 'fundingRate': 7.1e-05, 'maxFundingRate': 0.0018, 'minFundingRate': -0.0018, 'collectCycle': 8, 'nextSettleTime': 1796256000000, 'timestamp'
+/api/v1/contract/risk_reverse/BTC_USDT -> 200 {'success': True, 'code': 0, 'data': {'symbol': 'BTC_USDT', 'currency': 'USDT', 'available': 120205014.0481664, 'timestamp': 1796242061898}}
+/api/v1/contract/risk_reverse/history?symbol=BTC_USDT&page_num=1&page_size=5 -> 200 {'success': True, 'code': 0, 'data': {'pageSize': 5, 'totalCount': 42, 'totalPage': 9, 'currentPage': 1, 'resultList': [{'symbol': 'BTC_USDT', 'currency': 'USDT', 'available': 120205006.1875252, 'snap
+
+== rate-limit behaviour: 25 quick detail-less requests
+elapsed 3.8 s; statuses: {'200': 25} rate headers: {}

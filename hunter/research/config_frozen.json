@@ -1,0 +1,122 @@
+{
+ "models": {
+  "A": {
+   "variant": "A48_C1_T15",
+   "exit": "ATR2",
+   "sel_exp_R": 0.011953774505655832,
+   "n_sel": 230,
+   "basis": "validation",
+   "neighbours": [
+    "A24_C1_T15",
+    "A72_C1_T15"
+   ],
+   "n_combinations_considered": 108
+  },
+  "B": {
+   "variant": "B_none_T0",
+   "exit": "ATR2",
+   "sel_exp_R": -0.07120371313271931,
+   "n_sel": 5061,
+   "basis": "validation",
+   "neighbours": [
+    "B_none_T2",
+    "B_none_T15"
+   ],
+   "n_combinations_considered": 90
+  }
+ },
+ "variants": [
+  "A48_C1_T15",
+  "A24_C1_T15",
+  "A72_C1_T15",
+  "B_none_T0",
+  "B_none_T2",
+  "B_none_T15"
+ ],
+ "ctrl": [
+  [
+   "A48_C1_T15",
+   "ATR2"
+  ],
+  [
+   "A24_C1_T15",
+   "ATR2"
+  ],
+  [
+   "A72_C1_T15",
+   "ATR2"
+  ],
+  [
+   "B_none_T0",
+   "ATR2"
+  ],
+  [
+   "B_none_T2",
+   "ATR2"
+  ],
+  [
+   "B_none_T15",
+   "ATR2"
+  ]
+ ],
+ "cfg": {
+  "PIV": 3,
+  "RECLAIM_BARS": 3,
+  "SWEEP_BREAK": 0.001,
+  "DEPTH_MIN": 0.001,
+  "DEPTH_MAX": 0.04,
+  "STOP_BUF": 0.002,
+  "RISK_MIN": 0.002,
+  "RISK_MAX": 0.08,
+  "RR_MIN": 2.0,
+  "CAP": 48,
+  "CHASE": 0.02,
+  "COOLDOWN": 16,
+  "FEE": 0.16,
+  "SLIP": 0.05,
+  "FUND_8H": 0.01,
+  "ATR_STOP_MULT": 1.5,
+  "TIME_STOP_BARS": 12,
+  "TIME_STOP_MFE_R": 0.5,
+  "MIN_BARS": 2000,
+  "MIN_SEG": 500,
+  "EQL_TOL": 0.003,
+  "EQL_MIN_GAP": 6,
+  "EQL_MAX_AGE": 150,
+  "POOL_MAX_AGE": 80,
+  "BSL_MAX_AGE": 300,
+  "BSL_MIN_DIST": 0.003,
+  "VOL_WIN": 20,
+  "DISP_ATR": 1.5,
+  "DISP_CLOSE_TOP": 0.6,
+  "DISP_WINDOW": 12,
+  "FILL_WINDOW": 24,
+  "CLEAR_LOW_ATR": 2.0,
+  "COMP_Q": 30,
+  "COMP_VOL": 0.8,
+  "EXEC_MULTS": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "STEP": 3600,
+  "CAP15": 192,
+  "TRAIL_ATR": 3.0,
+  "ATR2_MULT": 2.0,
+  "TS_BARS_1H": 12,
+  "CONFIRM_BARS_15": 16,
+  "FEE_TAKER": 0.02,
+  "FEE_MAKER": 0.0,
+  "LEGACY_FEE": 0.16,
+  "LEGACY_SLIP": 0.1
+ },
+ "cuts": {
+  "t0": 1749517200.0,
+  "t1": 1796169600.0,
+  "cut1": 1777508640.0,
+  "cut2": 1786839120.0,
+  "margin_bars": 120
+ },
+ "rules_sha256": "d0f7b8a176290630bf856875610e6e8fd3085b4261d7091bc65705ab23d0e077",
+ "frozen_utc": "2026-12-02 20:00:07"
+}

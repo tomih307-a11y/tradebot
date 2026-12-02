@@ -1,0 +1,4 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+# research code only: no exchange library is needed. A live engine (not built, gated by the research result) would add: requests / websockets, sqlalchemy (SQLite), fastapi+uvicorn or streamlit for the dashboard.

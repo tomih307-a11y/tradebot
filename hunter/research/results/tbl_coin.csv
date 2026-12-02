@@ -1,0 +1,3 @@
+model,coins_traded,coins_ge5,coins_positive,worst3,best3
+A,78,3,1,"ASTER(-3.5R), RUNE(-2.4R), LTC(+4.2R)","ASTER(-3.5R), RUNE(-2.4R), LTC(+4.2R)"
+B,147,146,32,"MYX(-25.5R), DOT(-24.0R), XRP(-23.9R)","ZRO(+10.4R), ARIA(+10.9R), CAP(+14.4R)"
