@@ -1,0 +1,4 @@
+results/trades_devval.csv.gz
+results/signals_devval.csv.gz
+*.log
+__pycache__/
