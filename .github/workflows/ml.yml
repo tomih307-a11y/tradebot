@@ -13,11 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test
-        run: pip install -q numpy && python3 smc_confirm.py 2>&1 | tee ml.txt | tail -300
+        run: pip install -q numpy && python3 fetch_data.py 2>&1 | tee ml.txt | tail -300
       - name: Publish
         if: always()
         run: |
-          mkdir /tmp/out && cp ml.txt /tmp/out/ 2>/dev/null || true
+          mkdir /tmp/out && cp ml.txt /tmp/out/ 2>/dev/null || true; cp -r data_export /tmp/out/ 2>/dev/null || true
           cd /tmp/out && git init -q && git checkout -q -b ml-results
           git config user.name "bot" && git config user.email "bot@example.com"
           git add -A && git commit -q -m "ml" || true
