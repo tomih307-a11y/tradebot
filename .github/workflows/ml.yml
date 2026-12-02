@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test
-        run: pip install -q numpy && python3 hunter/research/fetch_old.py 2>&1 | tee ml.txt | tail -300
+        run: pip install -q numpy && python3 hunter/research/mexc_specs.py 2>&1 | tee ml.txt | tail -300
       - name: Publish
         if: always()
         run: |
