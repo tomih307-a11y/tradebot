@@ -13,12 +13,15 @@ Definitions
            Secondary exit = fixed +2R on the same trades. Time cap 24h (96 bars) -> exit at the close. Costs: fees+exit slippage 0.26% + entry slippage 0.1% (market) + funding 0.01%/8h.
  Context variant ('HTF'): 1H close above 1H SMA20 AND the sweep/swing low within 3% of the lowest low of the last 30 closed 4H bars.   Control: random bars, stop = lowest low of last 20 bars, same exits/filters.
 Metrics per model: trades, win%, avg win R, avg loss R, expectancy (R and %), profit factor, max drawdown (R, 1R risk per trade), Sharpe (monthly R), share hitting 2R, 5 chronological folds, BTC regime, concentration."""
-import time
+import csv, gzip, os, time
 from bisect import bisect_right
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import numpy as np
-import scanner as S
+try:
+    import scanner as S
+except Exception:
+    S = None
 
 now = int(time.time()); DAYS = 300
 ETF = {"SOXL", "SOXS", "MUU", "MVLL", "DRAM", "SKHY", "QQQ", "SPY", "NVIDIA", "US30", "TESLA", "BITO", "SPCX"}
@@ -28,6 +31,16 @@ COST, CAP = 0.26, 96
 
 
 def fetch(sym, itv="Min15", step=900, days=DAYS):
+    """OFFLINE MODE: set DATA_DIR to the exported folder (15m/, 1h/, 1d/ with <SYMBOL>.csv.gz) and no network is used."""
+    dd = os.environ.get("DATA_DIR")
+    if dd:
+        folder = {"Min15": "15m", "Min60": "1h", "Day1": "1d"}[itv]
+        path = f"{dd}/{folder}/{sym}.csv.gz"
+        if not os.path.exists(path): return {k: np.array([]) for k in ("time", "open", "high", "low", "close", "vol")}
+        with gzip.open(path, "rt") as f:
+            rows = list(csv.reader(f))[1:]
+        a = np.array(rows, float)
+        return {k: a[:, i] for i, k in enumerate(("time", "open", "high", "low", "close", "vol"))}
     a, b = now - days * 86400, now
     out = {k: [] for k in ("time", "open", "high", "low", "close", "vol")}
     while a < b:
@@ -185,10 +198,14 @@ def per_coin(sym):
     return out
 
 
-detail = {x["symbol"]: x for x in S.get("https://contract.mexc.com/api/v1/contract/detail")["data"]}
-syms = [x["symbol"] for x in S.get("https://contract.mexc.com/api/v1/contract/ticker")["data"] if x["symbol"].endswith("_USDT") and x["symbol"] in detail
-        and S.is_crypto(detail[x["symbol"]]) and float(x.get("amount24") or 0) >= 300_000 and not x["symbol"][:-5].endswith("STOCK")
-        and x["symbol"][:-5] not in ETF and x["symbol"][:-5] not in STABLE][:150]
+if os.environ.get("DATA_DIR"):
+    import json
+    syms = json.load(open(os.environ["DATA_DIR"] + "/symbols.json"))["symbols"][: int(os.environ.get("LIMIT", 150))]
+else:
+    detail = {x["symbol"]: x for x in S.get("https://contract.mexc.com/api/v1/contract/detail")["data"]}
+    syms = [x["symbol"] for x in S.get("https://contract.mexc.com/api/v1/contract/ticker")["data"] if x["symbol"].endswith("_USDT") and x["symbol"] in detail
+            and S.is_crypto(detail[x["symbol"]]) and float(x.get("amount24") or 0) >= 300_000 and not x["symbol"][:-5].endswith("STOCK")
+            and x["symbol"][:-5] not in ETF and x["symbol"][:-5] not in STABLE][:150]
 with ThreadPoolExecutor(6) as ex:
     R = [r for part in ex.map(per_coin, syms) for r in part]
 print(f"عملات {len(syms)} · صفقات مرشحة {len(R)} · " + ", ".join(f"{m}={sum(r['model']==m for r in R)}" for m in ("A", "B", "C", "CTRL")))
