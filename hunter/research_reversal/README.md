@@ -1,0 +1,3 @@
+# hunter/research_reversal — Reversal Entry Zones (بحث فقط)
+PREREG_REVERSAL.md (القواعد المثبتة) · REVERSAL_METHODOLOGY.md · REVERSAL_RESULTS.md · REVERSAL_FAILURES.md · config_frozen_reversal.json (الخلايا المثبتة) · results_dev/ results_final/ results_final_secondary/ (جداول) · raw_data/ (الإشارات والصفقات المحاكاة لكل عقد: dev/final × Min15/Min5 + meta + universe.json) · الكود: rev_lib.py rev_batch.py rev_stats.py rev_dev_analysis.py rev_final_analysis.py rev_hlong.py indicators.py rev_selftest.py test_indicators.py.
+إعادة التشغيل: .github/workflows/reversal.yml (جلب مجزأ قابل للاستئناف على GitHub، الفرع reversal-results يحمل التقدم) ثم rev_dev_analysis.py ثم rev_final_analysis.py.

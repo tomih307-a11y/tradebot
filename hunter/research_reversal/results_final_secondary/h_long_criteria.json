@@ -1,0 +1,1 @@
+{"exp>0 & CI lo>0 @0.20%": true, "n>=200": true, "beats random (paired CI lo>0)": true, "no top5 contracts >0": true, "no best month >0": false, "both halves >0": false}
