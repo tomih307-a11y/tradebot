@@ -1,0 +1,529 @@
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:52: RuntimeWarning: invalid value encountered in divide
+  hi, lo = M.rmax(h, 96), M.rmin(l, 96); X["range24_atr"] = (hi - lo) / a1; X["pos24"] = (c - lo) / (hi - lo)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: divide by zero encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:54: RuntimeWarning: invalid value encountered in divide
+  b = M.rmean(v, 96, 1); X["vr1"] = v / b; X["vr4"] = M.rmean(v, 4) / b; X["vr12"] = M.rmean(v, 12) / b; X["vr48_vs_3d"] = M.rmean(v, 48) / M.rmean(v, 288, 48)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: divide by zero encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:56: RuntimeWarning: invalid value encountered in divide
+  quiet_hv = ((v / b >= 1.5) & ((h - l) <= 0.7 * a15)).astype(float); X["absorb16"] = pd.Series(quiet_hv).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:57: RuntimeWarning: invalid value encountered in divide
+  sgn = np.sign(c - o) * v; X["vol_pressure16"] = pd.Series(sgn).rolling(16, min_periods=16).sum().values / pd.Series(v).rolling(16, min_periods=16).sum().values
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: divide by zero encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py:71: RuntimeWarning: invalid value encountered in divide
+  X["fund_signed"] = d * r; X["fund_z"] = d * np.where(ok, (frates[jj] - fm[jj]) / fs[jj], np.nan); X["fund_chg3"] = d * np.where(ok, frates[jj] - r3[jj], np.nan)
+/home/runner/.local/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+Traceback (most recent call last):
+  File "/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py", line 192, in <module>
+    if cmd == "run": run(sys.argv[2], sys.argv[3])
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_discovery.py", line 156, in run
+    tree = DecisionTreeClassifier(max_depth=3, min_samples_leaf=200, random_state=0).fit(dv[featcols].fillna(-999).values, dv.launch.values)
+  File "/home/runner/.local/lib/python3.14/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/sklearn/tree/_classes.py", line 1015, in fit
+    super()._fit(
+    ~~~~~~~~~~~~^
+        X,
+        ^^
+    ...<2 lines>...
+        check_input=check_input,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/sklearn/tree/_classes.py", line 252, in _fit
+    self._compute_missing_values_in_feature_mask(X)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/sklearn/tree/_classes.py", line 217, in _compute_missing_values_in_feature_mask
+    _assert_all_finite_element_wise(X, xp=np, allow_nan=True, **common_kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/sklearn/utils/validation.py", line 186, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains infinity or a value too large for dtype('float32').
