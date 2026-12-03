@@ -4,9 +4,9 @@
  "bars": 2372,
  "results": {
   "s35": {
-   "n_failed": 22,
-   "n_below": 10,
-   "n_above": 12,
+   "n_failed": 29,
+   "n_below": 14,
+   "n_above": 15,
    "bars": 2372,
    "examples": {
     "2025-10-28": {
@@ -41,7 +41,12 @@
      "P": -4.82,
      "S": -4.74,
      "z": 0.88,
-     "failed_within_6d": []
+     "failed_within_6d": [
+      [
+       5,
+       "failed_bounce_below"
+      ]
+     ]
     },
     "2025-01-16": {
      "P": 1.02,
@@ -68,9 +73,9 @@
    }
   },
   "s4": {
-   "n_failed": 70,
-   "n_below": 28,
-   "n_above": 42,
+   "n_failed": 72,
+   "n_below": 29,
+   "n_above": 43,
    "bars": 2372,
    "examples": {
     "2025-10-28": {
