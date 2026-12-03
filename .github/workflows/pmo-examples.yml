@@ -1,0 +1,35 @@
+name: pmo-examples
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-pmo-examples.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pmo-examples
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch stored events
+        run: |
+          rm -rf store && git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store
+          cd store && git config user.name bot && git config user.email bot@example.com
+      - name: Draw example charts (random hits and misses, seeded)
+        run: |
+          set -o pipefail
+          pip install -q numpy pandas matplotlib
+          read -r TF < .github/run-pmo-examples.txt
+          TF=${TF#\#}; [ -z "$(echo $TF | tr -d ' ')" ] && TF=Hour4
+          DIR=phase2_4h; [ "$TF" = "Day1" ] && DIR=phase2
+          rm -rf store/$DIR/examples; mkdir -p store/$DIR/examples
+          cd hunter/research_pmo_touch_v2
+          python3 pmo_examples.py ../../store/$DIR ../../store/$DIR/examples --tf $TF --per 3 2>&1 | tee ../../ex_log.txt | tail -15
+      - name: Store
+        run: |
+          cd store && git add -A && git commit -q -m "pmo example charts" || true
+          git push -q origin HEAD:pmo-results --force
