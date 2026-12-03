@@ -2,7 +2,10 @@
 import glob, json, os, sys
 import numpy as np, pandas as pd
 data, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True)
-df = pd.concat([pd.read_csv(f) for f in glob.glob(f"{data}/events/*.csv.gz") if os.path.getsize(f) > 30], ignore_index=True)
+def _read(f):
+    try: return pd.read_csv(f)
+    except pd.errors.EmptyDataError: return None  # contracts with no events write an empty file
+df = pd.concat([x for x in (_read(f) for f in glob.glob(f"{data}/events/*.csv.gz")) if x is not None and len(x)], ignore_index=True)
 df["day"] = pd.to_datetime(df.tc, unit="s").dt.strftime("%Y-%m-%d")
 CUT1, CUT2 = pd.Timestamp("2024-07-12", tz="UTC").timestamp(), pd.Timestamp("2025-09-23", tz="UTC").timestamp()
 df["period"] = np.where(df.tc < CUT1, "dev", np.where(df.tc < CUT2, "val", "final"))
