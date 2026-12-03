@@ -17,3 +17,11 @@ FOLLOW-UP 2026-12-03 (after closing report): pmo_struct_stats.py changed (hide R
 efb9a9b97bd8eb754e4a1e678306ac0fd76491f7da1aff6625c06d41da570971  pmo_struct_tests_v2.py
 a2e1acc169cd810f574208795288a37c21bd96bfbcacca61a7781a4ba6125588  PREREG_PMO_IMPULSE.md
 0d1430af693a8633e47087bb0283917a17b11c15e2a9458e9e780f83a517effa  ADDENDUM_2_PMO_IMPULSE.md
+
+FOLLOW-UP 2 2026-12-03 (user-approved option 1; see ADDENDUM_3): stats script restricts R0 to the 111 contracts eligible in the new study (data capped at DATA_END), lists the 16 excluded, asserts equal contract sets. Engine, tests, PREREG, ADDENDUM_2, R0, Holm family and criteria untouched. Engine output (127 contracts, 111 ok) kept as is.
+5ce735c80605758b6829d6b549aac206bf1d07b91cf41a470070734ceca02160  pmo_struct_stats.py
+fae2330356b949b129d41adb0404932e7648dd85d071bb947b56d22e26e9946b  ADDENDUM_3_PMO_IMPULSE.md
+0528a1cfe57706356c87f1a6a49607b7d5ee6685e77eb2fe0b6a743386cb700b  pmo_struct_v2.py
+efb9a9b97bd8eb754e4a1e678306ac0fd76491f7da1aff6625c06d41da570971  pmo_struct_tests_v2.py
+a2e1acc169cd810f574208795288a37c21bd96bfbcacca61a7781a4ba6125588  PREREG_PMO_IMPULSE.md
+0d1430af693a8633e47087bb0283917a17b11c15e2a9458e9e780f83a517effa  ADDENDUM_2_PMO_IMPULSE.md

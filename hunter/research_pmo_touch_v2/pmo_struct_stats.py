@@ -52,7 +52,14 @@ r0, r0f = rd(R0DIR); h = hashlib.sha256()
 for f in sorted(glob.glob(f"{R0DIR}/*.csv.gz")): h.update(open(f, "rb").read())
 sha = h.hexdigest(); sha_ok = sha == R0_SHA; print(f"R0 files={len(r0f)} sha256={sha} matches frozen value: {sha_ok}")
 if not sha_ok and not SYNTH: sys.exit("R0 sha256 differs from FREEZE_PMO_IMPULSE.txt: refusing to run (use --allow-synthetic only for synthetic test data)")
-assert set(r0.sym.unique()) == set(syms), f"R0 contract set differs from the new study's: only in R0={sorted(set(r0.sym.unique()) - set(syms))[:5]}, only in new={sorted(set(syms) - set(r0.sym.unique()))[:5]}"        # ADDENDUM_2 follow-up: identical contract sets
+# ADDENDUM_3: R0 is restricted to the contracts eligible in the new study (data capped at DATA_END); contracts only R0 qualified for (thanks to bars after DATA_END) are excluded and listed with the reason
+_r0s = set(r0.sym.unique()); _excl = sorted(_r0s - set(syms)); assert not (set(syms) - _r0s), f"contracts only in the new study: {sorted(set(syms) - _r0s)[:5]}"
+_mm = {m["sym"]: m for m in meta}; _rows = []
+for _s in _excl:
+    _m = _mm.get(_s, {}); _why = [w for w, bad in (("d1<400", _m.get("d1", 0) < 400), ("d4<600", _m.get("d4", 0) < 600), ("m15<=1000", _m.get("m15", 0) <= 1000)) if bad]
+    _rows.append(dict(sym=_s, new_d1=_m.get("d1"), new_d4=_m.get("d4"), new_m15=_m.get("m15"), new_ok=_m.get("ok"), reason="below history minimum when data is capped at DATA_END: " + ",".join(_why)))
+pd.DataFrame(_rows).to_csv(f"{OUT}/excluded_contracts.csv", index=False); r0 = r0[r0.sym.isin(syms)].copy()
+assert set(r0.sym.unique()) == set(syms), "contract sets differ after restriction"; print(f"R0 restricted to the {len(syms)} contracts of the new study; excluded {len(_excl)}: {_excl}")
 assert (new.sig_time.dropna() < T_HI).all() and (new.t_alert < T_HI).all(), "a row at/after T_HI exists"
 # R0: only fam=AT, scenarios A/B, Dev+Val windows, the same contracts; duplicate keys from the old segment bug removed (first occurrence in file order; outcome-independent)
 r0 = r0[(r0.fam == "AT") & r0.scen.isin(SCENS) & r0.sym.isin(syms) & r0.sig_time.notna()].copy(); r0["window"] = window(r0.sig_time.values); n_r0_all = len(r0); r0 = r0[r0.window != "x"]
