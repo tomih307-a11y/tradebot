@@ -1,0 +1,34 @@
+{
+ "T1_replay_many_cut_points": {
+  "ok": true,
+  "detail": "cuts=112 stage_comparisons=5932 violations=0 []"
+ },
+ "T1b_htf_alerts_truncation": {
+  "ok": true,
+  "detail": "alerts compared=1480 mismatches=0 []"
+ },
+ "T2_independent_reference_all_arms": {
+  "ok": true,
+  "detail": "keys compared=20492 per_arm={'SL': 2930, 'SP_rt': 2928, 'S_rt_ff': 2926, 'SP': 2928, 'S_rt': 2926, 'S': 2926, 'SP_rt_ff': 2928} missing=0 extra=0 mismatches=0 []"
+ },
+ "T3_in_simulator_asserts_fire": {
+  "ok": true,
+  "detail": "{'first_cross one bar early': True, 'first_cross from break-1': True, 'first_cross second cross': True, 'fill one bar early': True, 'fill in arming bar': True, 'fill after window': True}"
+ },
+ "T4_single_candle_cases": {
+  "ok": true,
+  "detail": "cases run=27 failures=0 []"
+ },
+ "T5_no_edge_random_walk": {
+  "ok": true,
+  "detail": "cells=14 cells_with_apparent_edge=[]"
+ },
+ "T6_data_hygiene": {
+  "ok": true,
+  "detail": "rows=20492 gap_hole_segments_used=168 fill_kind={'touch': 6172, 'gap_open': 889} k_le_x_true=192 late_alert_trades_with_controls=152 funding_pages_fetched=10 violations=[]"
+ },
+ "T7_margin_applies_only_to_rt_arms": {
+  "ok": true,
+  "detail": "symbols=4 margins=[0, 0.2%] violations=0 []"
+ }
+}

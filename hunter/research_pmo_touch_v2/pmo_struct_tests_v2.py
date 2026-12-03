@@ -168,7 +168,7 @@ def known_by(F_, f):
     a = int(F_[f]); sg = F_.get("sig_time"); return max(a + (1800 if f in ("fill_time", "end_time", "entry_time") else 0), 0 if isn(sg) else int(sg) + 1800)   # a fill/cancel at bar k needs bar k+1 to exist (last = n-2)
 rng = np.random.default_rng(2024); viol = []; n_cuts = 0; n_stage_cmp = 0; n_missing_in_trunc = 0
 for sym in SYMS[:8]:
-    d1, d4, m15, T, full = DATA[sym]; fnd = (FUND[sym][0], FUND[sym][1]); fr = full.set_index(KEY, drop=False)
+    d1, d4, m15, T, full = DATA[sym]; fnd = (FUND[sym][0], FUND[sym][1]); nd = int(full.duplicated(KEY).sum()); viol += [("duplicate alert rows", sym, nd)] if nd else []; fr = full.drop_duplicates(KEY).set_index(KEY, drop=False)
     evs = []
     for f, ex in STAGES[:5]:
         v = full[f].dropna().astype(np.int64).values + ex; evs += list(v)
@@ -180,7 +180,7 @@ for sym in SYMS[:8]:
         try: tr = pd.DataFrame(S.run_arms(sym, Tc, m15c, META, fnd, seed=1))
         except AssertionError as e: viol.append(("assert in truncated run", sym, cut, str(e)[:80])); continue
         if not len(tr): continue
-        trk = tr.set_index(KEY, drop=False)
+        trk = tr.drop_duplicates(KEY).set_index(KEY, drop=False)
         for key, T_ in trk.iterrows():
             if key not in fr.index: viol.append(("row only in truncated data", sym, key)); continue
             F_ = fr.loc[key]
@@ -200,7 +200,7 @@ for sym in SYMS[:8]:
                 if T_ is None or isn(T_.get(f)) or int(T_.get(f)) != int(a): viol.append(("stage known at cut is missing/different on truncated data", sym, key, f, a, None if T_ is None else T_.get(f), "cut", cut, "cut-ta", cut - key[3])); n_missing_in_trunc += 1
             if T_ is not None and not isn(F_.get("break_time")) and int(F_["break_time"]) <= cut:
                 for f in STATIC:
-                    if not isn(F_.get(f)) and not (F_[f] == T_.get(f) or (isinstance(F_[f], float) and np.isclose(F_[f], T_.get(f), rtol=0, atol=1e-9))): viol.append(("static field differs", sym, key, f, F_[f], T_.get(f)))
+                    if not isn(F_.get(f)) and (isn(T_.get(f)) or not (F_[f] == T_.get(f) or (isinstance(F_[f], float) and np.isclose(F_[f], T_.get(f), rtol=0, atol=1e-9)))): viol.append(("static field differs", sym, key, f, F_[f], T_.get(f)))
             if T_ is not None and not isn(F_.get("entry")) and int(F_["entry_time"]) + 1800 <= cut and (isn(T_.get("entry")) or abs(F_["entry"] - T_["entry"]) > 1e-9): viol.append(("entry price differs", sym, key))
             if F_.get("status") == "ok" and T_ is not None and T_.get("status") == "ok" and int(F_["entry_time"]) + 97 * 900 <= cut and (abs(F_["gross"] - T_["gross"]) > 1e-12 or abs(F_["rf"] - T_["rf"]) > 1e-12): viol.append(("outcome differs", sym, key))
 check("T1_replay_many_cut_points", not viol and n_stage_cmp > 300, f"cuts={n_cuts} stage_comparisons={n_stage_cmp} violations={len(viol)} {viol[:3]}")
