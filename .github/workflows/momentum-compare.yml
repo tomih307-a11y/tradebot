@@ -1,0 +1,36 @@
+name: momentum-compare
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-momentum-compare.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: momentum-compare
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and self-test (synthetic data only)
+        run: |
+          pip install -q numpy pandas
+          cd hunter/momentum_comparison && python3 momentum_comparison.py selftest
+      - name: Fetch MEXC 15m candles + funding (capped at CUT2; nothing after is requested)
+        run: |
+          cd hunter/momentum_comparison && python3 momentum_comparison.py fetch ../../data15 2>&1 | tail -5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mexc-15m-data
+          path: data15
+          retention-days: 14
+      - name: Run the five-strategy comparison
+        run: |
+          cd hunter/momentum_comparison && python3 momentum_comparison.py run ../../data15 ../../out 2>&1 | tee ../../out_log.txt | tail -60
+      - name: Store results (no raw candles)
+        run: |
+          git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store
+          mkdir -p store/phase_compare5 && cp out/* store/phase_compare5/ && cp out_log.txt data15/fetch_log.json store/phase_compare5/
+          cd store && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -q -m "momentum comparison results" && git push -q origin HEAD:pmo-results
