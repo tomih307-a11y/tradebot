@@ -100,9 +100,9 @@ def build_rows(sym, tf, t, o, h, l, c, v4, fund, meta, t_lo, t_hi, rng):
             body = (c[i] - o[i]) * d; row["n1"] = bool(body > 1.5 * a[i]); row["n2"] = bool(((e[i] - c[i]) * d) / a[i] < 1.0)
             if v4 is not None and idx4[i] >= 40:
                 m = idx4[i]
-                if d == 1: row["t1"] = bool(v4["c"][m] > v4["e"][m] and v4["e"][m] > v4["e"][m - 1]); row["t2"] = bool(v4["cl"][m + 1] - v4["cl"][m - 5] > 0 and v4["c"][m] > v4["buy"][m])
-                else: row["t1"] = bool(v4["c"][m] < v4["e"][m] and v4["e"][m] < v4["e"][m - 1]); row["t2"] = bool(v4["cs"][m + 1] - v4["cs"][m - 5] > 0 and v4["c"][m] < v4["sell"][m])
-            else: row["t1"] = row["t2"] = None
+                if d == 1: row["tr1"] = bool(v4["c"][m] > v4["e"][m] and v4["e"][m] > v4["e"][m - 1]); row["tr2"] = bool(v4["cl"][m + 1] - v4["cl"][m - 5] > 0 and v4["c"][m] > v4["buy"][m])
+                else: row["tr1"] = bool(v4["c"][m] < v4["e"][m] and v4["e"][m] < v4["e"][m - 1]); row["tr2"] = bool(v4["cs"][m + 1] - v4["cs"][m - 5] > 0 and v4["c"][m] < v4["sell"][m])
+            else: row["tr1"] = row["tr2"] = None
             # forward excursion within 24h (signal capture)
             if i + 1 + hor <= n: row["mfe24"] = float(((h[i + 1:i + 1 + hor].max() / entry - 1) if d == 1 else (entry / l[i + 1:i + 1 + hor].min() - 1)))
             else: row["mfe24"] = np.nan
@@ -117,7 +117,7 @@ def build_rows(sym, tf, t, o, h, l, c, v4, fund, meta, t_lo, t_hi, rng):
             if rf < RISK_MIN: row["status"] = "invalid_risk_too_small"; rows.append(row); continue
             if rf > RISK_MAX: row["status"] = "invalid_risk_too_large"; rows.append(row); continue
             if rf > SAFETY * (1 / LEV - mm): row["status"] = "excluded_near_liquidation"; rows.append(row); continue
-            liq = liq_price(entry, d, mm); row.update(stop=float(stop), t1=float(t1), t2=float(t2), rf=float(rf), status="ok")
+            liq = liq_price(entry, d, mm); row.update(stop=float(stop), tp1=float(t1), tp2=float(t2), rf=float(rf), status="ok")
             legs = run_trade(d, entry, stop, t1, t2, liq, o, h, l, c, t, i + 1, cap, step)
             row["gross"] = gross_return(legs, d, entry); row["fund"] = funding_frac(legs, d, row["entry_time"], fs_t, fs_cum); row["hold_h"] = (legs[-1][3] - row["entry_time"]) / 3600
             row["tags"] = ">".join(tg for _, _, tg, _ in legs); row["n_legs"] = len(legs)
@@ -125,6 +125,7 @@ def build_rows(sym, tf, t, o, h, l, c, v4, fund, meta, t_lo, t_hi, rng):
             # matched random control: same contract/direction/month/phase, same stop & target distances, same execution and costs
             d1, d2 = abs(t1 - entry) / entry, abs(t2 - entry) / entry; pool = allowed.get(int(mon_all[i]))
             gs, fs_, hs, mf = [], [], [], []
+            if pool is None or len(pool) == 0: row.update(ctrl_gross=np.nan, ctrl_fund=np.nan, ctrl_hold_h=np.nan, ctrl_hit5=np.nan, ctrl_hit10=np.nan, ctrl_hit20=np.nan); rows.append(row); continue
             for j in rng.choice(pool, N_CTRL):
                 en = o[j + 1]; st = en * (1 - d * rf); tt1 = en * (1 + d * d1); tt2 = en * (1 + d * d2)
                 lg = run_trade(d, en, st, tt1, tt2, liq_price(en, d, mm), o, h, l, c, t, j + 1, cap, step)
