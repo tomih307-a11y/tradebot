@@ -1,0 +1,32 @@
+{
+ "symbols": 162,
+ "candidates": {
+  "1_dev": {
+   "n": 44392,
+   "launch_rate": 0.12849162011173185,
+   "launches": 5704
+  },
+  "1_val": {
+   "n": 15690,
+   "launch_rate": 0.15391969407265774,
+   "launches": 2415
+  },
+  "-1_dev": {
+   "n": 48004,
+   "launch_rate": 0.09155487042746438,
+   "launches": 4395
+  },
+  "-1_val": {
+   "n": 16760,
+   "launch_rate": 0.0733890214797136,
+   "launches": 1230
+  }
+ },
+ "definition": {
+  "bounce_atr": 2,
+  "target_atr": 8.0,
+  "invalid_atr": 1,
+  "window_bars": 96,
+  "low_lookback_bars": 32
+ }
+}

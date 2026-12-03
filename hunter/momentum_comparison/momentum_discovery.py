@@ -150,19 +150,25 @@ def run(datadir, outdir):
                 for off in OFFS: out.append(dict(dir=d, split=sp, series=nm_, offset=off, auc_vs_fail=auc(ln[f"{nm_}@{off}"].values, fl_[f"{nm_}@{off}"].values), auc_vs_random=auc(ln[f"{nm_}@{off}"].values, rn[f"{nm_}@{off}"].values), med_launch=float(ln[f"{nm_}@{off}"].median()), med_fail=float(fl_[f"{nm_}@{off}"].median()), med_random=float(rn[f"{nm_}@{off}"].median())))
     pd.DataFrame(out).to_csv(f"{outdir}/discovery_offset_profile.csv", index=False)
     from sklearn.tree import DecisionTreeClassifier, export_text
+    post(E, outdir, len(data))
+
+def post(E, outdir, nsym):
+    C = E[E.kind == "cand"]; featcols = [c_ for c_ in E.columns if c_ not in ("sym", "t", "dir", "launch", "si", "kind", "split")]
+    from sklearn.tree import DecisionTreeClassifier, export_text
+    clean = lambda df: df[featcols].replace([np.inf, -np.inf], np.nan).fillna(-999).values
     rules = []; txt = []
     for d in (1, -1):
         dv = C[(C.dir == d) & (C.split == "dev")]; vl = C[(C.dir == d) & (C.split == "val")]
-        tree = DecisionTreeClassifier(max_depth=3, min_samples_leaf=200, random_state=0).fit(dv[featcols].fillna(-999).values, dv.launch.values)
-        txt.append(f"dir={d}\n" + export_text(tree, feature_names=featcols)); ld, lv = tree.apply(dv[featcols].fillna(-999).values), tree.apply(vl[featcols].fillna(-999).values)
+        tree = DecisionTreeClassifier(max_depth=3, min_samples_leaf=200, random_state=0).fit(clean(dv), dv.launch.values)
+        txt.append(f"dir={d}\n" + export_text(tree, feature_names=featcols)); ld, lv = tree.apply(clean(dv)), tree.apply(clean(vl))
         for leaf in np.unique(ld): md, mv = ld == leaf, lv == leaf; rules.append(dict(dir=d, leaf=int(leaf), n_dev=int(md.sum()), rate_dev=float(dv.launch.values[md].mean()), n_val=int(mv.sum()), rate_val=float(vl.launch.values[mv].mean()) if mv.sum() else np.nan, base_dev=float(dv.launch.mean()), base_val=float(vl.launch.mean())))
     pd.DataFrame(rules).to_csv(f"{outdir}/discovery_tree_leaves.csv", index=False); open(f"{outdir}/discovery_tree_rules.txt", "w").write("\n".join(txt))
     mw = []
     for d in (1, -1):
-        O = C[(C.dir == d) & (C.launch == 1)][["t", "sym"]].copy(); O["bin"] = (O.t // 900).astype(int); cnt = O.groupby("bin").size(); need = max(3, int(0.10 * len(data)))
+        O = C[(C.dir == d) & (C.launch == 1)][["t", "sym"]].copy(); O["bin"] = (O.t // 900).astype(int); cnt = O.groupby("bin").size(); need = max(3, int(0.10 * nsym))
         O["wide"] = [sum(cnt.get(b + j, 0) for j in range(-8, 9)) >= need for b in O.bin]; mw.append(dict(dir=d, launches=len(O), share_market_wide=float(O.wide.mean()), threshold_symbols=need))
     pd.DataFrame(mw).to_csv(f"{outdir}/discovery_market_wide.csv", index=False)
-    meta = dict(symbols=len(data), candidates={f"{d}_{sp}": dict(n=int(((C.dir == d) & (C.split == sp)).sum()), launch_rate=float(C[(C.dir == d) & (C.split == sp)].launch.mean()), launches=int(C[(C.dir == d) & (C.split == sp)].launch.sum())) for d in (1, -1) for sp in ("dev", "val")}, definition=dict(bounce_atr=2, target_atr=UPA, invalid_atr=1, window_bars=W, low_lookback_bars=32)); json.dump(meta, open(f"{outdir}/discovery_meta.json", "w"), indent=1); print(json.dumps(meta, indent=1))
+    meta = dict(symbols=nsym, candidates={f"{d}_{sp}": dict(n=int(((C.dir == d) & (C.split == sp)).sum()), launch_rate=float(C[(C.dir == d) & (C.split == sp)].launch.mean()), launches=int(C[(C.dir == d) & (C.split == sp)].launch.sum())) for d in (1, -1) for sp in ("dev", "val")}, definition=dict(bounce_atr=2, target_atr=UPA, invalid_atr=1, window_bars=W, low_lookback_bars=32)); json.dump(meta, open(f"{outdir}/discovery_meta.json", "w"), indent=1); print(json.dumps(meta, indent=1))
 
 def plant(outdir, nsym=30, seed=3):
     """SYNTHETIC test data: random walk + planted precursor (12 quiet low-range bars, volume x3 in the last 4 bars, then a +8% drift over 20 bars). The pipeline must rank vol/compression features at the top."""
@@ -190,5 +196,7 @@ def selftest():
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "run": run(sys.argv[2], sys.argv[3])
+    elif cmd == "post":
+        E = pd.read_csv(sys.argv[2]); E["split"] = np.where(E.t < M.T_DEV_END, "dev", "val"); post(E, sys.argv[3], int(sys.argv[4]))
     elif cmd == "plant": plant(sys.argv[2])
     elif cmd == "selftest": selftest()
