@@ -1,0 +1,33 @@
+name: reversal-batch
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-reversal.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reversal
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore stored progress
+        run: |
+          git clone -q --depth 1 --branch reversal-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" rev_store 2>/dev/null || mkdir rev_store
+      - name: Run batches (resumable, checkpointed)
+        run: |
+          pip install -q numpy pandas
+          read PHASE UNIV < .github/run-reversal.txt
+          cd rev_store
+          [ -d .git ] || (git init -q && git checkout -q -b reversal-results && git config user.name bot && git config user.email bot@example.com && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          git config user.name bot; git config user.email bot@example.com
+          cd ..
+          for i in 1 2 3 4 5 6 7; do
+            python3 hunter/research_reversal/rev_batch.py --phase "$PHASE" --universe "$UNIV" --out rev_store/data --budget 42 --threads 5 2>&1 | tee -a rev_log.txt | tail -5
+            (cd rev_store && git add -A && git commit -q -m "checkpoint $PHASE $UNIV $i" || true; git push -q origin HEAD:reversal-results --force || true)
+            grep -q "ALL DONE" rev_log.txt && break
+          done
