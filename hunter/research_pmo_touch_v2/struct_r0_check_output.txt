@@ -1,0 +1,19 @@
+meta files 178 ok 127
+ok & d1>=400: 127
+keys in meta[0]: ['d1', 'd4', 'funding_ok', 'h1', 'm15', 'mmr', 'n_events', 'n_pivots', 'n_trade_rows', 'ok', 'seconds', 'settings']
+empty files skipped: 51
+R0 rows total 83912
+AT & A/B rows 24974 syms 127
+rows by window (decision time): {'dev': np.int64(15322), 'val': np.int64(5096), 'x': np.int64(4556)}
+rows with sig_time >= CUT2 (Final-era signals; count only, dropped before use): 4458  in gap/other 'x': 4556
+rows with entry_time >= CUT2 among dev/val rows: 0
+VAL rows whose signal month is 2026-09 (their ctrl pool, built from the whole month, can include bars >= CUT2): 1394 of 5096  ok trades: 1354
+VAL rows in the last 48h before CUT2-1d: 84  ok: 79  skipped_overlap: 0
+alerts (ta) near end: R0 t_alert >= CUT2-1d among val rows: 0
+R0 duplicate keys: 0
+                  n  meanR  n_excl48  meanR_excl48
+setting scen                                      
+s35     A      1172 -0.224      1169        -0.224
+        B      6017 -0.263      5997        -0.263
+s4      A      1962 -0.281      1947        -0.276
+        B     10711 -0.274     10670        -0.271

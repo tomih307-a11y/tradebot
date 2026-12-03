@@ -1,0 +1,39 @@
+run,defect,assert_mode,exit_code,seconds,verdict,failing_tests
+1,M1  break uses the NEXT candle's close,OFF (external tests only),1,142,DETECTED_BY_TESTS,T1_replay_many_cut_points;T2_independent_reference_all_arms;T4_single_candle_cases;T5_no_edge_random_walk
+2,M1c swing used before its confirmation (p+2),OFF (external tests only),1,141,DETECTED_BY_TESTS,T2_independent_reference_all_arms
+3,M2  cancel recognised one candle late,OFF (external tests only),1,143,DETECTED_BY_TESTS,T2_independent_reference_all_arms;T4_single_candle_cases
+4,M5  first cross one candle early,OFF (external tests only),1,145,DETECTED_BY_TESTS,T1_replay_many_cut_points;T2_independent_reference_all_arms;T5_no_edge_random_walk
+5,M5b cross search starts one candle before the break,OFF (external tests only),1,144,DETECTED_BY_TESTS,T2_independent_reference_all_arms
+6,M3a veto 25% of entries whose entry candle closes against the trade,OFF (external tests only),1,145,DETECTED_BY_TESTS,T1_replay_many_cut_points;T2_independent_reference_all_arms
+7,M3b veto 50% ...,OFF (external tests only),1,148,DETECTED_BY_TESTS,T1_replay_many_cut_points;T2_independent_reference_all_arms
+8,M3c veto 100% ...,OFF (external tests only),1,146,DETECTED_BY_TESTS,T1_replay_many_cut_points;T2_independent_reference_all_arms;T5_no_edge_random_walk
+9,M4a additive outcome edge +0.2R per trade,OFF (external tests only),1,146,DETECTED_BY_TESTS,T2_independent_reference_all_arms;T5_no_edge_random_walk
+10,M4b additive outcome edge +0.5R per trade,OFF (external tests only),1,146,DETECTED_BY_TESTS,T2_independent_reference_all_arms;T5_no_edge_random_walk
+11,M6  margin leaks into the direct arms (S/SP),OFF (external tests only),1,144,DETECTED_BY_TESTS,T2_independent_reference_all_arms;T7_margin_applies_only_to_rt_arms
+12,M7  v1 bug: margin break uses strict >,OFF (external tests only),1,143,DETECTED_BY_TESTS,T4_single_candle_cases
+13,M8  ctrlw pool not limited to t < T_HI (v1 bug),OFF (external tests only),1,141,DETECTED_BY_TESTS,T6_data_hygiene
+14,M9  alert processed in every segment it touches (v1 bug),OFF (external tests only),1,145,DETECTED_BY_TESTS,T1_replay_many_cut_points;T2_independent_reference_all_arms;T6_data_hygiene
+15,M10 funding cap not at DATA_END,OFF (external tests only),1,152,DETECTED_BY_TESTS,T6_data_hygiene
+16,M11 cancel on close below X never happens,OFF (external tests only),1,139,DETECTED_BY_TESTS,T2_independent_reference_all_arms;T4_single_candle_cases
+17,M12 retroactive fill allowed in the arming candle,OFF (external tests only),1,152,DETECTED_BY_TESTS,T2_independent_reference_all_arms;T4_single_candle_cases;T5_no_edge_random_walk;T6_data_hygiene
+18,M13 ATR taken from the entry candle (one candle of look-ahead),OFF (external tests only),1,138,DETECTED_BY_TESTS,T2_independent_reference_all_arms
+19,M14 window 49 candles instead of 48,OFF (external tests only),1,138,DETECTED_BY_TESTS,T2_independent_reference_all_arms;T4_single_candle_cases
+20,M1  break uses the NEXT candle's close,ON (build only),0,48,NOT_DETECTED_BY_ASSERT,
+21,M1c swing used before its confirmation (p+2),ON (build only),0,44,NOT_DETECTED_BY_ASSERT,
+22,M2  cancel recognised one candle late,ON (build only),1,7,DETECTED_BY_SIMULATOR_ASSERT,T0_run_completes_without_assert
+23,M5  first cross one candle early,ON (build only),1,2,DETECTED_BY_SIMULATOR_ASSERT,T0_run_completes_without_assert
+24,M5b cross search starts one candle before the break,ON (build only),1,2,DETECTED_BY_SIMULATOR_ASSERT,T0_run_completes_without_assert
+25,M3a veto 25% of entries whose entry candle closes against the trade,ON (build only),0,43,NOT_DETECTED_BY_ASSERT,
+26,M3b veto 50% ...,ON (build only),0,43,NOT_DETECTED_BY_ASSERT,
+27,M3c veto 100% ...,ON (build only),0,43,NOT_DETECTED_BY_ASSERT,
+28,M4a additive outcome edge +0.2R per trade,ON (build only),0,43,NOT_DETECTED_BY_ASSERT,
+29,M4b additive outcome edge +0.5R per trade,ON (build only),0,47,NOT_DETECTED_BY_ASSERT,
+30,M6  margin leaks into the direct arms (S/SP),ON (build only),0,44,NOT_DETECTED_BY_ASSERT,
+31,M7  v1 bug: margin break uses strict >,ON (build only),0,47,NOT_DETECTED_BY_ASSERT,
+32,M8  ctrlw pool not limited to t < T_HI (v1 bug),ON (build only),0,44,NOT_DETECTED_BY_ASSERT,
+33,M9  alert processed in every segment it touches (v1 bug),ON (build only),0,42,NOT_DETECTED_BY_ASSERT,
+34,M10 funding cap not at DATA_END,ON (build only),0,44,NOT_DETECTED_BY_ASSERT,
+35,M11 cancel on close below X never happens,ON (build only),1,5,DETECTED_BY_SIMULATOR_ASSERT,T0_run_completes_without_assert
+36,M12 retroactive fill allowed in the arming candle,ON (build only),1,2,DETECTED_BY_SIMULATOR_ASSERT,T0_run_completes_without_assert
+37,M13 ATR taken from the entry candle (one candle of look-ahead),ON (build only),0,45,NOT_DETECTED_BY_ASSERT,
+38,M14 window 49 candles instead of 48,ON (build only),0,44,NOT_DETECTED_BY_ASSERT,

@@ -1,0 +1,745 @@
+[
+ {
+  "run": 1,
+  "defect": "M1  break uses the NEXT candle's close",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 142,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T1_replay_many_cut_points",
+   "T2_independent_reference_all_arms",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk"
+  ],
+  "failing_test_details": {
+   "T1_replay_many_cut_points": "cuts=112 stage_comparisons=5951 violations=278 [('static field differs', 'SYN0_USDT', ('s35', 'B', 'S', 1774857600), 'x_time', 1774868400.0, np.float64(nan)), ('static field differs', 'SYN0_USDT', ('s35', 'B', 'S', 1774857600), 'k_level', 83.55000000000001, np.float64(nan)), ('static field differs',",
+   "T2_independent_reference_all_arms": "keys compared=20491 per_arm={'SP_rt_ff': 2928, 'S': 2926, 'S_rt_ff': 2926, 'SP': 2928, 'S_rt': 2926, 'SL': 2929, 'SP_rt': 2928} missing=1 extra=6 mismatches=9294 [('break_time', 'SYN0_USDT', ('s4', 'A', 'SP_rt_ff', 1766188800), 1766211300, 1766210400.0), ('break_time', 'SYN0_USDT', ('s4', 'B', 'S', ",
+   "T4_single_candle_cases": "cases run=27 failures=6 [(1, 'plain break', {'j': 20, 'X': 16, 'K': 1000.0, 'swept': False, 'mtype': 'BOS', 'margin_ok': False, 'k_le_x': False}), (1, 'margin break (>=, equality)', {'j': 21, 'X': 16, 'K': 1000.0, 'swept': False, 'mtype': 'BOS', 'margin_ok': False, 'k_le_x': False}), (1, 'margin_ok ",
+   "T5_no_edge_random_walk": "cells=14 cells_with_apparent_edge=[('S', -1, 0.0, 0.0), ('S', 1, 0.0, 0.0), ('SL', -1, 0.0005, 0.0005), ('SL', 1, 0.0, 0.0), ('S_rt', -1, 0.0, 0.0), ('S_rt', 1, 0.0, 0.0), ('S_rt_ff', -1, 0.0, 0.0), ('S_rt_ff', 1, 0.0, 0.0)]"
+  },
+  "tests_passed": [
+   "T1b_htf_alerts_truncation",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 2,
+  "defect": "M1c swing used before its confirmation (p+2)",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 141,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'S_rt_ff': 2926, 'SP_rt_ff': 2928, 'SP_rt': 2928, 'S': 2926, 'SL': 2930, 'S_rt': 2926, 'SP': 2928} missing=0 extra=4 mismatches=465 [('break_time', 'SYN0_USDT', ('s4', 'B', 'SL', 1786896000), 1786982400, 1786981500.0), ('x_time', 'SYN0_USDT', ('s4', 'B', 'SL', 1771473600"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 3,
+  "defect": "M2  cancel recognised one candle late",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 143,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms",
+   "T4_single_candle_cases"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'SP_rt_ff': 2928, 'S_rt': 2926, 'S': 2926, 'S_rt_ff': 2926, 'SL': 2930, 'SP': 2928, 'SP_rt': 2928} missing=0 extra=0 mismatches=75 [('end_time', 'SYN1_USDT', ('s35', 'B', 'SP_rt', 1783843200), 1783906200, 1783907100.0), ('status', 'SYN2_USDT', ('s35', 'B', 'SP_rt', 17851",
+   "T4_single_candle_cases": "cases run=27 failures=6 [(1, 'close below X without touching K -> cancel', ('rt_cancelled', 22, None), ('rt_cancelled', 21, None)), (1, 'same candle: touch K AND close below X -> cancel first (frozen order)', ('filled', 21, 100.0), ('rt_cancelled', 21, None)), (1, 'cancel one bar before a touching b"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 4,
+  "defect": "M5  first cross one candle early",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 145,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T1_replay_many_cut_points",
+   "T2_independent_reference_all_arms",
+   "T5_no_edge_random_walk"
+  ],
+  "failing_test_details": {
+   "T1_replay_many_cut_points": "cuts=112 stage_comparisons=5981 violations=4 [('stage known at cut is missing/different on truncated data', 'SYN3_USDT', ('s35', 'B', 'SP_rt', 1779091200), 'cross_time', 1779121800.0, np.float64(nan), 'cut', 1779121800, 'cut-ta', 30600), ('stage known at cut is missing/different on truncated data', ",
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'S_rt': 2926, 'SP': 2928, 'SP_rt': 2928, 'S': 2926, 'SL': 2930, 'SP_rt_ff': 2928, 'S_rt_ff': 2926} missing=0 extra=6 mismatches=7632 [('cross_time', 'SYN0_USDT', ('s35', 'B', 'SP', 1779292800), 1779327000, 1779326100.0), ('cross_time', 'SYN0_USDT', ('s4', 'B', 'SP_rt', 1",
+   "T5_no_edge_random_walk": "cells=14 cells_with_apparent_edge=[('SP', -1, 0.0, 0.0), ('SP', 1, 0.0, 0.0), ('SP_rt', -1, 0.0, 0.0), ('SP_rt', 1, 0.0, 0.0), ('SP_rt_ff', -1, 0.0, 0.0), ('SP_rt_ff', 1, 0.0, 0.0)]"
+  },
+  "tests_passed": [
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 5,
+  "defect": "M5b cross search starts one candle before the break",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 144,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'SP': 2928, 'S': 2926, 'S_rt': 2926, 'SL': 2930, 'SP_rt': 2928, 'S_rt_ff': 2926, 'SP_rt_ff': 2928} missing=0 extra=0 mismatches=652 [('cross_time', 'SYN0_USDT', ('s4', 'B', 'SP_rt_ff', 1786968000), 1786970700, 1786968000.0), ('cross_time', 'SYN0_USDT', ('s35', 'A', 'SP',"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 6,
+  "defect": "M3a veto 25% of entries whose entry candle closes against the trade",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 145,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T1_replay_many_cut_points",
+   "T2_independent_reference_all_arms"
+  ],
+  "failing_test_details": {
+   "T1_replay_many_cut_points": "cuts=112 stage_comparisons=5183 violations=11 [('row only in truncated data', 'SYN0_USDT', ('s35', 'A', 'SP', 1772064000)), ('row only in truncated data', 'SYN0_USDT', ('s35', 'A', 'SP', 1772064000)), ('row only in truncated data', 'SYN1_USDT', ('s4', 'B', 'SP_rt_ff', 1771243200))]",
+   "T2_independent_reference_all_arms": "keys compared=19366 per_arm={'S_rt': 2757, 'SP_rt_ff': 2809, 'S_rt_ff': 2777, 'S': 2655, 'SP_rt': 2832, 'SL': 2853, 'SP': 2683} missing=1126 extra=0 mismatches=1126 [('row missing in engine', 'SYN0_USDT', ('s4', 'B', 'SL', 1771156800)), ('row missing in engine', 'SYN0_USDT', ('s4', 'B', 'S', 1779796"
+  },
+  "tests_passed": [
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 7,
+  "defect": "M3b veto 50% ...",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 148,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T1_replay_many_cut_points",
+   "T2_independent_reference_all_arms"
+  ],
+  "failing_test_details": {
+   "T1_replay_many_cut_points": "cuts=112 stage_comparisons=4535 violations=20 [('row only in truncated data', 'SYN0_USDT', ('s35', 'A', 'SP', 1772064000)), ('row only in truncated data', 'SYN0_USDT', ('s35', 'A', 'SP', 1772064000)), ('row only in truncated data', 'SYN1_USDT', ('s4', 'B', 'SP', 1771243200))]",
+   "T2_independent_reference_all_arms": "keys compared=18204 per_arm={'SL': 2768, 'S_rt_ff': 2595, 'SP_rt_ff': 2690, 'SP_rt': 2730, 'S': 2406, 'SP': 2425, 'S_rt': 2590} missing=2288 extra=0 mismatches=2291 [('row missing in engine', 'SYN0_USDT', ('s4', 'B', 'SP_rt_ff', 1774944000)), ('row missing in engine', 'SYN0_USDT', ('s35', 'A', 'SP',"
+  },
+  "tests_passed": [
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 8,
+  "defect": "M3c veto 100% ...",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 146,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T1_replay_many_cut_points",
+   "T2_independent_reference_all_arms",
+   "T5_no_edge_random_walk"
+  ],
+  "failing_test_details": {
+   "T1_replay_many_cut_points": "cuts=112 stage_comparisons=3695 violations=31 [('row only in truncated data', 'SYN0_USDT', ('s35', 'A', 'SP', 1772064000)), ('row only in truncated data', 'SYN0_USDT', ('s35', 'B', 'SP', 1772136000)), ('row only in truncated data', 'SYN0_USDT', ('s35', 'B', 'SP_rt', 1774857600))]",
+   "T2_independent_reference_all_arms": "keys compared=15884 per_arm={'SP': 1945, 'SL': 2619, 'S': 1840, 'S_rt': 2290, 'S_rt_ff': 2264, 'SP_rt_ff': 2453, 'SP_rt': 2473} missing=4608 extra=0 mismatches=4618 [('row missing in engine', 'SYN0_USDT', ('s4', 'B', 'SL', 1779825600)), ('row missing in engine', 'SYN0_USDT', ('s4', 'B', 'SL', 178187",
+   "T5_no_edge_random_walk": "cells=14 cells_with_apparent_edge=[('S', 1, 0.0005, 0.0005), ('SP', 1, 0.0, 0.0), ('SP_rt', -1, 0.0, 0.0), ('SP_rt_ff', -1, 0.0, 0.0), ('S_rt', -1, 0.0045, 0.0005), ('S_rt_ff', 1, 0.0005, 0.0)]"
+  },
+  "tests_passed": [
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 9,
+  "defect": "M4a additive outcome edge +0.2R per trade",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 146,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms",
+   "T5_no_edge_random_walk"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'SL': 2930, 'S_rt': 2926, 'SP_rt': 2928, 'S': 2926, 'S_rt_ff': 2926, 'SP': 2928, 'SP_rt_ff': 2928} missing=0 extra=0 mismatches=13091 [('gross', 'SYN0_USDT', ('s4', 'B', 'S_rt', 1786896000), np.float64(0.007742351905185511), 0.008516587095704074), ('gross', 'SYN0_USDT', ",
+   "T5_no_edge_random_walk": "cells=14 cells_with_apparent_edge=[('S', 1, 0.0, 0.0005), ('SP', -1, 0.0055, 0.0), ('SP', 1, 0.0, 0.0), ('SP_rt', -1, 0.0, 0.0), ('SP_rt', 1, 0.0, 0.001), ('SP_rt_ff', -1, 0.0, 0.0), ('SP_rt_ff', 1, 0.0005, 0.0005), ('S_rt', -1, 0.0, 0.0), ('S_rt', 1, 0.0, 0.0), ('S_rt_ff', -1, 0.0, 0.0015), ('S_rt_"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 10,
+  "defect": "M4b additive outcome edge +0.5R per trade",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 146,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms",
+   "T5_no_edge_random_walk"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'SP_rt_ff': 2928, 'S_rt': 2926, 'SP': 2928, 'S_rt_ff': 2926, 'SL': 2930, 'SP_rt': 2928, 'S': 2926} missing=0 extra=0 mismatches=13091 [('gross', 'SYN0_USDT', ('s4', 'B', 'S_rt', 1776643200), np.float64(0.007103601925565701), 0.008879502406957118), ('gross', 'SYN0_USDT', ",
+   "T5_no_edge_random_walk": "cells=14 cells_with_apparent_edge=[('S', -1, 0.0, 0.0), ('S', 1, 0.0, 0.0), ('SL', -1, 0.0, 0.0), ('SL', 1, 0.0, 0.0), ('SP', -1, 0.0, 0.0), ('SP', 1, 0.0, 0.0), ('SP_rt', -1, 0.0, 0.0), ('SP_rt', 1, 0.0, 0.0), ('SP_rt_ff', -1, 0.0, 0.0), ('SP_rt_ff', 1, 0.0, 0.0), ('S_rt', -1, 0.0, 0.0), ('S_rt', 1"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 11,
+  "defect": "M6  margin leaks into the direct arms (S/SP)",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 144,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'S': 2926, 'S_rt_ff': 2926, 'S_rt': 2926, 'SP_rt': 2928, 'SP_rt_ff': 2928, 'SP': 2928, 'SL': 2930} missing=0 extra=0 mismatches=235 [('break_time', 'SYN4_USDT', ('s4', 'B', 'SP', 1779681600), 1779682500, 1779686100.0), ('break_time', 'SYN4_USDT', ('s4', 'B', 'S', 1779681",
+   "T7_margin_applies_only_to_rt_arms": "symbols=4 margins=[0, 0.2%] violations=16 [('SYN0_USDT', 'S', 0.0, 'direct arm changed with the margin'), ('SYN0_USDT', 'SP', 0.0, 'direct arm changed with the margin'), ('SYN0_USDT', 'S', 0.002, 'direct arm changed with the margin')]"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 12,
+  "defect": "M7  v1 bug: margin break uses strict >",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 143,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T4_single_candle_cases"
+  ],
+  "failing_test_details": {
+   "T4_single_candle_cases": "cases run=27 failures=2 [(1, 'margin break (>=, equality)', {'j': 23, 'X': 16, 'K': 1000.0, 'swept': False, 'mtype': 'BOS', 'margin_ok': True, 'k_le_x': False}), (-1, 'margin break (>=, equality)', {'j': 23, 'X': 16, 'K': -1000.0, 'swept': False, 'mtype': 'BOS', 'margin_ok': True, 'k_le_x': False})]"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T2_independent_reference_all_arms",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 13,
+  "defect": "M8  ctrlw pool not limited to t < T_HI (v1 bug)",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 141,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T6_data_hygiene"
+  ],
+  "failing_test_details": {
+   "T6_data_hygiene": "rows=20492 gap_hole_segments_used=168 fill_kind={'touch': 6172, 'gap_open': 889} k_le_x_true=192 late_alert_trades_with_controls=152 funding_pages_fetched=10 violations=['ctrlw_tmax after T_HI: 19', 'injected late alerts: ctrlw_tmax after T_HI: 146 of 152']"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T2_independent_reference_all_arms",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 14,
+  "defect": "M9  alert processed in every segment it touches (v1 bug)",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 145,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T1_replay_many_cut_points",
+   "T2_independent_reference_all_arms",
+   "T6_data_hygiene"
+  ],
+  "failing_test_details": {
+   "T1_replay_many_cut_points": "cuts=112 stage_comparisons=6046 violations=7 [('duplicate alert rows', 'SYN0_USDT', 14), ('duplicate alert rows', 'SYN1_USDT', 35), ('duplicate alert rows', 'SYN2_USDT', 14)]",
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'SP_rt': 2928, 'S_rt_ff': 2926, 'SP': 2928, 'SL': 2930, 'S': 2926, 'S_rt': 2926, 'SP_rt_ff': 2928} missing=0 extra=35 mismatches=427 [('status', 'SYN0_USDT', ('s4', 'B', 'S_rt_ff', 1782979200), 'no_confirmation', 'ok'), ('status', 'SYN0_USDT', ('s4', 'B', 'S', 1782979200",
+   "T6_data_hygiene": "rows=20887 gap_hole_segments_used=168 fill_kind={'touch': 6214, 'gap_open': 889} k_le_x_true=192 late_alert_trades_with_controls=152 funding_pages_fetched=10 violations=[('duplicate keys', 360)]"
+  },
+  "tests_passed": [
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 15,
+  "defect": "M10 funding cap not at DATA_END",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 152,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T6_data_hygiene"
+  ],
+  "failing_test_details": {
+   "T6_data_hygiene": "rows=20492 gap_hole_segments_used=168 fill_kind={'touch': 6172, 'gap_open': 889} k_le_x_true=192 late_alert_trades_with_controls=152 funding_pages_fetched=10 violations=[('funding after DATA_END kept', 1790467200.0), 'funding sums differ from brute force']"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T2_independent_reference_all_arms",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 16,
+  "defect": "M11 cancel on close below X never happens",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 139,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms",
+   "T4_single_candle_cases"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'S_rt': 2926, 'S': 2926, 'SP': 2928, 'SL': 2930, 'SP_rt': 2928, 'SP_rt_ff': 2928, 'S_rt_ff': 2926} missing=0 extra=0 mismatches=75 [('status', 'SYN1_USDT', ('s35', 'B', 'SP_rt', 1783843200), 'rt_cancelled', 'ok'), ('status', 'SYN2_USDT', ('s35', 'B', 'SP_rt', 1785182400)",
+   "T4_single_candle_cases": "cases run=27 failures=6 [(1, 'close below X without touching K -> cancel', ('rt_expired', 68, None), ('rt_cancelled', 21, None)), (1, 'same candle: touch K AND close below X -> cancel first (frozen order)', ('filled', 21, 100.0), ('rt_cancelled', 21, None)), (1, 'cancel one bar before a touching bar"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 17,
+  "defect": "M12 retroactive fill allowed in the arming candle",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 152,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'S_rt': 2926, 'SP': 2928, 'SL': 2930, 'S_rt_ff': 2926, 'SP_rt': 2928, 'SP_rt_ff': 2928, 'S': 2926} missing=0 extra=0 mismatches=4495 [('entry_time', 'SYN0_USDT', ('s4', 'B', 'S_rt', 1774944000), 1774944900, 1774944000.0), ('entry_time', 'SYN0_USDT', ('s4', 'B', 'S_rt', 1",
+   "T4_single_candle_cases": "cases run=27 failures=2 [(1, 'arming candle touch is ignored, next candle fills', ('filled', 20, 100.0), ('filled', 22, 100.0)), (-1, 'arming candle touch is ignored, next candle fills', ('filled', 20, 100.0), ('filled', 22, 100.0))]",
+   "T5_no_edge_random_walk": "cells=14 cells_with_apparent_edge=[('SP_rt', -1, 0.0, 0.0), ('SP_rt', 1, 0.0, 0.0), ('SP_rt_ff', -1, 0.0, 0.0), ('SP_rt_ff', 1, 0.0, 0.0), ('S_rt', -1, 0.0, 0.0), ('S_rt', 1, 0.0, 0.0), ('S_rt_ff', -1, 0.0, 0.0), ('S_rt_ff', 1, 0.0, 0.0)]",
+   "T6_data_hygiene": "rows=20492 gap_hole_segments_used=168 fill_kind={'gap_open': 4084, 'touch': 3394} k_le_x_true=192 late_alert_trades_with_controls=156 funding_pages_fetched=10 violations=['entry before signal']"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 18,
+  "defect": "M13 ATR taken from the entry candle (one candle of look-ahead)",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 138,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'SP_rt': 2928, 'SL': 2930, 'SP_rt_ff': 2928, 'SP': 2928, 'S_rt': 2926, 'S': 2926, 'S_rt_ff': 2926} missing=0 extra=0 mismatches=13093 [('rf', 'SYN0_USDT', ('s4', 'B', 'SP', 1777233600), 0.0038284244532597812, 0.0038196792317902956), ('rf', 'SYN0_USDT', ('s4', 'B', 'SP', "
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T4_single_candle_cases",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 19,
+  "defect": "M14 window 49 candles instead of 48",
+  "assert_mode": "OFF (external tests only)",
+  "exit_code": 1,
+  "seconds": 138,
+  "verdict": "DETECTED_BY_TESTS",
+  "failing_tests": [
+   "T2_independent_reference_all_arms",
+   "T4_single_candle_cases"
+  ],
+  "failing_test_details": {
+   "T2_independent_reference_all_arms": "keys compared=20492 per_arm={'S': 2926, 'S_rt_ff': 2926, 'SL': 2930, 'SP_rt_ff': 2928, 'S_rt': 2926, 'SP': 2928, 'SP_rt': 2928} missing=0 extra=0 mismatches=2700 [('end_time', 'SYN0_USDT', ('s4', 'A', 'SP_rt_ff', 1774137600), 1774211400, 1774212300.0), ('end_time', 'SYN0_USDT', ('s35', 'B', 'S_rt_ff",
+   "T4_single_candle_cases": "cases run=27 failures=4 [(1, 'low a hair above K does not fill; expires', ('rt_expired', 69, None), ('rt_expired', 68, None)), (1, 'touch at arm+49 is too late', ('filled', 69, 100.0), ('rt_expired', 68, None)), (-1, 'low a hair above K does not fill; expires', ('rt_expired', 69, None), ('rt_expired"
+  },
+  "tests_passed": [
+   "T1_replay_many_cut_points",
+   "T1b_htf_alerts_truncation",
+   "T5_no_edge_random_walk",
+   "T6_data_hygiene",
+   "T7_margin_applies_only_to_rt_arms"
+  ],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 20,
+  "defect": "M1  break uses the NEXT candle's close",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 48,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 21,
+  "defect": "M1c swing used before its confirmation (p+2)",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 44,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 22,
+  "defect": "M2  cancel recognised one candle late",
+  "assert_mode": "ON (build only)",
+  "exit_code": 1,
+  "seconds": 7,
+  "verdict": "DETECTED_BY_SIMULATOR_ASSERT",
+  "failing_tests": [
+   "T0_run_completes_without_assert"
+  ],
+  "failing_test_details": {
+   "T0_run_completes_without_assert": "SYN2_USDT SP_rt bad fill (idx 3024, arm 3020)"
+  },
+  "tests_passed": [],
+  "assert_message": "SYN2_USDT SP_rt bad fill (idx 3024, arm 3020)",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 23,
+  "defect": "M5  first cross one candle early",
+  "assert_mode": "ON (build only)",
+  "exit_code": 1,
+  "seconds": 2,
+  "verdict": "DETECTED_BY_SIMULATOR_ASSERT",
+  "failing_tests": [
+   "T0_run_completes_without_assert"
+  ],
+  "failing_test_details": {
+   "T0_run_completes_without_assert": "SYN0_USDT SP first-cross assert (cross 413, break 396)"
+  },
+  "tests_passed": [],
+  "assert_message": "SYN0_USDT SP first-cross assert (cross 413, break 396)",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 24,
+  "defect": "M5b cross search starts one candle before the break",
+  "assert_mode": "ON (build only)",
+  "exit_code": 1,
+  "seconds": 2,
+  "verdict": "DETECTED_BY_SIMULATOR_ASSERT",
+  "failing_tests": [
+   "T0_run_completes_without_assert"
+  ],
+  "failing_test_details": {
+   "T0_run_completes_without_assert": "SYN0_USDT SP first-cross assert (cross 285, break 286)"
+  },
+  "tests_passed": [],
+  "assert_message": "SYN0_USDT SP first-cross assert (cross 285, break 286)",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 25,
+  "defect": "M3a veto 25% of entries whose entry candle closes against the trade",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 43,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 26,
+  "defect": "M3b veto 50% ...",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 43,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 27,
+  "defect": "M3c veto 100% ...",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 43,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 28,
+  "defect": "M4a additive outcome edge +0.2R per trade",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 43,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 29,
+  "defect": "M4b additive outcome edge +0.5R per trade",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 47,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 30,
+  "defect": "M6  margin leaks into the direct arms (S/SP)",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 44,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 31,
+  "defect": "M7  v1 bug: margin break uses strict >",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 47,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 32,
+  "defect": "M8  ctrlw pool not limited to t < T_HI (v1 bug)",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 44,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 33,
+  "defect": "M9  alert processed in every segment it touches (v1 bug)",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 42,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 34,
+  "defect": "M10 funding cap not at DATA_END",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 44,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 35,
+  "defect": "M11 cancel on close below X never happens",
+  "assert_mode": "ON (build only)",
+  "exit_code": 1,
+  "seconds": 5,
+  "verdict": "DETECTED_BY_SIMULATOR_ASSERT",
+  "failing_tests": [
+   "T0_run_completes_without_assert"
+  ],
+  "failing_test_details": {
+   "T0_run_completes_without_assert": "SYN1_USDT SP_rt bad fill (idx 437, arm 416)"
+  },
+  "tests_passed": [],
+  "assert_message": "SYN1_USDT SP_rt bad fill (idx 437, arm 416)",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 36,
+  "defect": "M12 retroactive fill allowed in the arming candle",
+  "assert_mode": "ON (build only)",
+  "exit_code": 1,
+  "seconds": 2,
+  "verdict": "DETECTED_BY_SIMULATOR_ASSERT",
+  "failing_tests": [
+   "T0_run_completes_without_assert"
+  ],
+  "failing_test_details": {
+   "T0_run_completes_without_assert": "SYN0_USDT S_rt bad fill (idx 396, arm 396)"
+  },
+  "tests_passed": [],
+  "assert_message": "SYN0_USDT S_rt bad fill (idx 396, arm 396)",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 37,
+  "defect": "M13 ATR taken from the entry candle (one candle of look-ahead)",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 45,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ },
+ {
+  "run": 38,
+  "defect": "M14 window 49 candles instead of 48",
+  "assert_mode": "ON (build only)",
+  "exit_code": 0,
+  "seconds": 44,
+  "verdict": "NOT_DETECTED_BY_ASSERT",
+  "failing_tests": [],
+  "failing_test_details": {},
+  "tests_passed": [],
+  "assert_message": "",
+  "stderr_stdout_tail": ""
+ }
+]
