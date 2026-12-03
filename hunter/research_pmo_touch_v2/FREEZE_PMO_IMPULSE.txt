@@ -1,0 +1,7 @@
+a2e1acc169cd810f574208795288a37c21bd96bfbcacca61a7781a4ba6125588  PREREG_PMO_IMPULSE.md
+a36566f2b89623e1ea8d51a95dceea1a31f282f254463aecdc43f6abba1316d9  ADDENDUM_1_PMO_4_20_10.md
+9513f2f9a5392df966f5f5081d5cbe8054237c784bb7e247f1cdbe50c50e5996  pmo_new.py
+c42f06a5b71132bef4a4d81afd32dfe54191f16e0c3ea931751e9f4e2eedfd18  pmo_new_stats.py
+9d48e07b02a14757375b8c12b1834364bf6b6035f8675c20d76ac59443b4a95d  ../research_reversal/rev_lib.py
+frozen 2026-12-03 after user approval of v2 (Holm=16, A/B only; 0.05% margin on S_rt/SP_rt only). Any later change = dated addendum written before results.
+R0 source: phase_new_4_20_10/raw/trades (178 files) combined sha256 27bfcfcb23d74f89b119248796d81f6504e623948ce9b221016b1b841e2a59ee
