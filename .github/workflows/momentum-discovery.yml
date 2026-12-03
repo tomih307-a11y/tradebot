@@ -1,0 +1,37 @@
+name: momentum-discovery
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-momentum-discovery.txt"]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: momentum-discovery
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-tests (synthetic only)
+        run: |
+          pip install -q numpy pandas scikit-learn
+          cd hunter/momentum_comparison && python3 momentum_comparison.py selftest | tail -3 && python3 momentum_discovery.py selftest
+      - name: Reuse the already-fetched MEXC 15m data (no new download)
+        uses: actions/download-artifact@v4
+        with:
+          name: mexc-15m-data
+          path: data15
+          run-id: 47212073870
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Discovery analysis
+        run: |
+          ls data15 | wc -l
+          cd hunter/momentum_comparison && python3 momentum_discovery.py run ../../data15 ../../out_disc 2>&1 | tee ../../disc_log.txt | tail -40
+      - name: Store results (no raw candles)
+        run: |
+          git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store
+          mkdir -p store/phase_discovery && cp out_disc/* store/phase_discovery/ && cp disc_log.txt store/phase_discovery/
+          cd store && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -q -m "momentum discovery results" && git push -q origin HEAD:pmo-results
