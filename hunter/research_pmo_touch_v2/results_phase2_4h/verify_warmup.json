@@ -1,0 +1,24 @@
+{
+ "Hour4": {
+  "bars": 13140,
+  "max_abs_diff_vs_pine_port_pmo": 1.412203687323199e-13,
+  "max_abs_diff_vs_pine_port_signal": 1.412203687323199e-13,
+  "bars_until_diff<0.01_start_shifted_150": 100,
+  "bars_until_diff<0.01_start_shifted_300": 143,
+  "events_after_bar_550_full": 928,
+  "events_after_bar_550_late_start": 926,
+  "identical_share_pct": 99.6,
+  "events_in_first_150_bars_full_series": 0
+ },
+ "Day1": {
+  "bars": 2190,
+  "max_abs_diff_vs_pine_port_pmo": 2.867150961094467e-14,
+  "max_abs_diff_vs_pine_port_signal": 2.7533531010703882e-14,
+  "bars_until_diff<0.01_start_shifted_150": 165,
+  "bars_until_diff<0.01_start_shifted_300": 170,
+  "events_after_bar_550_full": 122,
+  "events_after_bar_550_late_start": 123,
+  "identical_share_pct": 97.6,
+  "events_in_first_150_bars_full_series": 6
+ }
+}
