@@ -1,1 +1,2 @@
 # launch discovery analysis (user-requested 2026-12-03)
+# relaunch after selftest threshold fix

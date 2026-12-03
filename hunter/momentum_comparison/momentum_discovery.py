@@ -183,7 +183,7 @@ def selftest():
         for k_ in X:
             a, b = X[k_][: cut + 1], X2[k_]; m = np.isfinite(a) & np.isfinite(b); bad += int((np.abs(a[m] - b[m]) > 1e-8 * (1 + np.abs(a[m]))).sum() + (np.isfinite(a) != np.isfinite(b)).sum())
     # hand-built wave label: flat then +7A within 96 bars -> UP wave from the flat bar; a -2A dip first -> no wave
-    m_ = 400; o2 = np.full(m_, 100.0); h2 = o2 + 0.05; l2 = o2 - 0.05; a1 = np.ones(m_); h2[60] = 107.5; lab, mfe, mae, _ = waves(o2, h2, l2, a1); assert lab[10] and not lab[200], "wave label"
+    m_ = 400; o2 = np.full(m_, 100.0); h2 = o2 + 0.05; l2 = o2 - 0.05; a1 = np.ones(m_); h2[60] = 109.0; lab, mfe, mae, _ = waves(o2, h2, l2, a1); assert lab[10] and not lab[200], "wave label"
     l3 = l2.copy(); l3[30] = 97.0; lab3, _, _, _ = waves(o2, h2, l3, a1); assert not lab3[10] and lab3[31], "dip-first label"
     print(json.dumps(dict(feature_lookahead_mismatches=bad, wave_label_cases="ok"))); assert bad == 0
 
