@@ -1,0 +1,538 @@
+{
+ "M1  break uses the NEXT candle's close": {
+  "patch": [
+   [
+    "        if not ((C[j] >= thr) if margin else (C[j] > K)): continue",
+    "        Cj = C[min(j + 1, len(C) - 1)]\n        if not ((Cj >= thr) if margin else (Cj > K)): continue"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T1_replay_many_cut_points",
+    "T2_independent_reference_all_arms",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk"
+   ],
+   "passed": [
+    "T1b_htf_alerts_truncation",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 104,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 31
+  }
+ },
+ "M1c swing used before its confirmation (p+2)": {
+  "patch": [
+   [
+    "(swl <= j - FR)]",
+    "(swl <= j - FR + 1)]"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 105,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 33
+  }
+ },
+ "M2  cancel recognised one candle late": {
+  "patch": [
+   [
+    "if not fill_first and C[k] < L_[X]: return",
+    "if not fill_first and C[k - 1] < L_[X]: return"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms",
+    "T4_single_candle_cases"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 106,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": true,
+   "detail": "SYN2_USDT SP_rt bad fill (idx 3024, arm 3020)",
+   "seconds": 5
+  }
+ },
+ "M5  first cross one candle early": {
+  "patch": [
+   [
+    "return int(w[0]) + j0 if len(w) else None",
+    "return int(w[0]) + j0 - 1 if len(w) else None"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T1_replay_many_cut_points",
+    "T2_independent_reference_all_arms",
+    "T5_no_edge_random_walk"
+   ],
+   "passed": [
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 103,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": true,
+   "detail": "SYN0_USDT SP first-cross assert (cross 413, break 396)",
+   "seconds": 1
+  }
+ },
+ "M5b cross search starts one candle before the break": {
+  "patch": [
+   [
+    "first_cross(x, dr, bp[\"j\"], jhi)",
+    "first_cross(x, dr, bp[\"j\"] - 1, jhi)"
+   ],
+   [
+    "first_cross(x, dr, bm[\"j\"], jhi)",
+    "first_cross(x, dr, bm[\"j\"] - 1, jhi)"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 103,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": true,
+   "detail": "SYN0_USDT SP first-cross assert (cross 285, break 286)",
+   "seconds": 1
+  }
+ },
+ "M3a veto 25% of entries whose entry candle closes against the trade": {
+  "patch": [
+   [
+    "                        row.update(lag15=(row[\"sig_time\"] - ta) / 900.0, entry=entry, zz_o",
+    "                        row.update(lag15=(row[\"sig_time\"] - ta) / 900.0, entry=entry, zz_ok=bool(near[dr][k0]), zz_base=float(zbase[dr].get(mon[k0], np.nan)))\n "
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T1_replay_many_cut_points",
+    "T2_independent_reference_all_arms"
+   ],
+   "passed": [
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 106,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 30
+  }
+ },
+ "M3b veto 50% ...": {
+  "patch": [
+   [
+    "                        row.update(lag15=(row[\"sig_time\"] - ta) / 900.0, entry=entry, zz_o",
+    "                        row.update(lag15=(row[\"sig_time\"] - ta) / 900.0, entry=entry, zz_ok=bool(near[dr][k0]), zz_base=float(zbase[dr].get(mon[k0], np.nan)))\n "
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T1_replay_many_cut_points",
+    "T2_independent_reference_all_arms"
+   ],
+   "passed": [
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 109,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 31
+  }
+ },
+ "M3c veto 100% ...": {
+  "patch": [
+   [
+    "                        row.update(lag15=(row[\"sig_time\"] - ta) / 900.0, entry=entry, zz_o",
+    "                        row.update(lag15=(row[\"sig_time\"] - ta) / 900.0, entry=entry, zz_ok=bool(near[dr][k0]), zz_base=float(zbase[dr].get(mon[k0], np.nan)))\n "
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T1_replay_many_cut_points",
+    "T2_independent_reference_all_arms",
+    "T5_no_edge_random_walk"
+   ],
+   "passed": [
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 105,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 30
+  }
+ },
+ "M4a additive outcome edge +0.2R per trade": {
+  "patch": [
+   [
+    "gross=gross, fund=fd,",
+    "gross=gross + 0.2 * rf, fund=fd,"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms",
+    "T5_no_edge_random_walk"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 104,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 31
+  }
+ },
+ "M4b additive outcome edge +0.5R per trade": {
+  "patch": [
+   [
+    "gross=gross, fund=fd,",
+    "gross=gross + 0.5 * rf, fund=fd,"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms",
+    "T5_no_edge_random_walk"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 101,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 31
+  }
+ },
+ "M6  margin leaks into the direct arms (S/SP)": {
+  "patch": [
+   [
+    "bp = scan_break(Fm, jlo, jhi); bm",
+    "bp = scan_break(Fm, jlo, jhi, margin=True); bm"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene"
+   ],
+   "seconds": 105,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 31
+  }
+ },
+ "M7  v1 bug: margin break uses strict >": {
+  "patch": [
+   [
+    "(C[j] >= thr) if margin",
+    "(C[j] > thr) if margin"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T4_single_candle_cases"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T2_independent_reference_all_arms",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 100,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 31
+  }
+ },
+ "M8  ctrlw pool not limited to t < T_HI (v1 bug)": {
+  "patch": [
+   [
+    "pool_w = pool_w[t[pool_w] < T_HI]",
+    "pool_w = pool_w"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T6_data_hygiene"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T2_independent_reference_all_arms",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 98,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 32
+  }
+ },
+ "M9  alert processed in every segment it touches (v1 bug)": {
+  "patch": [
+   [
+    "if ta < seg_lo or ta >= seg_hi or ta + W < t[0]: continue",
+    "if ta > t[-1] or ta + W < t[0]: continue"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T1_replay_many_cut_points",
+    "T2_independent_reference_all_arms",
+    "T6_data_hygiene"
+   ],
+   "passed": [
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 99,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 33
+  }
+ },
+ "M10 funding cap not at DATA_END": {
+  "patch": [
+   [
+    "def funding_capped(sym, a, b=DATA_END, get=None):",
+    "def funding_capped(sym, a, b=DATA_END + 86400 * 5, get=None):"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T6_data_hygiene"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T2_independent_reference_all_arms",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 105,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 30
+  }
+ },
+ "M11 cancel on close below X never happens": {
+  "patch": [
+   [
+    "if not fill_first and C[k] < L_[X]: return",
+    "if False and C[k] < L_[X]: return"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms",
+    "T4_single_candle_cases"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 102,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": true,
+   "detail": "SYN1_USDT SP_rt bad fill (idx 437, arm 416)",
+   "seconds": 3
+  }
+ },
+ "M12 retroactive fill allowed in the arming candle": {
+  "patch": [
+   [
+    "for k in range(arm + 1, last + 1):",
+    "for k in range(arm, last + 1):"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 98,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": true,
+   "detail": "SYN0_USDT S_rt bad fill (idx 396, arm 396)",
+   "seconds": 1
+  }
+ },
+ "M13 ATR taken from the entry candle (one candle of look-ahead)": {
+  "patch": [
+   [
+    "rf = N.SL_ATR * a15[jt] / entry",
+    "rf = N.SL_ATR * a15[min(jt + 1, n - 1)] / entry"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T4_single_candle_cases",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 97,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 31
+  }
+ },
+ "M14 window 49 candles instead of 48": {
+  "patch": [
+   [
+    "MARGIN, X_LOOK, SWEEP_LOOK, EXP_BARS, FR = 0.0005, 24, 96, 48, 3",
+    "MARGIN, X_LOOK, SWEEP_LOOK, EXP_BARS, FR = 0.0005, 24, 96, 49, 3"
+   ]
+  ],
+  "A_external_only": {
+   "caught_by": [
+    "T2_independent_reference_all_arms",
+    "T4_single_candle_cases"
+   ],
+   "passed": [
+    "T1_replay_many_cut_points",
+    "T1b_htf_alerts_truncation",
+    "T5_no_edge_random_walk",
+    "T6_data_hygiene",
+    "T7_margin_applies_only_to_rt_arms"
+   ],
+   "seconds": 96,
+   "tail": ""
+  },
+  "B_assert_on": {
+   "simulator_assert_fired": false,
+   "detail": "",
+   "seconds": 30
+  }
+ }
+}

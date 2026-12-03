@@ -1,0 +1,35 @@
+module under test: pmo_struct_v2  checks=on  symbols=20
+rows 20492 build 34s
+status    no_confirmation    ok  rt_cancelled  rt_cancelled_before_arm  rt_data_end  rt_expired  skipped_overlap
+arm                                                                                                             
+S                     148  2767             0                        0            0           0               11
+SL                   2140   784             0                        0            0           0                6
+SP                    379  2542             0                        0            0           0                7
+SP_rt                 391  1394            32                      361            9         728               13
+SP_rt_ff              391  1417             8                      361            9         728               14
+S_rt                  154  2080            42                        0           13         620               17
+S_rt_ff               154  2107            13                        0           13         620               19
+PASS T1_replay_many_cut_points cuts=112 stage_comparisons=5932 violations=0 []
+PASS T1b_htf_alerts_truncation alerts compared=1480 mismatches=0 []
+PASS T2_independent_reference_all_arms keys compared=20492 per_arm={'SL': 2930, 'SP_rt': 2928, 'S_rt_ff': 2926, 'SP': 2928, 'S_rt': 2926, 'S': 2926, 'SP_rt_ff': 2928} missing=0 extra=0 mismatches=0 []
+PASS T3_in_simulator_asserts_fire {'first_cross one bar early': True, 'first_cross from break-1': True, 'first_cross second cross': True, 'fill one bar early': True, 'fill in arming bar': True, 'fill after window': True}
+PASS T4_single_candle_cases cases run=27 failures=0 []
+     arm  dir    n  grossR   g_lo   g_hi   netR  net-ctrl   d_lo  d_hi
+       S   -1 1407  -0.081 -0.155 -0.002 -0.535    -0.067 -0.155 0.032
+       S    1 1360  -0.046 -0.131  0.039 -0.519    -0.055 -0.146 0.032
+      SL   -1  413  -0.075 -0.258  0.112 -0.485    -0.027 -0.228 0.171
+      SL    1  371  -0.135 -0.287  0.029 -0.576    -0.154 -0.316 0.026
+      SP   -1 1283  -0.046 -0.159  0.073 -0.501    -0.003 -0.108 0.112
+      SP    1 1259   0.031 -0.063  0.134 -0.444     0.028 -0.077 0.136
+   SP_rt   -1  701   0.066 -0.051  0.184 -0.417     0.098 -0.037 0.239
+   SP_rt    1  693   0.077 -0.071  0.210 -0.412     0.042 -0.118 0.192
+SP_rt_ff   -1  715   0.058 -0.055  0.174 -0.425     0.075 -0.077 0.213
+SP_rt_ff    1  702   0.068 -0.077  0.200 -0.421     0.055 -0.092 0.189
+    S_rt   -1 1055   0.009 -0.098  0.111 -0.458     0.037 -0.076 0.155
+    S_rt    1 1025   0.094 -0.029  0.215 -0.387     0.073 -0.056 0.205
+ S_rt_ff   -1 1072  -0.001 -0.111  0.103 -0.467     0.030 -0.111 0.161
+ S_rt_ff    1 1035   0.089 -0.033  0.211 -0.391     0.093 -0.020 0.211
+PASS T5_no_edge_random_walk cells=14 cells_with_apparent_edge=[]
+PASS T6_data_hygiene rows=20492 gap_hole_segments_used=168 fill_kind={'touch': 6172, 'gap_open': 889} k_le_x_true=192 late_alert_trades_with_controls=152 funding_pages_fetched=10 violations=[]
+PASS T7_margin_applies_only_to_rt_arms symbols=4 margins=[0, 0.2%] violations=0 []
+FAILED: none   (108s)

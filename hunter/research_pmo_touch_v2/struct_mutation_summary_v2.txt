@@ -1,0 +1,19 @@
+M1  break uses the NEXT candle's close                                      external: T1,T2,T4,T5 | assert: no
+M1c swing used before its confirmation (p+2)                                external: T2 | assert: no
+M2  cancel recognised one candle late                                       external: T2,T4 | assert: fired
+M5  first cross one candle early                                            external: T1,T2,T5 | assert: fired
+M5b cross search starts one candle before the break                         external: T2 | assert: fired
+M3a veto 25% of entries whose entry candle closes against the trade         external: T1,T2 | assert: no
+M3b veto 50% ...                                                            external: T1,T2 | assert: no
+M3c veto 100% ...                                                           external: T1,T2,T5 | assert: no
+M4a additive outcome edge +0.2R per trade                                   external: T2,T5 | assert: no
+M4b additive outcome edge +0.5R per trade                                   external: T2,T5 | assert: no
+M6  margin leaks into the direct arms (S/SP)                                external: T2,T7 | assert: no
+M7  v1 bug: margin break uses strict >                                      external: T4 | assert: no
+M8  ctrlw pool not limited to t < T_HI (v1 bug)                             external: T6 | assert: no
+M9  alert processed in every segment it touches (v1 bug)                    external: T1,T2,T6 | assert: no
+M10 funding cap not at DATA_END                                             external: T6 | assert: no
+M11 cancel on close below X never happens                                   external: T2,T4 | assert: fired
+M12 retroactive fill allowed in the arming candle                           external: T2,T4,T5,T6 | assert: fired
+M13 ATR taken from the entry candle (one candle of look-ahead)              external: T2 | assert: no
+M14 window 49 candles instead of 48                                         external: T2,T4 | assert: no
