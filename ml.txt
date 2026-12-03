@@ -1,0 +1,21 @@
+contracts 1186 USDT 1104 MEME_USDT present: True
+detail keys with margin/fee/leverage: {'minLeverage': 1, 'maxLeverage': 500, 'countryConfigContractMaxLeverage': 0, 'takerFeeRate': 0.0001, 'makerFeeRate': 0, 'maintenanceMarginRate': 0.001, 'initialMarginRate': 0.002, 'riskBaseVol': 21000000, 'riskIncrVol': 0, 'riskLongShortSwitch': 0, 'riskIncrMmr': 0, 'riskIncrImr': 0, 'riskLevelLimit': 1, 'riskLimitType': 'BY_VOLUME', 'isMaxLeverage': True, 'isZeroFeeRate': False, 'riskLimitMode': 'CUSTOM', 'isZeroFeeSymbol': False, 'riskLimitCustom': [{'level': 1, 'maxVol': 120000, 'mmr': 0.001, 'imr': 0.002, 'maxLeverage': 500}, {'level': 2, 'maxVol': 310000, 'mmr': 0.004, 'imr': 0.005, 'maxLeverage': 200}, {'level': 3, 'maxVol': 980000, 'mmr': 0.005, 'imr': 0.01, 'maxLeverage': 100}, {'level': 4, 'maxVol': 2800000, 'mmr': 0.01, 'imr': 0.02, 'maxLeverage': 50}, {'level': 5, 'maxVol': 20000000, 'mmr': 0.02, 'imr': 0.05, 'maxLeverage': 20}, {'level': 6, 'maxVol': 21000000, 'mmr': 0.05, 'imr': 0.1, 'maxLeverage': 10}], 'liquidationFeeRate': 0.0004, 'feeRateMode': 'NORMAL', 'leverageFeeRates': [], 'tieredFeeRates': [], 'feeRateType': 'BASE', 'tempMaxLeverageLimited': False, 'regularMaxLeverage': 500}
+sample riskLimit fields: {'riskBaseVol': 21000000, 'riskIncrVol': 0, 'riskIncrMmr': 0, 'riskIncrImr': 0, 'maintenanceMarginRate': 0.001, 'initialMarginRate': 0.002, 'limitMaxVol': 2500000, 'volUnit': 1, 'priceUnit': 0.1}
+BTC_USDT Min5 bars returned when asking from N days ago: {30: 1500, 60: 1500, 90: 1500, 120: 1500, 180: 1500, 240: 1500, 300: 1500, 365: 150, 540: 0, 730: 0}
+BTC_USDT Min15 bars returned when asking from N days ago: {30: 1500, 60: 1500, 90: 1500, 120: 1500, 180: 1500, 240: 1500, 300: 1500, 365: 1046, 540: 0, 730: 0}
+BTC_USDT Hour4 bars returned when asking from N days ago: {30: 180, 60: 360, 90: 540, 120: 720, 180: 1080, 240: 1440, 300: 1500, 365: 1500, 540: 1500, 730: 1500}
+ETH_USDT Min5 bars returned when asking from N days ago: {30: 1500, 60: 1500, 90: 1500, 120: 1500, 180: 1500, 240: 1500, 300: 1500, 365: 150, 540: 0, 730: 0}
+ETH_USDT Min15 bars returned when asking from N days ago: {30: 1500, 60: 1500, 90: 1500, 120: 1500, 180: 1500, 240: 1500, 300: 1500, 365: 1046, 540: 0, 730: 0}
+ETH_USDT Hour4 bars returned when asking from N days ago: {30: 180, 60: 360, 90: 540, 120: 720, 180: 1080, 240: 1440, 300: 1500, 365: 1500, 540: 1500, 730: 1500}
+SOL_USDT Min5 bars returned when asking from N days ago: {30: 1500, 60: 1500, 90: 1500, 120: 1500, 180: 1500, 240: 1500, 300: 1500, 365: 150, 540: 0, 730: 0}
+SOL_USDT Min15 bars returned when asking from N days ago: {30: 1500, 60: 1500, 90: 1500, 120: 1500, 180: 1500, 240: 1500, 300: 1500, 365: 1046, 540: 0, 730: 0}
+SOL_USDT Hour4 bars returned when asking from N days ago: {30: 180, 60: 360, 90: 540, 120: 720, 180: 1080, 240: 1440, 300: 1500, 365: 1500, 540: 1500, 730: 1500}
+DOGE_USDT Min5 bars returned when asking from N days ago: {30: 1500, 60: 1500, 90: 1500, 120: 1500, 180: 1500, 240: 1500, 300: 1500, 365: 150, 540: 0, 730: 0}
+DOGE_USDT Min15 bars returned when asking from N days ago: {30: 1500, 60: 1500, 90: 1500, 120: 1500, 180: 1500, 240: 1500, 300: 1500, 365: 1046, 540: 0, 730: 0}
+DOGE_USDT Hour4 bars returned when asking from N days ago: {30: 180, 60: 360, 90: 540, 120: 720, 180: 1080, 240: 1440, 300: 1500, 365: 1500, 540: 1500, 730: 1500}
+funding page sample keys ['pageSize', 'totalCount', 'totalPage', 'currentPage', 'resultList'] 1619 17
+active apiAllowed with amount24 >= 10000 : 1096
+active apiAllowed with amount24 >= 50000 : 1096
+active apiAllowed with amount24 >= 100000 : 1048
+active apiAllowed with amount24 >= 300000 : 236
+active apiAllowed with amount24 >= 1000000 : 141
