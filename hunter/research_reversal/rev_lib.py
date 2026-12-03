@@ -31,23 +31,25 @@ def liq_price(entry, d, mmr): return entry * (1 - 1 / LEV + mmr) if d == 1 else 
 
 
 def run_trade(d, entry, stop, t1, t2, liq, o, h, l, c, t, k0, cap, step):
-    """worst-case ordering inside a candle: liquidation, stop (a candle opening beyond the stop fills at the open), then targets. 50% at T1, 50% at T2; the stop stays where it is. Returns legs [(frac, price, tag, end_time)]"""
-    n = len(c); rem, legs, tp1 = 1.0, [], False; last = min(n - 1, k0 + cap - 1)
+    """worst-case ordering inside a candle: liquidation, stop (a candle opening beyond the stop fills at the open), then targets. 50% at T1, 50% at T2; the stop stays where it is.
+    Returns (legs [(frac, price, tag, end_time)], mfe_price, mae_price); the excursion of the EXIT candle counts only when the exit was a target/timeout (stop-first rule)."""
+    n = len(c); rem, legs, tp1 = 1.0, [], False; last = min(n - 1, k0 + cap - 1); mx, mn = entry, entry
     for k in range(k0, last + 1):
         hi, lo, op = h[k], l[k], o[k]
         if (d == 1 and lo <= liq) or (d == -1 and hi >= liq):
-            legs.append((rem, liq, "liq", int(t[k]) + step)); return legs
+            legs.append((rem, liq, "liq", int(t[k]) + step)); return legs, mx, mn
         if (lo <= stop) if d == 1 else (hi >= stop):
             gap = k > k0 and ((op <= stop) if d == 1 else (op >= stop))
             px = op if gap else stop
             if (d == 1 and px <= liq) or (d == -1 and px >= liq): legs.append((rem, liq, "liq", int(t[k]) + step))
             else: legs.append((rem, px, "stop", int(t[k]) + step))
-            return legs
+            return legs, mx, mn
+        mx, mn = max(mx, hi), min(mn, lo)
         if not tp1 and ((hi >= t1) if d == 1 else (lo <= t1)):
             legs.append((0.5, t1, "t1", int(t[k]) + step)); rem = 0.5; tp1 = True
         if tp1 and ((hi >= t2) if d == 1 else (lo <= t2)):
-            legs.append((rem, t2, "t2", int(t[k]) + step)); return legs
-    legs.append((rem, c[last], "timeout" if last == k0 + cap - 1 else "data_end", int(t[last]) + step)); return legs
+            legs.append((rem, t2, "t2", int(t[k]) + step)); return legs, mx, mn
+    legs.append((rem, c[last], "timeout" if last == k0 + cap - 1 else "data_end", int(t[last]) + step)); return legs, mx, mn
 
 
 def gross_return(legs, d, entry):
@@ -118,7 +120,8 @@ def build_rows(sym, tf, t, o, h, l, c, v4, fund, meta, t_lo, t_hi, rng):
             if rf > RISK_MAX: row["status"] = "invalid_risk_too_large"; rows.append(row); continue
             if rf > SAFETY * (1 / LEV - mm): row["status"] = "excluded_near_liquidation"; rows.append(row); continue
             liq = liq_price(entry, d, mm); row.update(stop=float(stop), tp1=float(t1), tp2=float(t2), rf=float(rf), status="ok")
-            legs = run_trade(d, entry, stop, t1, t2, liq, o, h, l, c, t, i + 1, cap, step)
+            legs, mxp, mnp = run_trade(d, entry, stop, t1, t2, liq, o, h, l, c, t, i + 1, cap, step)
+            row["mfe_r"] = float(((mxp - entry) if d == 1 else (entry - mnp)) / abs(entry - stop)); row["mae_r"] = float(((entry - mnp) if d == 1 else (mxp - entry)) / abs(entry - stop))
             row["gross"] = gross_return(legs, d, entry); row["fund"] = funding_frac(legs, d, row["entry_time"], fs_t, fs_cum); row["hold_h"] = (legs[-1][3] - row["entry_time"]) / 3600
             row["tags"] = ">".join(tg for _, _, tg, _ in legs); row["n_legs"] = len(legs)
             for q, (fr, px, tg, te) in enumerate(legs[:2]): row[f"leg{q+1}_frac"], row[f"leg{q+1}_px"], row[f"leg{q+1}_tag"] = fr, float(px), tg
@@ -128,7 +131,7 @@ def build_rows(sym, tf, t, o, h, l, c, v4, fund, meta, t_lo, t_hi, rng):
             if pool is None or len(pool) == 0: row.update(ctrl_gross=np.nan, ctrl_fund=np.nan, ctrl_hold_h=np.nan, ctrl_hit5=np.nan, ctrl_hit10=np.nan, ctrl_hit20=np.nan); rows.append(row); continue
             for j in rng.choice(pool, N_CTRL):
                 en = o[j + 1]; st = en * (1 - d * rf); tt1 = en * (1 + d * d1); tt2 = en * (1 + d * d2)
-                lg = run_trade(d, en, st, tt1, tt2, liq_price(en, d, mm), o, h, l, c, t, j + 1, cap, step)
+                lg, _mx, _mn = run_trade(d, en, st, tt1, tt2, liq_price(en, d, mm), o, h, l, c, t, j + 1, cap, step)
                 gs.append(gross_return(lg, d, en)); fs_.append(funding_frac(lg, d, int(t[j + 1]), fs_t, fs_cum)); hs.append((lg[-1][3] - int(t[j + 1])) / 3600)
                 mf.append(((h[j + 1:j + 1 + hor].max() / en - 1) if d == 1 else (en / l[j + 1:j + 1 + hor].min() - 1)) if j + 1 + hor <= n else np.nan)
             mf = np.array(mf, float)
