@@ -1,0 +1,11 @@
+{
+ "periods": [
+  "dev",
+  "val"
+ ],
+ "A_cells_passed": 12,
+ "B_AT_pass_tf": {
+  "Day1": false,
+  "Hour4": false
+ }
+}
