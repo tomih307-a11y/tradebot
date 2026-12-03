@@ -29,5 +29,6 @@ jobs:
             (cd store && git add -A && git commit -q -m "pmo phase2_4h checkpoint $i" || true; git push -q origin HEAD:pmo-results --force || true)
             grep -q "ALL DONE" p2_log.txt && break
           done
+          mkdir -p store/phase2_4h/results
           python3 hunter/research_pmo_touch_v2/pmo_phase2_stats.py store/phase2_4h store/phase2_4h/results 2>&1 | tee store/phase2_4h/results/stats_log.txt | tail -20
           cd store && git add -A && git commit -q -m "pmo phase2_4h results" || true; git push -q origin HEAD:pmo-results --force
