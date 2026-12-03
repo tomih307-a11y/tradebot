@@ -44,7 +44,7 @@ def funding(sym, a, b, fails):
         d = get(f"/funding_rate/history?symbol={sym}&page_num={page}&page_size=100", fails)
         if not d or not d.get("resultList"): break
         for x in d["resultList"]: rows.append((x["settleTime"] / 1000.0, x["fundingRate"]))
-        if min(r[0] for r in d["resultList"]) < a or page >= d.get("totalPage", 1): break
+        if min(x["settleTime"] / 1000.0 for x in d["resultList"]) < a or page >= d.get("totalPage", 1): break
         page += 1
     rows = sorted(set(r for r in rows if a <= r[0] <= b))
     if not rows: return None
@@ -104,9 +104,10 @@ if __name__ == "__main__":
     def job(s):
         if time.time() - t_start > a.budget * 60: return None
         d = dict(U_["detail"][s]); d["takerFeeRate"] = d["takerFeeRate"] or 0.0
+        pm0 = f"{a.out}/{a.phase}/meta/{s}.json"; prior_attempts = lambda p: (json.load(open(pm0)).get("attempts", 0) if os.path.exists(pm0) else 0)
         try:
             m = process(s, d, a.phase, a.out, 0)
-            pm = f"{a.out}/{a.phase}/meta/{s}.json"; m["attempts"] = 1 + (json.load(open(pm)).get("attempts", 1) if False else 0); json.dump(m, open(pm, "w")); done.append(s)
+            pm = f"{a.out}/{a.phase}/meta/{s}.json"; m["attempts"] = prior_attempts(pm) + 1; json.dump(m, open(pm, "w")); done.append(s)
             print(f"{s} ok={m['ok']} 15m={m['Min15_signals']} 5m={m['Min5_signals']} {m['seconds']}s ({len(done)}/{len(todo)})", flush=True); return m
         except Exception as ex:
             print(f"{s} ERROR {type(ex).__name__} {ex}", flush=True); return None
