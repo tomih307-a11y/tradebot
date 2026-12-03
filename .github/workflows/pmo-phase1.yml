@@ -1,0 +1,32 @@
+name: pmo-phase1
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-pmo.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pmo-phase1
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Phase 1 — fetch, detect events, draw charts (no performance measurement)
+        run: |
+          pip install -q numpy pandas matplotlib
+          read -r SYMS < .github/run-pmo.txt
+          SYMS=${SYMS#\#}
+          [ -z "$(echo $SYMS | tr -d ' ')" ] && SYMS="BTC_USDT ETH_USDT SOL_USDT XRP_USDT DOGE_USDT"
+          cd hunter/research_pmo_touch_v2
+          python3 pmo_fetch.py ../../pmo_out/data $SYMS 2>&1 | tee ../../pmo_out/fetch_log.txt | tail -30
+          python3 pmo_charts.py ../../pmo_out/data ../../pmo_out/charts $SYMS 2>&1 | tee ../../pmo_out/charts_log.txt | tail -20
+      - name: Store results on branch pmo-results
+        run: |
+          rm -rf store && git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store 2>/dev/null || (mkdir store && cd store && git init -q && git checkout -q -b pmo-results && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          rm -rf store/phase1 && mkdir -p store/phase1 && cp -r pmo_out/. store/phase1/
+          cd store && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -q -m "pmo phase1 outputs" || true
+          git push -q origin HEAD:pmo-results --force
