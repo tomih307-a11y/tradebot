@@ -1,0 +1,38 @@
+R0 files=178 sha256=27bfcfcb23d74f89b119248796d81f6504e623948ce9b221016b1b841e2a59ee matches frozen value: True
+R0 restricted to the 111 contracts of the new study; excluded 16: ['AKE_USDT', 'ARIA_USDT', 'ASTER_USDT', 'BARD_USDT', 'BLESS_USDT', 'EUL_USDT', 'EVAA_USDT', 'FF_USDT', 'HANA_USDT', 'LAB_USDT', 'MMT_USDT', 'MONAD_USDT', 'Q_USDT', 'RIVER_USDT', 'WLFI_USDT', 'XPL_USDT']
+{
+ "mode": "REAL",
+ "r0_sha256": "27bfcfcb23d74f89b119248796d81f6504e623948ce9b221016b1b841e2a59ee",
+ "r0_sha_matches_frozen": true,
+ "r0_files": 178,
+ "symbols": 111,
+ "r0_rows_after_filters": 17773,
+ "r0_duplicate_rows_removed": 0,
+ "new_trades_ok": 80497,
+ "new_trades_horizon_cut_excluded": 0,
+ "confirmatory_tests": 16,
+ "holm_family_size": 16,
+ "tests_computed": 16,
+ "tests_insufficient_p1": 0,
+ "candidates": 0,
+ "verdict": "غير مثبت",
+ "note": "maximum possible verdict is 'candidate for testing on new data'; trade-count reduction, fewer false signals or better precision alone are NOT evidence"
+}
+ test_id setting comparison scen  dir  n_new  n_r0      diff   diff_lo        p  p_holm  candidate     note
+       0     s35      SP-R0    A    1    510   536  0.033573 -0.081691 0.288356     1.0      False computed
+       1     s35      SP-R0    A   -1    482   510 -0.077925 -0.244912 0.939030     1.0      False computed
+       2     s35      SP-R0    B    1   2245  2627  0.035112 -0.016556 0.091954     1.0      False computed
+       3     s35      SP-R0    B   -1   2298  2621 -0.019354 -0.064828 0.820590     1.0      False computed
+       4     s35   SP_rt-R0    A    1    275   536 -0.021224 -0.198835 0.621689     1.0      False computed
+       5     s35   SP_rt-R0    A   -1    238   510 -0.142899 -0.336458 0.941529     1.0      False computed
+       6     s35   SP_rt-R0    B    1   1084  2627 -0.065815 -0.177769 0.952524     1.0      False computed
+       7     s35   SP_rt-R0    B   -1   1184  2621  0.001126 -0.112565 0.510745     1.0      False computed
+       8      s4      SP-R0    A    1    811   833 -0.035744 -0.198839 0.732134     1.0      False computed
+       9      s4      SP-R0    A   -1    818   848 -0.030750 -0.204077 0.739630     1.0      False computed
+      10      s4      SP-R0    B    1   4365  4783 -0.024931 -0.056369 0.947526     1.0      False computed
+      11      s4      SP-R0    B   -1   4165  4544 -0.000420 -0.045355 0.501749     1.0      False computed
+      12      s4   SP_rt-R0    A    1    534   833 -0.084804 -0.304988 0.882059     1.0      False computed
+      13      s4   SP_rt-R0    A   -1    489   848 -0.001554 -0.207006 0.500750     1.0      False computed
+      14      s4   SP_rt-R0    B    1   2774  4783  0.018920 -0.058078 0.322339     1.0      False computed
+      15      s4   SP_rt-R0    B   -1   2456  4544 -0.027295 -0.114771 0.816592     1.0      False computed
+EXIT 0

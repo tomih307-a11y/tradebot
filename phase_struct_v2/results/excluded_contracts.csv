@@ -1,0 +1,17 @@
+sym,new_d1,new_d4,new_m15,new_ok,reason
+AKE_USDT,397,2379,27567,False,below history minimum when data is capped at DATA_END: d1<400
+ARIA_USDT,397,2379,27567,False,below history minimum when data is capped at DATA_END: d1<400
+ASTER_USDT,368,2208,27567,False,below history minimum when data is capped at DATA_END: d1<400
+BARD_USDT,369,2212,27567,False,below history minimum when data is capped at DATA_END: d1<400
+BLESS_USDT,364,2182,27567,False,below history minimum when data is capped at DATA_END: d1<400
+EUL_USDT,382,2291,27567,False,below history minimum when data is capped at DATA_END: d1<400
+EVAA_USDT,354,2122,27567,False,below history minimum when data is capped at DATA_END: d1<400
+FF_USDT,358,2145,27567,False,below history minimum when data is capped at DATA_END: d1<400
+HANA_USDT,361,2164,27567,False,below history minimum when data is capped at DATA_END: d1<400
+LAB_USDT,342,2051,27567,False,below history minimum when data is capped at DATA_END: d1<400
+MMT_USDT,330,1978,27567,False,below history minimum when data is capped at DATA_END: d1<400
+MONAD_USDT,349,2093,27567,False,below history minimum when data is capped at DATA_END: d1<400
+Q_USDT,385,2309,27567,False,below history minimum when data is capped at DATA_END: d1<400
+RIVER_USDT,365,2188,27567,False,below history minimum when data is capped at DATA_END: d1<400
+WLFI_USDT,395,2368,27567,False,below history minimum when data is capped at DATA_END: d1<400
+XPL_USDT,396,2374,27567,False,below history minimum when data is capped at DATA_END: d1<400

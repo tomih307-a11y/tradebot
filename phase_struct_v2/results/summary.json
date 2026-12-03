@@ -1,0 +1,18 @@
+{
+ "mode": "REAL",
+ "r0_sha256": "27bfcfcb23d74f89b119248796d81f6504e623948ce9b221016b1b841e2a59ee",
+ "r0_sha_matches_frozen": true,
+ "r0_files": 178,
+ "symbols": 111,
+ "r0_rows_after_filters": 17773,
+ "r0_duplicate_rows_removed": 0,
+ "new_trades_ok": 80497,
+ "new_trades_horizon_cut_excluded": 0,
+ "confirmatory_tests": 16,
+ "holm_family_size": 16,
+ "tests_computed": 16,
+ "tests_insufficient_p1": 0,
+ "candidates": 0,
+ "verdict": "غير مثبت",
+ "note": "maximum possible verdict is 'candidate for testing on new data'; trade-count reduction, fewer false signals or better precision alone are NOT evidence"
+}
