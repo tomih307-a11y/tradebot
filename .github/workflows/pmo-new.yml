@@ -1,0 +1,39 @@
+name: pmo-new
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-pmo-new.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pmo-new
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore stored progress
+        run: |
+          rm -rf store && git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store 2>/dev/null || (mkdir store && cd store && git init -q && git checkout -q -b pmo-results && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          cd store && git config user.name bot && git config user.email bot@example.com
+      - name: Per-contract pipeline (resumable, checkpointed)
+        run: |
+          set -o pipefail
+          pip install -q numpy pandas matplotlib
+          RAW=store/phase_new_4_20_10/raw; mkdir -p $RAW
+          for i in 1 2 3 4; do
+            python3 hunter/research_pmo_touch_v2/pmo_new.py $RAW hunter/research_reversal/raw_data/universe.json --threads 4 --budget 70 2>&1 | tee -a new_log.txt | tail -4
+            (cd store && git add -A && git commit -q -m "pmo_new checkpoint $i" || true; git push -q origin HEAD:pmo-results --force || true)
+            grep -q "ALL DONE" new_log.txt && break
+          done
+      - name: Statistics and charts (dev+val ONLY; final period is not read)
+        run: |
+          set -o pipefail
+          RAW=store/phase_new_4_20_10/raw; RES=store/phase_new_4_20_10/results_devval; mkdir -p $RES/charts
+          cd hunter/research_pmo_touch_v2
+          python3 pmo_new_stats.py ../../$RAW ../../$RES 2>&1 | tee ../../$RES/stats_log.txt | tail -20
+          python3 pmo_new_charts.py ../../$RAW ../../$RES/charts --per 4 2>&1 | tee ../../$RES/charts_log.txt | tail -5
+          cd ../../store && git add -A && git commit -q -m "pmo_new results dev+val" || true; git push -q origin HEAD:pmo-results --force
