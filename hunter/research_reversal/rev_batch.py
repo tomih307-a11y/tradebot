@@ -51,15 +51,21 @@ def funding(sym, a, b, fails):
     ts = np.array([r[0] for r in rows]); return ts, np.insert(np.cumsum([r[1] for r in rows]), 0, 0.0)
 
 
+FWD_START = E_END  # PREREG_REVERSAL_TREND4H: forward window starts at 2026-12-03 00:00 UTC
+FWD = {"start": FWD_START, "end": None}
+
+
 def process(sym, det, phase, outdir, rng_seed):
     fails = [0]; t0 = time.time()
     if phase == "dev": t_lo, t_hi, data_end = S_START, CUT2 - 86400, CUT2
+    elif phase == "fwd":
+        data_end = FWD["end"] or int(time.time()) // 900 * 900; t_lo, t_hi = FWD["start"], data_end - 86400
     else: t_lo, t_hi, data_end = CUT2, E_END - 86400, E_END
     meta = dict(sym=sym, phase=phase, taker=det["takerFeeRate"], mmr=det.get("maintenanceMarginRate") or 0.005, mmr_missing=not det.get("maintenanceMarginRate"), listed=det.get("createTime"))
     t4, a4 = klines(sym, "Hour4", R.H4, t_lo - 60 * 86400, data_end, fails)
     v4 = R.four_h_context(t4, a4[:, 0], a4[:, 1], a4[:, 2], a4[:, 3]) if len(t4) > 60 else None
     fund = funding(sym, t_lo - 86400, data_end + 86400, fails); meta["funding_ok"] = fund is not None; meta["h4_bars"] = int(len(t4))
-    for tf, itv in (("Min15", "Min15"), ("Min5", "Min5")):
+    for tf, itv in ((("Min15", "Min15"),) if phase == "fwd" else (("Min15", "Min15"), ("Min5", "Min5"))):
         step = R.STEP[tf]; t, a = klines(sym, itv, step, t_lo - R.WARM_BARS * step, data_end, fails)
         meta[f"{tf}_bars"] = int(len(t)); meta[f"{tf}_first"] = int(t[0]) if len(t) else None; meta[f"{tf}_last"] = int(t[-1]) if len(t) else None
         rows = []; rng = np.random.default_rng(zlib.crc32(f"{sym}{tf}{phase}".encode()) ^ rng_seed); nseg = 0
@@ -92,10 +98,13 @@ def universe(outdir):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--phase", required=True); ap.add_argument("--universe", default="primary"); ap.add_argument("--out", default="rev_out"); ap.add_argument("--budget", type=float, default=40); ap.add_argument("--threads", type=int, default=5)
+    ap.add_argument("--fwd-start", type=int, default=None, help="TEST ONLY: override forward window start (epoch s)"); ap.add_argument("--fwd-end", type=int, default=None, help="TEST ONLY: override window end"); ap.add_argument("--limit", type=int, default=None, help="TEST ONLY: first N contracts")
     a = ap.parse_args(); U_ = universe(a.out); todo = []
-    for s in U_[a.universe]:
+    if a.fwd_start: FWD["start"] = a.fwd_start
+    if a.fwd_end: FWD["end"] = a.fwd_end
+    for s in U_[a.universe][:a.limit]:
         m = f"{a.out}/{a.phase}/meta/{s}.json"
-        if os.path.exists(m):
+        if os.path.exists(m) and a.phase != "fwd":  # fwd is recomputed from scratch every run (window grows)
             j = json.load(open(m))
             if j.get("ok") or j.get("attempts", 1) >= 3: continue
         todo.append(s)

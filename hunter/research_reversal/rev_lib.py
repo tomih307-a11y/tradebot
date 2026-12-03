@@ -74,7 +74,8 @@ def four_h_context(t4, o4, h4, l4, c4):
     buy4, sell4 = e4 - K_ATR * a4, e4 + K_ATR * a4
     touch_l, touch_s = (l4 <= buy4).astype(float), (h4 >= sell4).astype(float)
     cl, cs = np.cumsum(np.insert(touch_l, 0, 0)), np.cumsum(np.insert(touch_s, 0, 0))
-    return dict(close_t=t4 + H4, c=c4, e=e4, buy=buy4, sell=sell4, cl=cl, cs=cs, a=a4)
+    e50 = ema(c4, 50)
+    return dict(close_t=t4 + H4, c=c4, e=e4, e50=e50, buy=buy4, sell=sell4, cl=cl, cs=cs, a=a4)
 
 
 def build_rows(sym, tf, t, o, h, l, c, v4, fund, meta, t_lo, t_hi, rng):
@@ -105,6 +106,11 @@ def build_rows(sym, tf, t, o, h, l, c, v4, fund, meta, t_lo, t_hi, rng):
                 if d == 1: row["tr1"] = bool(v4["c"][m] > v4["e"][m] and v4["e"][m] > v4["e"][m - 1]); row["tr2"] = bool(v4["cl"][m + 1] - v4["cl"][m - 5] > 0 and v4["c"][m] > v4["buy"][m])
                 else: row["tr1"] = bool(v4["c"][m] < v4["e"][m] and v4["e"][m] < v4["e"][m - 1]); row["tr2"] = bool(v4["cs"][m + 1] - v4["cs"][m - 5] > 0 and v4["c"][m] < v4["sell"][m])
             else: row["tr1"] = row["tr2"] = None
+            # T4 (PREREG_REVERSAL_TREND4H): completed 4H candles, EMA50; LONG needs close>EMA50 and EMA50 rising vs 6 bars ago; SHORT mirror
+            if v4 is not None and idx4[i] >= 60:
+                m = idx4[i]; e50 = v4["e50"]
+                row["t4"] = bool(v4["c"][m] > e50[m] and e50[m] > e50[m - 6]) if d == 1 else bool(v4["c"][m] < e50[m] and e50[m] < e50[m - 6])
+            else: row["t4"] = None
             # forward excursion within 24h (signal capture)
             if i + 1 + hor <= n: row["mfe24"] = float(((h[i + 1:i + 1 + hor].max() / entry - 1) if d == 1 else (entry / l[i + 1:i + 1 + hor].min() - 1)))
             else: row["mfe24"] = np.nan
