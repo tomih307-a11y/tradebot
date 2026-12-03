@@ -1,0 +1,25 @@
+// Verbatim excerpts of TradingView/ta v11 (script https://www.tradingview.com/script/BICzyhq0-ta/ , PUB;77c0f0012daa4ff09d68b6f3bed95a7f), fetched 2026-12-03
+
+ewma(series float source, series float alpha) =>
+    if alpha < 0
+        runtime.error("Invalid smoothing factor. The value must not be negative.")
+    float result = na
+    result := alpha * source + (1.0 - alpha) * nz(result[1], source)
+
+
+
+export ema2(series float source, series float length) =>
+    if length < 1
+        runtime.error(str.format("Invalid length ({0}). The value must be greater than or equal to 1.", length))
+    float alpha  = 2.0 / (math.max(1.0, length) + 1.0)
+    float result = ewma(source, alpha)
+
+
+
+export pmo(series float source, series float length1, series float length2, series float sigLen) =>
+    float roc    = ta.roc(source, 1)
+    float pmo    = ewma(10.0 * ewma(roc, 2.0 / length1), 2.0 / length2)
+    float signal = ema2(pmo, sigLen)
+    [pmo, signal]
+
+
