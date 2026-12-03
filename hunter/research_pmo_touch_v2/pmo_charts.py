@@ -5,7 +5,7 @@ import os, sys, json
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pmo_lib as L
-P = dict(len1=int(os.environ.get("PMO_LEN1", 35)), len2=int(os.environ.get("PMO_LEN2", 20)), sig=int(os.environ.get("PMO_SIG", 10)))
+P = dict(len1=int(os.environ.get("PMO_LEN1", 35)), len2=int(os.environ.get("PMO_LEN2", 20)), sig=int(os.environ.get("PMO_SIG", 10)), variant=os.environ.get("PMO_VARIANT", "dp"))
 A, B_, K = float(os.environ.get("PMO_A", .25)), float(os.environ.get("PMO_B", .08)), 5
 COL = {"approach_up": "#2a9d8f", "touch_up": "#06d6a0", "cross_up": "#118ab2", "turn_below": "#8ecae6", "approach_down": "#e76f51", "touch_down": "#d62828", "cross_down": "#9b2226", "turn_above": "#f4a261"}
 STEP = dict(Min15=900, Min60=3600, Hour4=14400, Day1=86400)

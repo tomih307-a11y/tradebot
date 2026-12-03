@@ -7,18 +7,24 @@ import numpy as np
 DEFAULT = dict(len1=35, len2=20, sig=10, scale=10.0)
 
 
-def _ema_alpha(x, alpha):
-    out = np.full(len(x), np.nan); prev = np.nan
+def _ema_alpha(x, alpha, seed0=False):
+    out = np.full(len(x), np.nan); prev = 0.0 if seed0 else np.nan
     for i, v in enumerate(x):
         if np.isnan(v): continue
         prev = v if np.isnan(prev) else prev + alpha * (v - prev); out[i] = prev
     return out
 
 
-def pmo(close, len1=35, len2=20, sig=10, scale=10.0):
+def pmo(close, len1=35, len2=20, sig=10, scale=10.0, variant="dp"):
+    """variant 'dp'  = DecisionPoint/LazyBear: custom smoothing alpha=2/len for both stages (zero seed as in LazyBear's nz(csf[1])), signal = ema(PMO, sig)  [alpha 2/(sig+1)]
+       variant 'ema' = everget: pmo = ema(10*ema(roc,len1), len2) using ta.ema (alpha 2/(len+1), first value seed), signal = ema(PMO, sig).
+       Which one equals TradingView/ta pmo() is UNVERIFIED (official library source not retrievable)."""
     c = np.asarray(close, float); roc = np.full(len(c), np.nan); roc[1:] = c[1:] / c[:-1] * 100 - 100
-    s1 = _ema_alpha(roc, 2.0 / len1) * scale; p = _ema_alpha(s1, 2.0 / len2); sg = _ema_alpha(p, 2.0 / (sig + 1))
-    return p, sg
+    if variant == "dp":
+        a1, a2 = 2.0 / len1, 2.0 / len2; s1 = _ema_alpha(np.nan_to_num(roc, nan=0.0) * 1.0, a1, seed0=True); p = _ema_alpha(scale * s1, a2, seed0=True)
+    else:
+        a1, a2 = 2.0 / (len1 + 1), 2.0 / (len2 + 1); s1 = _ema_alpha(np.nan_to_num(roc, nan=0.0), a1) * scale; p = _ema_alpha(s1, a2)
+    sg = _ema_alpha(p, 2.0 / (sig + 1)); return p, sg
 
 
 def rolling_sigma(p, win=250, minp=100):
