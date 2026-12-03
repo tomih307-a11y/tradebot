@@ -11,7 +11,7 @@ out = dict(first=int(d.time.iloc[0]), first_utc=time.strftime("%Y-%m-%d", time.g
 EX = [("2025-10-28", "below"), ("2025-11-11", "below"), ("2022-06-09", "below"), ("2022-01-15", "below"), ("2025-01-16", "above"), ("2020-12-16", "above")]
 fig, axs = plt.subplots(len(EX), 2, figsize=(16, 3.2 * len(EX)))
 for c, (name, (l1)) in enumerate((("s35", 35), ("s4", 4))):
-    p, s = L.pmo(d.close.values, len1=l1); sig = L.rolling_sigma(p); fb = E2.detect_failed_bounce(p, s, sig, r=0.25); allfb = {}
+    p, s = L.pmo(d.close.values, len1=l1); sig = L.rolling_sigma(p); fb = E2.detect_failed_bounce(p, s, sig); allfb = {}
     sweep = {}
     for rr in (0.0, 0.1, 0.25, 0.5):
         f2 = E2.detect_failed_bounce(p, s, sig, r=rr); res = {"n": len(f2), "per_year": round(len(f2) / (len(d) / 365), 1), "hits": {}}
