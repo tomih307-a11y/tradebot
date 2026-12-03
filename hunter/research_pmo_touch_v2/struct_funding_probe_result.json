@@ -1,0 +1,8 @@
+{
+ "contract": "BTC_USDT",
+ "url_path": "/api/v1/contract/funding_rate/history?symbol=BTC_USDT&page_num=1&page_size=100",
+ "read_at_utc": "2026-12-03 21:05:31",
+ "attempts": 1,
+ "ok": false,
+ "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+}

@@ -15,7 +15,8 @@ def week(t): return pd.to_datetime(t, unit="s").dt.strftime("%G-%V")
 def rd(d, pat="*.csv.gz"):
     fs = sorted(glob.glob(f"{d}/{pat}")); dfs = []
     for f in fs:
-        x = pd.read_csv(f, low_memory=False)
+        try: x = pd.read_csv(f, low_memory=False)
+        except pd.errors.EmptyDataError: continue                                                  # 51 contracts excluded earlier have empty R0 files
         if len(x): x["sym"] = x["sym"] if "sym" in x else os.path.basename(f)[:-7]; dfs.append(x)
     return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame(), fs
 
@@ -51,9 +52,11 @@ r0, r0f = rd(R0DIR); h = hashlib.sha256()
 for f in sorted(glob.glob(f"{R0DIR}/*.csv.gz")): h.update(open(f, "rb").read())
 sha = h.hexdigest(); sha_ok = sha == R0_SHA; print(f"R0 files={len(r0f)} sha256={sha} matches frozen value: {sha_ok}")
 if not sha_ok and not SYNTH: sys.exit("R0 sha256 differs from FREEZE_PMO_IMPULSE.txt: refusing to run (use --allow-synthetic only for synthetic test data)")
+assert set(r0.sym.unique()) == set(syms), f"R0 contract set differs from the new study's: only in R0={sorted(set(r0.sym.unique()) - set(syms))[:5]}, only in new={sorted(set(syms) - set(r0.sym.unique()))[:5]}"        # ADDENDUM_2 follow-up: identical contract sets
 assert (new.sig_time.dropna() < T_HI).all() and (new.t_alert < T_HI).all(), "a row at/after T_HI exists"
 # R0: only fam=AT, scenarios A/B, Dev+Val windows, the same contracts; duplicate keys from the old segment bug removed (first occurrence in file order; outcome-independent)
 r0 = r0[(r0.fam == "AT") & r0.scen.isin(SCENS) & r0.sym.isin(syms) & r0.sig_time.notna()].copy(); r0["window"] = window(r0.sig_time.values); n_r0_all = len(r0); r0 = r0[r0.window != "x"]
+for _c in ("ctrl_gross", "ctrl_fund", "ctrlw_gross", "ctrlw_fund"): r0[_c] = np.nan     # old R0 controls were drawn from whole-month / whole-window pools that can include post-DATA_END bars: HIDDEN, never used (ADDENDUM_2 follow-up)
 dupk = ["sym", "setting", "scen", "t_alert", "sig_time"]; n_dup = int(r0.duplicated(dupk).sum()); r0 = r0.drop_duplicates(dupk, keep="first"); r0ok = r0[r0.status == "ok"].copy()
 new = new[new.sym.isin(syms)].copy(); assert not new.duplicated(["sym", "setting", "scen", "arm", "t_alert"]).any(), "duplicate alert rows in the new engine output"
 new["window_t"] = window(new.t_alert.values); newok = new[(new.status == "ok") & new.sig_time.notna()].copy(); newok["window"] = window(newok.sig_time.values); newok = newok[newok.window != "x"]

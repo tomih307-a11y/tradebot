@@ -10,3 +10,10 @@ a7865253ca3c8e83bc5f6d016855a96c19926edc36d8b2ed82176c5843fd51ee  pmo_struct.py
 a7865253ca3c8e83bc5f6d016855a96c19926edc36d8b2ed82176c5843fd51ee  pmo_struct_v1.py
 58f0995827bb491cb39d51fe5b00ceec666ef30d5f47ca0a9a67a6d5c95b3f54  struct_tests_v2.json
 2af6bfb447721a5b385a1aa078e6d82329bb70b51b16443d08a8304720214bff  struct_mutation_report_v2.json
+
+FOLLOW-UP 2026-12-03 (after closing report): pmo_struct_stats.py changed (hide R0 ctrl_*/ctrlw_*, assert equal contract sets, skip empty R0 files). Engine, tests, PREREG, ADDENDUM_2, R0 untouched.
+5dd7a7324e9c3c65c983117b3b0e933a30e98433729f4b26cfb3424d905e6b95  pmo_struct_stats.py
+0528a1cfe57706356c87f1a6a49607b7d5ee6685e77eb2fe0b6a743386cb700b  pmo_struct_v2.py
+efb9a9b97bd8eb754e4a1e678306ac0fd76491f7da1aff6625c06d41da570971  pmo_struct_tests_v2.py
+a2e1acc169cd810f574208795288a37c21bd96bfbcacca61a7781a4ba6125588  PREREG_PMO_IMPULSE.md
+0d1430af693a8633e47087bb0283917a17b11c15e2a9458e9e780f83a517effa  ADDENDUM_2_PMO_IMPULSE.md
