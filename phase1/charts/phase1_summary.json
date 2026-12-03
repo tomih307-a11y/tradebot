@@ -1,0 +1,87 @@
+{
+ "params": {
+  "len1": 35,
+  "len2": 20,
+  "sig": 10
+ },
+ "a": 0.25,
+ "b": 0.08,
+ "k": 5,
+ "summary": [
+  {
+   "sym": "BTC_USDT",
+   "bars_1d": 2190,
+   "first": 1607040000,
+   "events": {
+    "approach_down": 28,
+    "cross_down": 27,
+    "cross_up": 26,
+    "approach_up": 25,
+    "touch_down": 22,
+    "touch_up": 21,
+    "turn_above": 6,
+    "turn_below": 4
+   }
+  },
+  {
+   "sym": "ETH_USDT",
+   "bars_1d": 2190,
+   "first": 1607040000,
+   "events": {
+    "approach_down": 24,
+    "cross_down": 24,
+    "approach_up": 24,
+    "cross_up": 23,
+    "touch_down": 21,
+    "touch_up": 16,
+    "turn_below": 9,
+    "turn_above": 5
+   }
+  },
+  {
+   "sym": "SOL_USDT",
+   "bars_1d": 2190,
+   "first": 1607040000,
+   "events": {
+    "approach_up": 23,
+    "cross_down": 22,
+    "approach_down": 21,
+    "cross_up": 21,
+    "touch_down": 19,
+    "touch_up": 19,
+    "turn_above": 6,
+    "turn_below": 3
+   }
+  },
+  {
+   "sym": "XRP_USDT",
+   "bars_1d": 2190,
+   "first": 1607040000,
+   "events": {
+    "approach_up": 30,
+    "cross_down": 29,
+    "cross_up": 28,
+    "approach_down": 25,
+    "touch_down": 19,
+    "touch_up": 19,
+    "turn_below": 8,
+    "turn_above": 6
+   }
+  },
+  {
+   "sym": "DOGE_USDT",
+   "bars_1d": 2190,
+   "first": 1607040000,
+   "events": {
+    "approach_down": 23,
+    "cross_down": 20,
+    "approach_up": 20,
+    "cross_up": 19,
+    "touch_down": 17,
+    "touch_up": 16,
+    "turn_above": 8,
+    "turn_below": 7
+   }
+  }
+ ]
+}
