@@ -1,0 +1,2 @@
+20 charts
+{'s35_better': 4, 's4_before_s35': 4, 's4_early_false': 4, 'trade_loss': 4, 'trade_win': 4}
