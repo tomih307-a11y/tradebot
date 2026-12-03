@@ -1,0 +1,58 @@
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: invalid value encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+/home/runner/work/tradebot/tradebot/hunter/research_pmo_touch_v2/pmo_phase2_stats.py:28: RuntimeWarning: divide by zero encountered in divide
+  diff_ex_top3days_pct=float(rest * 100), atr_units=float(np.nanmean(r / g2.atrp.values)), mfe72=float(g2.mfe72.mean() * 100), mae72=float(g2.mae72.mean() * 100), t1pct_median_h=float(np.nanmedian(g2.t1pct)), reach1pct=float(g2.t1pct.notna().mean() * 100))
+A: NOT ESTABLISHED | events 70432 contracts 174
+         type     n  contracts    hit  base_hit  mean_pct  base_mean_pct  diff_pct  diff_lo  diff_hi  diff_ex_top3days_pct  max_events_per_day
+approach_down 11924      174.0 50.461    51.174    -0.038         -0.068     0.030   -0.205    0.267                -0.042                62.0
+  approach_up 12220      174.0 45.483    47.938     0.025          0.005     0.021   -0.266    0.307                -0.103                73.0
+   cross_down 11809      174.0 49.513    51.969    -0.047         -0.063     0.016   -0.236    0.272                -0.077                61.0
+     cross_up 11831      174.0 46.877    48.322     0.297          0.092     0.205   -0.107    0.516                 0.063                95.0
+   touch_down  8638      174.0 50.324    51.667    -0.021         -0.080     0.059   -0.184    0.299                -0.013                44.0
+     touch_up  8498      174.0 46.682    47.776     0.112          0.032     0.080   -0.184    0.348                 0.011                44.0
+   turn_above  2362      172.0 46.867    50.042     0.077          0.216    -0.139   -0.562    0.272                -0.272                16.0
+   turn_below  2923      173.0 52.754    54.807     0.204          0.055     0.149   -0.204    0.492                 0.040                26.0
