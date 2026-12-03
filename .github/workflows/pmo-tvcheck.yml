@@ -1,0 +1,28 @@
+name: pmo-tvcheck
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-pmo-tvcheck.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pmo-tvcheck
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare PMO 4/20/10 with TradingView readings
+        run: |
+          set -o pipefail
+          pip install -q numpy pandas
+          cd hunter/research_pmo_touch_v2
+          python3 pmo_tv_check.py 2>&1 | tee tv_check_log.txt
+          cd ../..
+          rm -rf store && git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store
+          mkdir -p store/tv_check && cp hunter/research_pmo_touch_v2/tv_check.json hunter/research_pmo_touch_v2/tv_check_log.txt store/tv_check/
+          cd store && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -q -m "pmo tv check" || true
+          git push -q origin HEAD:pmo-results --force
