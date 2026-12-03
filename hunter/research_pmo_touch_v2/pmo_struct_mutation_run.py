@@ -4,7 +4,7 @@ Usage: pmo_struct_mutation_run.py OUTJSON [names...]   (the clean module must pa
 import json, os, subprocess, sys, shutil, time
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = open(f"{HERE}/pmo_struct_v2.py").read()
-V = "                        row.update(lag15=(row[\"sig_time\"] - ta) / 900.0, entry=entry)\n"
+V = "                        row.update(lag15=(row[\"sig_time\"] - ta) / 900.0, entry=entry, zz_ok=bool(near[dr][k0]), zz_base=float(zbase[dr].get(mon[k0], np.nan)))\n"
 def veto(q): return V + f"                        if dr * (c[k0] - entry) < 0 and (zlib.crc32(f\"{{sym}}|{{sname}}|{{scen}}|{{arm}}|{{ta}}|v\".encode()) % 100) < {q}: continue\n"
 MUTS = {
  "M1  break uses the NEXT candle's close": [("        if not ((C[j] >= thr) if margin else (C[j] > K)): continue", "        Cj = C[min(j + 1, len(C) - 1)]\n        if not ((Cj >= thr) if margin else (Cj > K)): continue")],
