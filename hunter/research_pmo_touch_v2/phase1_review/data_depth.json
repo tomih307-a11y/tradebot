@@ -1,0 +1,142 @@
+{
+ "BTC_USDT_Min15": {
+  "bars": 34575,
+  "first": 1765138500,
+  "last": 1796255100,
+  "first_utc": "2025-12-07 20:15",
+  "open_time_mod_step": 0
+ },
+ "BTC_USDT_Min60": {
+  "bars": 52555,
+  "first": 1607040000,
+  "last": 1796252400,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "BTC_USDT_Hour4": {
+  "bars": 13140,
+  "first": 1607040000,
+  "last": 1796241600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "BTC_USDT_Day1": {
+  "bars": 2190,
+  "first": 1607040000,
+  "last": 1796169600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "ETH_USDT_Min15": {
+  "bars": 34575,
+  "first": 1765138500,
+  "last": 1796255100,
+  "first_utc": "2025-12-07 20:15",
+  "open_time_mod_step": 0
+ },
+ "ETH_USDT_Min60": {
+  "bars": 52555,
+  "first": 1607040000,
+  "last": 1796252400,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "ETH_USDT_Hour4": {
+  "bars": 13140,
+  "first": 1607040000,
+  "last": 1796241600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "ETH_USDT_Day1": {
+  "bars": 2190,
+  "first": 1607040000,
+  "last": 1796169600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "SOL_USDT_Min15": {
+  "bars": 34575,
+  "first": 1765138500,
+  "last": 1796255100,
+  "first_utc": "2025-12-07 20:15",
+  "open_time_mod_step": 0
+ },
+ "SOL_USDT_Min60": {
+  "bars": 52555,
+  "first": 1607040000,
+  "last": 1796252400,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "SOL_USDT_Hour4": {
+  "bars": 13140,
+  "first": 1607040000,
+  "last": 1796241600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "SOL_USDT_Day1": {
+  "bars": 2190,
+  "first": 1607040000,
+  "last": 1796169600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "XRP_USDT_Min15": {
+  "bars": 34575,
+  "first": 1765138500,
+  "last": 1796255100,
+  "first_utc": "2025-12-07 20:15",
+  "open_time_mod_step": 0
+ },
+ "XRP_USDT_Min60": {
+  "bars": 52553,
+  "first": 1607040000,
+  "last": 1796252400,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "XRP_USDT_Hour4": {
+  "bars": 13140,
+  "first": 1607040000,
+  "last": 1796241600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "XRP_USDT_Day1": {
+  "bars": 2190,
+  "first": 1607040000,
+  "last": 1796169600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "DOGE_USDT_Min15": {
+  "bars": 34575,
+  "first": 1765138500,
+  "last": 1796255100,
+  "first_utc": "2025-12-07 20:15",
+  "open_time_mod_step": 0
+ },
+ "DOGE_USDT_Min60": {
+  "bars": 52553,
+  "first": 1607040000,
+  "last": 1796252400,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "DOGE_USDT_Hour4": {
+  "bars": 13140,
+  "first": 1607040000,
+  "last": 1796241600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ },
+ "DOGE_USDT_Day1": {
+  "bars": 2190,
+  "first": 1607040000,
+  "last": 1796169600,
+  "first_utc": "2020-12-04 00:00",
+  "open_time_mod_step": 0
+ }
+}
