@@ -1,0 +1,49 @@
+name: pmo-struct
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-pmo-struct.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: pmo-struct
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify frozen file hashes (abort on mismatch)
+        run: |
+          cd hunter/research_pmo_touch_v2
+          cat > /tmp/h.txt <<'H'
+          a2e1acc169cd810f574208795288a37c21bd96bfbcacca61a7781a4ba6125588  PREREG_PMO_IMPULSE.md
+          0d1430af693a8633e47087bb0283917a17b11c15e2a9458e9e780f83a517effa  ADDENDUM_2_PMO_IMPULSE.md
+          0528a1cfe57706356c87f1a6a49607b7d5ee6685e77eb2fe0b6a743386cb700b  pmo_struct_v2.py
+          efb9a9b97bd8eb754e4a1e678306ac0fd76491f7da1aff6625c06d41da570971  pmo_struct_tests_v2.py
+          5dd7a7324e9c3c65c983117b3b0e933a30e98433729f4b26cfb3424d905e6b95  pmo_struct_stats.py
+          H
+          sed -i 's/^ *//' /tmp/h.txt; sha256sum -c /tmp/h.txt
+      - name: Restore stored progress
+        run: |
+          rm -rf store && git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store 2>/dev/null || (mkdir store && cd store && git init -q && git checkout -q -b pmo-results && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          cd store && git config user.name bot && git config user.email bot@example.com
+      - name: Engine v2 per contract (Dev+Val data only, capped at DATA_END; resumable)
+        run: |
+          set -o pipefail
+          pip install -q numpy pandas matplotlib
+          OUT=store/phase_struct_v2/raw; mkdir -p $OUT
+          for i in 1 2 3 4; do
+            python3 hunter/research_pmo_touch_v2/pmo_struct_v2.py $OUT hunter/research_reversal/raw_data/universe.json --ok-from store/phase_new_4_20_10/raw/meta --threads 4 --budget 70 2>&1 | tee -a struct_log.txt | tail -4
+            (cd store && git add -A && git commit -q -m "pmo_struct_v2 checkpoint $i" || true; git push -q origin HEAD:pmo-results --force || true)
+            grep -q "ALL DONE" struct_log.txt && break
+          done
+          grep -q "ALL DONE" struct_log.txt
+      - name: Statistics (pre-registered family, Dev+Val only)
+        run: |
+          set -o pipefail
+          RES=store/phase_struct_v2/results; mkdir -p $RES
+          cd hunter/research_pmo_touch_v2
+          python3 pmo_struct_stats.py ../../store/phase_struct_v2/raw ../../store/phase_new_4_20_10/raw/trades ../../$RES 2>&1 | tee ../../$RES/stats_log.txt | tail -40
+          cd ../../store && git add -A && git commit -q -m "pmo_struct_v2 results dev+val" || true; git push -q origin HEAD:pmo-results --force
