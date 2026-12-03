@@ -1,0 +1,21 @@
+name: pmo-fundprobe
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-pmo-fundprobe.txt"]
+permissions:
+  contents: read
+concurrency:
+  group: pmo-fundprobe
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: ONE funding-history request for ONE contract (summary only; nothing stored, nothing pushed)
+        run: |
+          pip install -q numpy pandas
+          cd hunter/research_pmo_touch_v2
+          python3 pmo_struct_funding_probe.py

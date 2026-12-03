@@ -1,0 +1,1 @@
+one funding-history probe (BTC_USDT), single request, no retries
