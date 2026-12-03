@@ -1,0 +1,22 @@
+{
+ "T1_truncation_identical_all_arms": {
+  "ok": true,
+  "detail": "rows compared=1255 per_arm={'S': 251, 'SP': 251, 'S_rt': 251, 'SP_rt': 251, 'SL': 251} mismatches=0"
+ },
+ "T2_swing_confirmation_delay_and_independent_implementation": {
+  "ok": true,
+  "detail": "windows=450 breaks_found=361 naive_mismatch=0 confirm_delay_violations=0 data_cut_at_break_violations=0"
+ },
+ "T3_no_retroactive_execution": {
+  "ok": true,
+  "detail": "ok_rows=4057 violations=0 []"
+ },
+ "T4_cancel_and_expiry": {
+  "ok": true,
+  "detail": "filled=696 cancelled=23 expired=341 violations=0 []"
+ },
+ "T5_no_edge_on_random_walk": {
+  "ok": true,
+  "detail": "cells=10 cells_with_positive_ci=0"
+ }
+}
