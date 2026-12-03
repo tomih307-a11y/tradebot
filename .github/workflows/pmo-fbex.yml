@@ -1,0 +1,28 @@
+name: pmo-fbex
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-pmo-fbex.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pmo-fbex
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: failed_bounce visual check
+        run: |
+          set -o pipefail
+          pip install -q numpy pandas matplotlib
+          cd hunter/research_pmo_touch_v2
+          python3 pmo_fb_examples.py 2>&1 | tee fb_log.txt
+          cd ../..
+          rm -rf store && git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store
+          mkdir -p store/fb_check && cp hunter/research_pmo_touch_v2/fb_examples.json hunter/research_pmo_touch_v2/fb_examples.png hunter/research_pmo_touch_v2/fb_log.txt store/fb_check/
+          cd store && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -q -m "pmo fb check" || true
+          git push -q origin HEAD:pmo-results --force
