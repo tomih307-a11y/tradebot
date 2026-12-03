@@ -1,0 +1,1252 @@
+{
+ "log": {
+  "AAVE_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "1000BONK_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "1000RATS_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ACE_USDT": {
+   "bars": 27567,
+   "funding_rows": 1992,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ADA_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "AERO_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "AGT_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "AKE_USDT": {
+   "bars": 27567,
+   "funding_rows": 1762,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ALGO_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ALUMINUM_USDT": {
+   "bars": 16843,
+   "funding_rows": 441,
+   "first": 1774876500,
+   "last": 1790034300
+  },
+  "ANTHROPIC_USDT": {
+   "bars": 15441,
+   "funding_rows": 1010,
+   "first": 1776138300,
+   "last": 1790034300
+  },
+  "APE_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "APT_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ARB_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "AR_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ARIA_USDT": {
+   "bars": 27567,
+   "funding_rows": 1851,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ASTER_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ATOM_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "AVAX_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BARD_USDT": {
+   "bars": 27567,
+   "funding_rows": 2386,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BCH_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BEAT_USDT": {
+   "bars": 27567,
+   "funding_rows": 2071,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BERA_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BILL_USDT": {
+   "bars": 13506,
+   "funding_rows": 845,
+   "first": 1777879800,
+   "last": 1790034300
+  },
+  "BLESS_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BLUR_USDT": {
+   "bars": 27567,
+   "funding_rows": 1432,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BNB_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BR_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BTC_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "BTW_USDT": {
+   "bars": 17219,
+   "funding_rows": 1076,
+   "first": 1772438400,
+   "last": 1790034300
+  },
+  "BULLA_USDT": {
+   "bars": 27567,
+   "funding_rows": 1918,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "CAP_USDT": {
+   "bars": 8400,
+   "funding_rows": 525,
+   "first": 1782475200,
+   "last": 1790034300
+  },
+  "CHIP_USDT": {
+   "bars": 15235,
+   "funding_rows": 953,
+   "first": 1776323700,
+   "last": 1790034300
+  },
+  "CLAUDIA_USDT": {
+   "bars": 0,
+   "funding_rows": 0,
+   "first": null,
+   "last": null
+  },
+  "CRO_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "COPPER_USDT": {
+   "bars": 22611,
+   "funding_rows": 2060,
+   "first": 1769685300,
+   "last": 1790034300
+  },
+  "CRV_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "CSOPSKHYNIX2L_USDT": {
+   "bars": 3995,
+   "funding_rows": 178,
+   "first": 1786439700,
+   "last": 1790034300
+  },
+  "DCTY_USDT": {
+   "bars": 0,
+   "funding_rows": 0,
+   "first": null,
+   "last": null
+  },
+  "DOGE_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "DOT_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "EDGE_USDT": {
+   "bars": 17895,
+   "funding_rows": 1119,
+   "first": 1773929700,
+   "last": 1790034300
+  },
+  "EIGEN_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ETC_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ELSA_USDT": {
+   "bars": 23488,
+   "funding_rows": 1530,
+   "first": 1768896000,
+   "last": 1790034300
+  },
+  "ENA_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ETHFI_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ETH_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "EUL_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "EVAA_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "EWY_USDT": {
+   "bars": 18233,
+   "funding_rows": 570,
+   "first": 1773625500,
+   "last": 1790034300
+  },
+  "FARTCOIN_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "FET_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "FF_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "FIGHT_USDT": {
+   "bars": 23284,
+   "funding_rows": 1456,
+   "first": 1769079600,
+   "last": 1790034300
+  },
+  "GRAM_USDT": {
+   "bars": 9447,
+   "funding_rows": 591,
+   "first": 1781532900,
+   "last": 1790034300
+  },
+  "FILECOIN_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "FLOKI_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "GRASS_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "HBAR_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "HANA_USDT": {
+   "bars": 27567,
+   "funding_rows": 2212,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "HYPE_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "H_USDT": {
+   "bars": 27567,
+   "funding_rows": 1867,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ICNT_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ICP_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "IDOL_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "INJ_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ID_USDT": {
+   "bars": 27567,
+   "funding_rows": 1286,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "INIT_USDT": {
+   "bars": 27567,
+   "funding_rows": 1793,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "INTW_USDT": {
+   "bars": 6677,
+   "funding_rows": 209,
+   "first": 1784025900,
+   "last": 1790034300
+  },
+  "JASMY_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "IRYS_USDT": {
+   "bars": 27567,
+   "funding_rows": 1804,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "JCT_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "JST_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "KORU_USDT": {
+   "bars": 6519,
+   "funding_rows": 270,
+   "first": 1784168100,
+   "last": 1790034300
+  },
+  "JTO_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "JUP_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "KAS_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "LDO_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "LEAD_USDT": {
+   "bars": 16843,
+   "funding_rows": 409,
+   "first": 1774876500,
+   "last": 1790034300
+  },
+  "LAB_USDT": {
+   "bars": 27567,
+   "funding_rows": 2124,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "LINK_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "LISTA_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "LTC_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "LUNC_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "LIT_USDT": {
+   "bars": 26235,
+   "funding_rows": 1777,
+   "first": 1766423700,
+   "last": 1790034300
+  },
+  "MARSCOIN_USDT": {
+   "bars": 5130,
+   "funding_rows": 321,
+   "first": 1785418200,
+   "last": 1790034300
+  },
+  "MEME_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "MONAD_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "MMT_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "MSTU_USDT": {
+   "bars": 2440,
+   "funding_rows": 221,
+   "first": 1787839200,
+   "last": 1790034300
+  },
+  "NAS100_USDT": {
+   "bars": 22616,
+   "funding_rows": 580,
+   "first": 1769680800,
+   "last": 1790034300
+  },
+  "MUBARAK_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "NEAR_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "MYX_USDT": {
+   "bars": 27567,
+   "funding_rows": 2336,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "NVDL_USDT": {
+   "bars": 7062,
+   "funding_rows": 221,
+   "first": 1783679400,
+   "last": 1790034300
+  },
+  "NIGHT_USDT": {
+   "bars": 27514,
+   "funding_rows": 1738,
+   "first": 1765272600,
+   "last": 1790034300
+  },
+  "NIL_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "NGAS_USDT": {
+   "bars": 22545,
+   "funding_rows": 4716,
+   "first": 1769744700,
+   "last": 1790034300
+  },
+  "OGN_USDT": {
+   "bars": 27567,
+   "funding_rows": 1546,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ONDO_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ONE_USDT": {
+   "bars": 27567,
+   "funding_rows": 952,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "OPENAI_USDT": {
+   "bars": 15441,
+   "funding_rows": 1010,
+   "first": 1776138300,
+   "last": 1790034300
+  },
+  "OP_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "O_USDT": {
+   "bars": 9248,
+   "funding_rows": 584,
+   "first": 1781712000,
+   "last": 1790034300
+  },
+  "ORDI_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PENDLE_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PAXG_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PENGU_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PEPE_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PIEVERSE_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PI_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PNUT_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "POL_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PONS_USDT": {
+   "bars": 6588,
+   "funding_rows": 412,
+   "first": 1784106000,
+   "last": 1790034300
+  },
+  "PORTAL_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PUMPFUN_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "PYTH_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "QNT_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "QTUM_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "RAM_USDT": {
+   "bars": 7061,
+   "funding_rows": 221,
+   "first": 1783680300,
+   "last": 1790034300
+  },
+  "Q_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "RARE_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "RAY_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "RENDER_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "RUNE_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "RIVER_USDT": {
+   "bars": 27567,
+   "funding_rows": 2653,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "SAHARA_USDT": {
+   "bars": 27567,
+   "funding_rows": 2174,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "SEI_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "SHIB_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "SENT_USDT": {
+   "bars": 27567,
+   "funding_rows": 2214,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "SI_USDT": {
+   "bars": 0,
+   "funding_rows": 0,
+   "first": null,
+   "last": null
+  },
+  "SILVER_USDT": {
+   "bars": 25122,
+   "funding_rows": 1518,
+   "first": 1766993400,
+   "last": 1790034300
+  },
+  "SKDD_USDT": {
+   "bars": 4077,
+   "funding_rows": 128,
+   "first": 1786365900,
+   "last": 1790034300
+  },
+  "SNXX_USDT": {
+   "bars": 6677,
+   "funding_rows": 209,
+   "first": 1784025900,
+   "last": 1790034300
+  },
+  "SOL_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "SPX500_USDT": {
+   "bars": 22616,
+   "funding_rows": 599,
+   "first": 1769680800,
+   "last": 1790034300
+  },
+  "SPACE_USDT": {
+   "bars": 23192,
+   "funding_rows": 1450,
+   "first": 1769162400,
+   "last": 1790034300
+  },
+  "SQQQ_USDT": {
+   "bars": 9389,
+   "funding_rows": 294,
+   "first": 1781585100,
+   "last": 1790034300
+  },
+  "SPX_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "STX_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "STRK_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "SUI_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "SYRUP_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "S_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "TAO_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "TQQQ_USDT": {
+   "bars": 9389,
+   "funding_rows": 294,
+   "first": 1781585100,
+   "last": 1790034300
+  },
+  "TIA_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "TRB_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "TRX_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "TRUMPOFFICIAL_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "UAI_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "UNITREE_USDT": {
+   "bars": 5053,
+   "funding_rows": 654,
+   "first": 1785487500,
+   "last": 1790034300
+  },
+  "UNI_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "UKOIL_USDT": {
+   "bars": 22545,
+   "funding_rows": 2200,
+   "first": 1769744700,
+   "last": 1790034300
+  },
+  "USDC_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "UVXY_USDT": {
+   "bars": 9849,
+   "funding_rows": 308,
+   "first": 1781171100,
+   "last": 1790034300
+  },
+  "USELESS_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "USOIL_USDT": {
+   "bars": 22545,
+   "funding_rows": 2357,
+   "first": 1769744700,
+   "last": 1790034300
+  },
+  "VANA_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "VELVET_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "VIRTUAL_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "VVV_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "WIF_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "WLD_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "WLFI_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "XAU_USDT": {
+   "bars": 11305,
+   "funding_rows": 707,
+   "first": 1779860700,
+   "last": 1790034300
+  },
+  "XAUT_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "XLM_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "XLV_USDT": {
+   "bars": 5253,
+   "funding_rows": 165,
+   "first": 1785307500,
+   "last": 1790034300
+  },
+  "XPD_USDT": {
+   "bars": 22261,
+   "funding_rows": 1392,
+   "first": 1770000300,
+   "last": 1790034300
+  },
+  "XPL_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "XRP_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "XPT_USDT": {
+   "bars": 22261,
+   "funding_rows": 1392,
+   "first": 1770000300,
+   "last": 1790034300
+  },
+  "ZEC_USDT": {
+   "bars": 27567,
+   "funding_rows": 868,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "XTZ_USDT": {
+   "bars": 27567,
+   "funding_rows": 3267,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ZRO_USDT": {
+   "bars": 27567,
+   "funding_rows": 1735,
+   "first": 1765224900,
+   "last": 1790034300
+  },
+  "ZKSYNC_USDT": {
+   "bars": 27567,
+   "funding_rows": 2170,
+   "first": 1765224900,
+   "last": 1790034300
+  }
+ },
+ "taker": {
+  "1000BONK_USDT": 0,
+  "1000RATS_USDT": 0.0004,
+  "AAVE_USDT": 0.0004,
+  "ACE_USDT": 0,
+  "ADA_USDT": 0,
+  "AERO_USDT": 0.0004,
+  "AGT_USDT": 0,
+  "AKE_USDT": 0,
+  "ALGO_USDT": 0.0004,
+  "ALUMINUM_USDT": 0.0004,
+  "ANTHROPIC_USDT": 0,
+  "APE_USDT": 0.0004,
+  "APT_USDT": 0,
+  "ARB_USDT": 0,
+  "ARIA_USDT": 0.0004,
+  "AR_USDT": 0.0004,
+  "ASTER_USDT": 0,
+  "ATOM_USDT": 0.0004,
+  "AVAX_USDT": 0,
+  "BARD_USDT": 0.0004,
+  "BCH_USDT": 0.0004,
+  "BEAT_USDT": 0,
+  "BERA_USDT": 0.0004,
+  "BILL_USDT": 0,
+  "BLESS_USDT": 0.0004,
+  "BLUR_USDT": 0.0004,
+  "BNB_USDT": 0,
+  "BR_USDT": 0,
+  "BTC_USDT": 0.0001,
+  "BTW_USDT": 0.0004,
+  "BULLA_USDT": 0.0004,
+  "CAP_USDT": 0.0004,
+  "CHIP_USDT": 0.0004,
+  "CLAUDIA_USDT": 0.0004,
+  "COPPER_USDT": 0.0004,
+  "CRO_USDT": 0.0004,
+  "CRV_USDT": 0,
+  "CSOPSKHYNIX2L_USDT": 0.0002,
+  "DCTY_USDT": 0.0004,
+  "DOGE_USDT": 0,
+  "DOT_USDT": 0.0004,
+  "EDGE_USDT": 0.0004,
+  "EIGEN_USDT": 0.0004,
+  "ELSA_USDT": 0.0004,
+  "ENA_USDT": 0.0004,
+  "ETC_USDT": 0.0004,
+  "ETHFI_USDT": 0,
+  "ETH_USDT": 0.0002,
+  "EUL_USDT": 0.0004,
+  "EVAA_USDT": 0,
+  "EWY_USDT": 0.0002,
+  "FARTCOIN_USDT": 0,
+  "FET_USDT": 0,
+  "FF_USDT": 0.0004,
+  "FIGHT_USDT": 0.0004,
+  "FILECOIN_USDT": 0,
+  "FLOKI_USDT": 0,
+  "GRAM_USDT": 0.0004,
+  "GRASS_USDT": 0.0004,
+  "HANA_USDT": 0.0004,
+  "HBAR_USDT": 0,
+  "HYPE_USDT": 0.0001,
+  "H_USDT": 0.0002,
+  "ICNT_USDT": 0.0004,
+  "ICP_USDT": 0,
+  "IDOL_USDT": 0.0004,
+  "ID_USDT": 0.0004,
+  "INIT_USDT": 0.0004,
+  "INJ_USDT": 0.0004,
+  "INTW_USDT": 0.0002,
+  "IRYS_USDT": 0,
+  "JASMY_USDT": 0,
+  "JCT_USDT": 0.0004,
+  "JST_USDT": 0.0004,
+  "JTO_USDT": 0,
+  "JUP_USDT": 0.0004,
+  "KAS_USDT": 0,
+  "KORU_USDT": 0.0002,
+  "LAB_USDT": 0,
+  "LDO_USDT": 0,
+  "LEAD_USDT": 0.0004,
+  "LINK_USDT": 0.0004,
+  "LISTA_USDT": 0.0004,
+  "LIT_USDT": 0.0004,
+  "LTC_USDT": 0,
+  "LUNC_USDT": 0.0004,
+  "MARSCOIN_USDT": 0.0004,
+  "MEME_USDT": 0.0004,
+  "MMT_USDT": 0.0004,
+  "MONAD_USDT": 0.0004,
+  "MSTU_USDT": 0.0002,
+  "MUBARAK_USDT": 0.0004,
+  "MYX_USDT": 0,
+  "NAS100_USDT": 0.0001,
+  "NEAR_USDT": 0,
+  "NGAS_USDT": 0.0004,
+  "NIGHT_USDT": 0.0004,
+  "NIL_USDT": 0,
+  "NVDL_USDT": 0.0002,
+  "OGN_USDT": 0.0004,
+  "ONDO_USDT": 0,
+  "ONE_USDT": 0,
+  "OPENAI_USDT": 0.0002,
+  "OP_USDT": 0.0004,
+  "ORDI_USDT": 0,
+  "O_USDT": 0.0004,
+  "PAXG_USDT": 0.0004,
+  "PENDLE_USDT": 0.0004,
+  "PENGU_USDT": 0,
+  "PEPE_USDT": 0.0004,
+  "PIEVERSE_USDT": 0.0004,
+  "PI_USDT": 0.0004,
+  "PNUT_USDT": 0.0004,
+  "POL_USDT": 0,
+  "PONS_USDT": 0,
+  "PORTAL_USDT": 0.0004,
+  "PUMPFUN_USDT": 0.0004,
+  "PYTH_USDT": 0.0004,
+  "QNT_USDT": 0.0004,
+  "QTUM_USDT": 0.0004,
+  "Q_USDT": 0.0004,
+  "RAM_USDT": 0.0002,
+  "RARE_USDT": 0.0004,
+  "RAY_USDT": 0.0004,
+  "RENDER_USDT": 0,
+  "RIVER_USDT": 0,
+  "RUNE_USDT": 0.0004,
+  "SAHARA_USDT": 0.0004,
+  "SEI_USDT": 0,
+  "SENT_USDT": 0.0004,
+  "SHIB_USDT": 0,
+  "SILVER_USDT": 0,
+  "SI_USDT": 0.0004,
+  "SKDD_USDT": 0.0002,
+  "SNXX_USDT": 0.0002,
+  "SOL_USDT": 0,
+  "SPACE_USDT": 0.0004,
+  "SPX500_USDT": 0.0004,
+  "SPX_USDT": 0,
+  "SQQQ_USDT": 0.0002,
+  "STRK_USDT": 0,
+  "STX_USDT": 0.0004,
+  "SUI_USDT": 0,
+  "SYRUP_USDT": 0.0004,
+  "S_USDT": 0.0004,
+  "TAO_USDT": 0.0004,
+  "TIA_USDT": 0.0004,
+  "TQQQ_USDT": 0.0002,
+  "TRB_USDT": 0.0004,
+  "TRUMPOFFICIAL_USDT": 0,
+  "TRX_USDT": 0.0004,
+  "UAI_USDT": 0,
+  "UKOIL_USDT": 0.0002,
+  "UNITREE_USDT": 0.0004,
+  "UNI_USDT": 0,
+  "USDC_USDT": 0.0004,
+  "USELESS_USDT": 0.0002,
+  "USOIL_USDT": 0.0002,
+  "UVXY_USDT": 0.0002,
+  "VANA_USDT": 0.0004,
+  "VELVET_USDT": 0.0004,
+  "VIRTUAL_USDT": 0.0004,
+  "VVV_USDT": 0.0004,
+  "WIF_USDT": 0.0004,
+  "WLD_USDT": 0,
+  "WLFI_USDT": 0,
+  "XAUT_USDT": 0.0002,
+  "XAU_USDT": 0.0002,
+  "XLM_USDT": 0,
+  "XLV_USDT": 0.0002,
+  "XPD_USDT": 0.0004,
+  "XPL_USDT": 0,
+  "XPT_USDT": 0,
+  "XRP_USDT": 0.0002,
+  "XTZ_USDT": 0.0004,
+  "ZEC_USDT": 0.0002,
+  "ZKSYNC_USDT": 0.0004,
+  "ZRO_USDT": 0.0004
+ }
+}

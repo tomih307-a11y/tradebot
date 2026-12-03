@@ -1,0 +1,108 @@
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: divide by zero encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: invalid value encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: divide by zero encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: invalid value encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: divide by zero encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: invalid value encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: divide by zero encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: invalid value encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: divide by zero encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: invalid value encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: divide by zero encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: invalid value encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: divide by zero encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: invalid value encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: divide by zero encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: invalid value encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: divide by zero encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: invalid value encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: divide by zero encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: invalid value encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: divide by zero encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: invalid value encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: divide by zero encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:89: RuntimeWarning: invalid value encountered in divide
+  c, a1 = F["c"], F["a1"]; lr = np.log(c); r = np.r_[np.nan, np.diff(lr)]; sg = pd.Series(r).rolling(96, min_periods=96).std().shift(1).values; z = (lr - sh(lr, 8)) / (sg * np.sqrt(8)); acc = z - sh(z, 8)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: divide by zero encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:90: RuntimeWarning: invalid value encountered in divide
+  vc = rmean(F["v"], 4) / rmean(F["v"], 96, 4); base = (vc >= 1.5) & rng_ok(F); mv = np.abs(c - sh(c, 8)) <= 2.5 * a1
+strategy class     ci_lo  advance
+ squeeze  ضعيف -0.188379    False
+  relstr  ضعيف -0.170661    False
+donchian  ضعيف -0.190448    False
+pullback  ضعيف -0.198744    False
+   accel  ضعيف -0.203666    False
+strategy split  trades  win_rate  expectancy_R  exp_ci_lo  exp_ci_hi  profit_factor  net_pnl_pct  max_dd_pct
+ squeeze   all    5934     0.295        -0.090     -0.188      0.030          0.889    -1064.008    1689.459
+ squeeze   dev    4347     0.300        -0.056     -0.193      0.095          0.930     -483.611    1077.251
+ squeeze   val    1587     0.279        -0.183     -0.285     -0.048          0.782     -580.397     632.898
+  relstr   all   13061     0.286        -0.104     -0.171     -0.042          0.867    -2723.786    3049.321
+  relstr   dev    9510     0.290        -0.085     -0.162      0.001          0.891    -1612.208    1787.115
+  relstr   val    3551     0.275        -0.157     -0.234     -0.064          0.806    -1111.579    1286.335
+donchian   all   18141     0.293        -0.097     -0.190     -0.004          0.877    -3526.307    4609.167
+donchian   dev   13544     0.297        -0.079     -0.193      0.025          0.900    -2129.115    2960.288
+donchian   val    4597     0.282        -0.152     -0.305      0.020          0.814    -1397.192    1664.933
+pullback   all   20400     0.302        -0.095     -0.199      0.007          0.876    -3889.391    5238.834
+pullback   dev   15116     0.306        -0.078     -0.207      0.046          0.897    -2367.859    3348.177
+pullback   val    5284     0.291        -0.144     -0.311      0.051          0.820    -1521.532    1914.707
+   accel   all   14030     0.285        -0.114     -0.204     -0.022          0.857    -3204.289    3818.234
+   accel   dev   10433     0.288        -0.102     -0.210      0.003          0.871    -2121.165    2481.606
+   accel   val    3597     0.278        -0.151     -0.315      0.068          0.816    -1083.124    1352.767
+strategy  signals  trades  symbols_traded  share_symbols_positive  exp_without_top5_contracts  exp_without_best_month months_positive  top5pct_trades_share_of_gross_profit  max_consecutive_losses  max_concurrent_trades  median_nominal_leverage
+ squeeze    10539    5934             161                   0.361                      -0.108                  -0.122            3/10                                 0.206                      38                     64                    0.887
+  relstr    37432   13061             160                   0.288                      -0.119                  -0.126            2/10                                 0.218                      34                     72                    0.699
+donchian    47753   18141             161                   0.255                      -0.108                  -0.138            2/10                                 0.213                      73                    107                    0.798
+pullback    98862   20400             161                   0.255                      -0.105                  -0.138            2/10                                 0.219                      91                    136                    0.756
+   accel    27468   14030             161                   0.230                      -0.128                  -0.147            2/10                                 0.216                      48                     87                    0.806
