@@ -1,0 +1,4 @@
+8e0a5520562dbfac4d65b04283c1123a2566120a166fd230a5a3815648b43e64  research_pmo_touch_v2/PREREG_PMO_4_20_10.md
+7d947e7aa5aa221feabc2a37202595d9480b2ca226c34f6b830b2c31ee97e702  research_pmo_touch_v2/pmo_events2.py
+c6e84b9071aa40dee0b1a9ca5680c5c880517bc79570ec1920ab3a86a6ac78db  research_pmo_touch_v2/pmo_lib.py
+frozen 2026-12-03 after user approval (failed_bounce r=0.1 sigma; decisions 1-4 yes). Any later change = dated addendum.
