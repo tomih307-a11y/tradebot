@@ -1,0 +1,33 @@
+name: pmo-phase2-4h
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-pmo4h.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pmo-phase2-4h
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore stored progress
+        run: |
+          rm -rf store && git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store 2>/dev/null || (mkdir store && cd store && git init -q && git checkout -q -b pmo-results && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          cd store && git config user.name bot && git config user.email bot@example.com
+      - name: Phase 2 event study (resumable, checkpointed)
+        run: |
+          set -o pipefail
+          pip install -q numpy pandas
+          mkdir -p store/phase2_4h
+          for i in 1 2 3 4; do
+            python3 hunter/research_pmo_touch_v2/pmo_phase2.py store/phase2_4h hunter/research_reversal/raw_data/universe.json --threads 4 --budget 70 --tf Hour4 2>&1 | tee -a p2_log.txt | tail -4
+            (cd store && git add -A && git commit -q -m "pmo phase2_4h checkpoint $i" || true; git push -q origin HEAD:pmo-results --force || true)
+            grep -q "ALL DONE" p2_log.txt && break
+          done
+          python3 hunter/research_pmo_touch_v2/pmo_phase2_stats.py store/phase2_4h store/phase2_4h/results 2>&1 | tee store/phase2_4h/results/stats_log.txt | tail -20
+          cd store && git add -A && git commit -q -m "pmo phase2_4h results" || true; git push -q origin HEAD:pmo-results --force

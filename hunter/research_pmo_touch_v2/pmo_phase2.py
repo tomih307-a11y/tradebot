@@ -37,20 +37,22 @@ def measure(h1t, h1o, h1h, h1l, tc, dr):
     else: out["mfe72"] = out["mae72"] = out["t1pct"] = np.nan
     return out
 
-def process(sym, outdir, loader):
+def process(sym, outdir, loader, tf="Day1"):
     f = f"{outdir}/events/{sym}.csv.gz"
     if os.path.exists(f): return "skip"
     d1, d4, h1, m15 = loader(sym)
     meta = dict(sym=sym, d1=len(d1), d4=len(d4), h1=len(h1), m15=len(m15))
     rows = []
-    if len(d1) >= 400 and len(h1) > 500 and len(d4) > 100:
-        atrp = atr14pct(d1); p1, s1 = L.pmo(d1.close.values); p4, s4 = L.pmo(d4.close.values)
+    # event series = Day1 (default) or Hour4; "ctx" series = the next higher timeframe (4H for Day1 study, 1D for Hour4 study)
+    E_, STEP_, C_, CSTEP_ = (d1, 86400, d4, 14400) if tf == "Day1" else (d4, 14400, d1, 86400)
+    if len(E_) >= 400 and len(h1) > 500 and len(C_) > 100:
+        atrp = atr14pct(E_); p1, s1 = L.pmo(E_.close.values); p4, s4 = L.pmo(C_.close.values)
         ev = L.detect_events(p1, A_, B_, K_); rng = np.random.default_rng(zlib.crc32(sym.encode()))
         h1t, h1o, h1h, h1l = h1.time.values, h1.open.values, h1.high.values, h1.low.values
         m15t, m15o = (m15.time.values, m15.open.values) if len(m15) else (np.array([]), np.array([]))
-        d1t = d1.time.values; mon = pd.to_datetime(d1t, unit="s").strftime("%Y-%m").values; t4c = d4.time.values + 14400
+        d1t = E_.time.values; mon = pd.to_datetime(d1t, unit="s").strftime("%Y-%m").values; t4c = C_.time.values + CSTEP_
         for e in ev:
-            i = e["i"]; tc = int(d1t[i] + 86400); dr = EXP[e["type"]]; ms = measure(h1t, h1o, h1h, h1l, tc, dr)
+            i = e["i"]; tc = int(d1t[i] + STEP_); dr = EXP[e["type"]]; ms = measure(h1t, h1o, h1h, h1l, tc, dr)
             if ms is None: continue
             row = dict(sym=sym, type=e["type"], dir=dr, tc=tc, atrp=float(atrp[i]), z=0.0)
             m = np.searchsorted(t4c, tc, side="right") - 1
@@ -64,7 +66,7 @@ def process(sym, outdir, loader):
             acc = {k: [] for k in ("r1", "r4", "r24", "r72", "mfe72", "mae72", "t1pct", "r15m")}
             if len(pool):
                 for jb in rng.choice(pool, N_BASE):
-                    tb = int(d1t[jb] + 86400); mb = measure(h1t, h1o, h1h, h1l, tb, dr)
+                    tb = int(d1t[jb] + STEP_); mb = measure(h1t, h1o, h1h, h1l, tb, dr)
                     if mb is None: continue
                     for k_ in ("r1", "r4", "r24", "r72", "mfe72", "mae72", "t1pct"): acc[k_].append(mb[k_])
                     if len(m15t):
@@ -74,20 +76,20 @@ def process(sym, outdir, loader):
     os.makedirs(f"{outdir}/events", exist_ok=True); pd.DataFrame(rows).to_csv(f, index=False); json.dump(meta | dict(events=len(rows)), open(f"{outdir}/events/{sym}.json", "w"))
     return f"{len(rows)} events"
 
-def api_loader(sym):
+def api_loader(sym):  # tf-independent: all four series are always fetched
     now = int(time.time()) // 86400 * 86400
     d1 = F.klines(sym, "Day1", now - 6 * 365 * 86400, now); d4 = F.klines(sym, "Hour4", now - 6 * 365 * 86400, now); h1 = F.klines(sym, "Min60", now - 6 * 365 * 86400, now); m15 = F.klines(sym, "Min15", now - 365 * 86400, now)
     return d1, d4, h1, m15
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("universe"); ap.add_argument("--threads", type=int, default=4); ap.add_argument("--limit", type=int); ap.add_argument("--synthetic"); ap.add_argument("--budget", type=float, default=300)
+    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("universe"); ap.add_argument("--threads", type=int, default=4); ap.add_argument("--limit", type=int); ap.add_argument("--synthetic"); ap.add_argument("--budget", type=float, default=300); ap.add_argument("--tf", default="Day1", choices=["Day1", "Hour4"])
     a = ap.parse_args(); U = json.load(open(a.universe))["primary"][:a.limit]; t0 = time.time()
     if a.synthetic:
         loader = lambda s: tuple(pd.read_csv(f"{a.synthetic}/{s}_{i}.csv") for i in ("Day1", "Hour4", "Min60", "Min15"))
     else: loader = api_loader
     def job(s):
         if time.time() - t0 > a.budget * 60: return
-        try: print(s, process(s, a.out, loader), f"{time.time()-t0:.0f}s", flush=True)
+        try: print(s, process(s, a.out, loader, a.tf), f"{time.time()-t0:.0f}s", flush=True)
         except Exception as ex: print(s, "ERROR", type(ex).__name__, ex, flush=True)
     with ThreadPoolExecutor(a.threads) as ex: list(ex.map(job, U))
     left = [s for s in U if not os.path.exists(f"{a.out}/events/{s}.csv.gz")]; print("left", len(left)); print("ALL DONE" if not left else "MORE")
