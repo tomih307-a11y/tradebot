@@ -1,0 +1,41 @@
+{
+ "cells": {
+  "Min15": {
+   "frozen": "T1_R2_N0",
+   "frozen_val_exp_R": 0.05650955813113484,
+   "frozen_val_n": 108,
+   "baseline": "T0_R0_N0",
+   "baseline_val_exp_R": -0.20626607570936895,
+   "n_cells_with_n100": 20,
+   "walk_forward": {
+    "months": 6,
+    "trades": 683,
+    "exp_R": -0.023350622657791188,
+    "ci": [
+     -0.2893264910207205,
+     0.25132972458073943
+    ],
+    "baseline_all_signals_exp_R": -0.10387191794655762
+   }
+  },
+  "Min5": {
+   "frozen": "T1_R0_N3",
+   "frozen_val_exp_R": -0.3520342171200572,
+   "frozen_val_n": 432,
+   "baseline": "T0_R0_N0",
+   "baseline_val_exp_R": -0.4116808608082802,
+   "n_cells_with_n100": 24,
+   "walk_forward": {
+    "months": 6,
+    "trades": 2362,
+    "exp_R": -0.2850607007744426,
+    "ci": [
+     -0.4043120246832329,
+     -0.1648669521833623
+    ],
+    "baseline_all_signals_exp_R": -0.3343424176585295
+   }
+  }
+ },
+ "freeze_utc": "2026-12-03 03:39:09"
+}

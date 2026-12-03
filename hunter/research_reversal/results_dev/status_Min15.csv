@@ -1,0 +1,7 @@
+status,n
+excluded_near_liquidation,164
+invalid_entry_beyond_target1,87
+invalid_no_pivot,34
+invalid_risk_too_large,179
+invalid_risk_too_small,42
+ok,1521
