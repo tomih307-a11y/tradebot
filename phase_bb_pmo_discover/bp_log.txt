@@ -1,0 +1,45 @@
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+   split test  dir    n1   n2    est     lo     hi      p  weeks   holm   gate
+0    dev   P1    1  3122    0  0.050 -0.083  0.216  0.524     31  1.000   True
+1    dev   P2    1   238    0  0.024 -0.262  0.245  0.863     28  1.000   True
+2    dev   P3    1  3122  857  0.067 -0.057  0.192  0.254     31  1.000   True
+3    dev   P4    1   238  185  0.096 -0.226  0.371  0.557     28  1.000   True
+4    dev   P1   -1  2843    0  0.088 -0.102  0.331  0.447     31  1.000   True
+5    dev   P2   -1   187    0 -0.139 -0.352  0.073  0.198     23  1.000   True
+6    dev   P3   -1  2843  921  0.325  0.096  0.550  0.002     31  0.016   True
+7    dev   P4   -1   187  108  0.097 -0.163  0.420  0.426     23  1.000   True
+8    val   P1    1  1135    0 -0.091 -0.229  0.053  0.211     11  1.000   True
+9    val   P2    1    96    0  0.725 -0.410  1.265  0.551     10  1.000  False
+10   val   P3    1  1135  334 -0.198 -0.459  0.028  0.095     11  0.665   True
+11   val   P4    1    96   90  1.208 -0.205  1.907  0.208     10  1.000  False
+12   val   P1   -1  1064    0 -0.071 -0.158  0.017  0.115     11  0.690   True
+13   val   P2   -1    47    0 -0.130 -0.207 -0.006  0.042      9  0.336  False
+14   val   P3   -1  1064  365 -0.025 -0.204  0.162  0.810     11  1.000   True
+15   val   P4   -1    47   36  0.019 -0.204  0.357  0.794      9  1.000  False
