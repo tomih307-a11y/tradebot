@@ -1,0 +1,37 @@
+name: pmo-zero-response
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-pmo-zero-response.txt"]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: pmo-zero-response
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-tests (synthetic only)
+        run: |
+          pip install -q numpy pandas scikit-learn
+          cd hunter/momentum_comparison && python3 momentum_discovery.py selftest && python3 momentum_origin.py selftest && python3 bb_pmo.py selftest && python3 early_dir.py selftest && python3 pmo_zero_response.py selftest
+      - name: Reuse stored MEXC data (Dev/Val artifact only; sealed window is not downloaded)
+        uses: actions/download-artifact@v4
+        with:
+          name: mexc-15m-data
+          path: data
+          run-id: 47212073870
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run (Dev/Val only)
+        run: |
+          set -o pipefail
+          cd hunter/momentum_comparison && python3 pmo_zero_response.py run ../../data ../../out_pz 2>&1 | tee ../../pz_log.txt | tail -40
+      - name: Store results
+        run: |
+          git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store
+          mkdir -p store/phase_pmo_zero && cp out_pz/* store/phase_pmo_zero/ && cp pz_log.txt store/phase_pmo_zero/
+          cd store && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -q -m "pmo-zero-response results" && git push -q origin HEAD:pmo-results
