@@ -1,0 +1,38 @@
+name: down-validation
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-down-validation.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: down-validation
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-tests (synthetic only)
+        run: |
+          pip install -q numpy pandas scikit-learn
+          cd hunter/momentum_comparison && python3 momentum_discovery.py selftest && python3 momentum_origin.py selftest && python3 down_validation.py selftest
+      - name: Fetch NEW MEXC data (warm-up from 2026-09-03, until 2026-12-01; public endpoints, no keys)
+        run: |
+          set -o pipefail
+          cd hunter/momentum_comparison && python3 down_validation.py fetch ../../data_new 2>&1 | tail -5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mexc-15m-data-new
+          path: data_new
+          retention-days: 14
+      - name: Independent validation (DOWN only; rules frozen in PREREG_DOWN_VALIDATION.md)
+        run: |
+          set -o pipefail
+          cd hunter/momentum_comparison && python3 down_validation.py run ../../data_new ../../out_down 2>&1 | tee ../../down_log.txt | tail -40
+      - name: Store results (no raw candles)
+        run: |
+          git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store
+          mkdir -p store/phase_down_val && cp out_down/* store/phase_down_val/ && cp down_log.txt data_new/fetch_log.json store/phase_down_val/
+          cd store && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -q -m "down validation results" && git push -q origin HEAD:pmo-results
