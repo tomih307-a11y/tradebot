@@ -1,0 +1,3 @@
+dir,candidates,episodes_symbol_24h,cand_per_episode_mean,cand_per_episode_max,share_cand_in_multi_candidate_episodes,launches,launch_episodes_symbol_24h,launches_per_launch_episode,episodes_with_launch,launch_days,launch_days_top10_share,distinct_4h_bins_with_launch,launch_share_in_4h_bins_with_ge10_launches,symbols,weeks
+1,60082,10551,5.694436546298929,50,0.9706734130022303,8119,5110,1.5888454011741684,4193,282,0.1533440078827442,1522,0.4303485650942234,162,41
+-1,64764,8583,7.545613421880462,60,0.983617441788648,5625,3902,1.4415684264479753,3050,277,0.24,1108,0.5591111111111111,162,41
