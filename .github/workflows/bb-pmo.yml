@@ -1,0 +1,40 @@
+name: bb-pmo
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-bb-pmo.txt"]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bb-pmo
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-tests (synthetic only)
+        run: |
+          pip install -q numpy pandas scikit-learn
+          cd hunter/momentum_comparison && python3 momentum_discovery.py selftest && python3 momentum_origin.py selftest && python3 bb_pmo.py selftest
+      - name: Reuse stored MEXC data (old artifact for discover, new artifact for new)
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ hashFiles('.github/run-bb-pmo.txt') != '' && (contains(github.event.head_commit.message, 'MODE=new') && 'mexc-15m-data-new' || 'mexc-15m-data') }}
+          path: data
+          run-id: ${{ contains(github.event.head_commit.message, 'MODE=new') && '47342596931' || '47212073870' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run
+        run: |
+          set -o pipefail
+          MODE=discover; if echo "${{ github.event.head_commit.message }}" | grep -q 'MODE=new'; then MODE=new; fi
+          cd hunter/momentum_comparison && python3 bb_pmo.py run ../../data ../../out_bp $MODE 2>&1 | tee ../../bp_log.txt | tail -30
+          echo $MODE > ../../out_bp/mode.txt
+      - name: Store results
+        run: |
+          MODE=$(cat out_bp/mode.txt)
+          git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store
+          mkdir -p store/phase_bb_pmo_$MODE && cp out_bp/* store/phase_bb_pmo_$MODE/ && cp bp_log.txt store/phase_bb_pmo_$MODE/
+          cd store && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -q -m "bb-pmo $MODE results" && git push -q origin HEAD:pmo-results
