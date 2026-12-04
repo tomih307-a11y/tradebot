@@ -1,0 +1,1252 @@
+{
+ "log": {
+  "1000BONK_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "AAVE_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "1000RATS_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ACE_USDT": {
+   "bars": 8544,
+   "funding_rows": 556,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ADA_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "AERO_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "AGT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "AKE_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ALUMINUM_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ALGO_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "APE_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ANTHROPIC_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "APT_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ARB_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "AR_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ARIA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ATOM_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "AVAX_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ASTER_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BARD_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BCH_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BEAT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BERA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BILL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BLESS_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BNB_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BLUR_USDT": {
+   "bars": 8544,
+   "funding_rows": 478,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BR_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BTC_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BTW_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "BULLA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "CAP_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "CHIP_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "CLAUDIA_USDT": {
+   "bars": 4775,
+   "funding_rows": 299,
+   "first": 1791785700,
+   "last": 1796082300
+  },
+  "COPPER_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "CRO_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "CRV_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "DCTY_USDT": {
+   "bars": 1130,
+   "funding_rows": 71,
+   "first": 1795066200,
+   "last": 1796082300
+  },
+  "CSOPSKHYNIX2L_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "DOGE_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "DOT_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "EDGE_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "EIGEN_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ELSA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ENA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ETC_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ETHFI_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ETH_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "EUL_USDT": {
+   "bars": 8544,
+   "funding_rows": 433,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "EVAA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "EWY_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "FARTCOIN_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "FET_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "FF_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "FIGHT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "FILECOIN_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "FLOKI_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "GRAM_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "GRASS_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "HANA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "HBAR_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "HYPE_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "H_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ICNT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ICP_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "IDOL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ID_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "INJ_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "INIT_USDT": {
+   "bars": 8544,
+   "funding_rows": 726,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "INTW_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "IRYS_USDT": {
+   "bars": 8544,
+   "funding_rows": 599,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "JASMY_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "JCT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "JST_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "JTO_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "JUP_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "KAS_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "KORU_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "LDO_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "LAB_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "LEAD_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "LINK_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "LISTA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "LIT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "LTC_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "LUNC_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "MARSCOIN_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "MEME_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "MMT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "MONAD_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "MSTU_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "MYX_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "MUBARAK_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "NAS100_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "NEAR_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "NIGHT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "NIL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "NVDL_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "NGAS_USDT": {
+   "bars": 8544,
+   "funding_rows": 1681,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "OGN_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ONDO_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ONE_USDT": {
+   "bars": 8544,
+   "funding_rows": 566,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "OPENAI_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "OP_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ORDI_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "O_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PAXG_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PENDLE_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PENGU_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PEPE_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PIEVERSE_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PI_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PNUT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "POL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PONS_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PORTAL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PUMPFUN_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "QNT_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "PYTH_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "QTUM_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "Q_USDT": {
+   "bars": 8544,
+   "funding_rows": 484,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "RAM_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "RARE_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "RAY_USDT": {
+   "bars": 8544,
+   "funding_rows": 306,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "RENDER_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "RIVER_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "RUNE_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SAHARA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SEI_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SENT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SHIB_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SILVER_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SI_USDT": {
+   "bars": 6284,
+   "funding_rows": 393,
+   "first": 1790427600,
+   "last": 1796082300
+  },
+  "SKDD_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SNXX_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SOL_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SPACE_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SPX500_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SPX_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SQQQ_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "STRK_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "STX_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SUI_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "SYRUP_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "S_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "TAO_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "TIA_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "TQQQ_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "TRB_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "TRUMPOFFICIAL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "TRX_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "UAI_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "UNI_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "UKOIL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "UNITREE_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "USDC_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "UVXY_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "USOIL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "USELESS_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "VANA_USDT": {
+   "bars": 8544,
+   "funding_rows": 427,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "VELVET_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "VIRTUAL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "VVV_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "WIF_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "WLD_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "WLFI_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "XAUT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "XAU_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "XLM_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "XLV_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "XPD_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "XPL_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "XPT_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "XTZ_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "XRP_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ZEC_USDT": {
+   "bars": 8544,
+   "funding_rows": 211,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ZKSYNC_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  },
+  "ZRO_USDT": {
+   "bars": 8544,
+   "funding_rows": 421,
+   "first": 1788393600,
+   "last": 1796082300
+  }
+ },
+ "taker": {
+  "1000BONK_USDT": 0,
+  "1000RATS_USDT": 0.0004,
+  "AAVE_USDT": 0.0004,
+  "ACE_USDT": 0,
+  "ADA_USDT": 0,
+  "AERO_USDT": 0.0004,
+  "AGT_USDT": 0,
+  "AKE_USDT": 0,
+  "ALGO_USDT": 0.0004,
+  "ALUMINUM_USDT": 0.0004,
+  "ANTHROPIC_USDT": 0,
+  "APE_USDT": 0.0004,
+  "APT_USDT": 0,
+  "ARB_USDT": 0,
+  "ARIA_USDT": 0.0004,
+  "AR_USDT": 0.0004,
+  "ASTER_USDT": 0,
+  "ATOM_USDT": 0.0004,
+  "AVAX_USDT": 0,
+  "BARD_USDT": 0.0004,
+  "BCH_USDT": 0.0004,
+  "BEAT_USDT": 0,
+  "BERA_USDT": 0.0004,
+  "BILL_USDT": 0,
+  "BLESS_USDT": 0.0004,
+  "BLUR_USDT": 0.0004,
+  "BNB_USDT": 0,
+  "BR_USDT": 0,
+  "BTC_USDT": 0.0001,
+  "BTW_USDT": 0.0004,
+  "BULLA_USDT": 0.0004,
+  "CAP_USDT": 0.0004,
+  "CHIP_USDT": 0.0004,
+  "CLAUDIA_USDT": 0.0004,
+  "COPPER_USDT": 0.0004,
+  "CRO_USDT": 0.0004,
+  "CRV_USDT": 0,
+  "CSOPSKHYNIX2L_USDT": 0.0002,
+  "DCTY_USDT": 0.0004,
+  "DOGE_USDT": 0,
+  "DOT_USDT": 0.0004,
+  "EDGE_USDT": 0.0004,
+  "EIGEN_USDT": 0.0004,
+  "ELSA_USDT": 0.0004,
+  "ENA_USDT": 0.0004,
+  "ETC_USDT": 0.0004,
+  "ETHFI_USDT": 0,
+  "ETH_USDT": 0.0002,
+  "EUL_USDT": 0.0004,
+  "EVAA_USDT": 0,
+  "EWY_USDT": 0.0002,
+  "FARTCOIN_USDT": 0,
+  "FET_USDT": 0,
+  "FF_USDT": 0.0004,
+  "FIGHT_USDT": 0.0004,
+  "FILECOIN_USDT": 0,
+  "FLOKI_USDT": 0,
+  "GRAM_USDT": 0.0004,
+  "GRASS_USDT": 0.0004,
+  "HANA_USDT": 0.0004,
+  "HBAR_USDT": 0,
+  "HYPE_USDT": 0.0001,
+  "H_USDT": 0.0002,
+  "ICNT_USDT": 0.0004,
+  "ICP_USDT": 0,
+  "IDOL_USDT": 0.0004,
+  "ID_USDT": 0.0004,
+  "INIT_USDT": 0.0004,
+  "INJ_USDT": 0.0004,
+  "INTW_USDT": 0.0002,
+  "IRYS_USDT": 0,
+  "JASMY_USDT": 0,
+  "JCT_USDT": 0.0004,
+  "JST_USDT": 0.0004,
+  "JTO_USDT": 0,
+  "JUP_USDT": 0.0004,
+  "KAS_USDT": 0,
+  "KORU_USDT": 0.0002,
+  "LAB_USDT": 0,
+  "LDO_USDT": 0,
+  "LEAD_USDT": 0.0004,
+  "LINK_USDT": 0.0004,
+  "LISTA_USDT": 0.0004,
+  "LIT_USDT": 0.0004,
+  "LTC_USDT": 0,
+  "LUNC_USDT": 0.0004,
+  "MARSCOIN_USDT": 0.0004,
+  "MEME_USDT": 0.0004,
+  "MMT_USDT": 0.0004,
+  "MONAD_USDT": 0.0004,
+  "MSTU_USDT": 0.0002,
+  "MUBARAK_USDT": 0.0004,
+  "MYX_USDT": 0,
+  "NAS100_USDT": 0.0001,
+  "NEAR_USDT": 0,
+  "NGAS_USDT": 0.0004,
+  "NIGHT_USDT": 0.0004,
+  "NIL_USDT": 0,
+  "NVDL_USDT": 0.0002,
+  "OGN_USDT": 0.0004,
+  "ONDO_USDT": 0,
+  "ONE_USDT": 0,
+  "OPENAI_USDT": 0.0002,
+  "OP_USDT": 0.0004,
+  "ORDI_USDT": 0,
+  "O_USDT": 0.0004,
+  "PAXG_USDT": 0.0004,
+  "PENDLE_USDT": 0.0004,
+  "PENGU_USDT": 0,
+  "PEPE_USDT": 0.0004,
+  "PIEVERSE_USDT": 0.0004,
+  "PI_USDT": 0.0004,
+  "PNUT_USDT": 0.0004,
+  "POL_USDT": 0,
+  "PONS_USDT": 0,
+  "PORTAL_USDT": 0.0004,
+  "PUMPFUN_USDT": 0.0004,
+  "PYTH_USDT": 0.0004,
+  "QNT_USDT": 0.0004,
+  "QTUM_USDT": 0.0004,
+  "Q_USDT": 0.0004,
+  "RAM_USDT": 0.0002,
+  "RARE_USDT": 0.0004,
+  "RAY_USDT": 0.0004,
+  "RENDER_USDT": 0,
+  "RIVER_USDT": 0,
+  "RUNE_USDT": 0.0004,
+  "SAHARA_USDT": 0.0004,
+  "SEI_USDT": 0,
+  "SENT_USDT": 0.0004,
+  "SHIB_USDT": 0,
+  "SILVER_USDT": 0,
+  "SI_USDT": 0.0004,
+  "SKDD_USDT": 0.0002,
+  "SNXX_USDT": 0.0002,
+  "SOL_USDT": 0,
+  "SPACE_USDT": 0.0004,
+  "SPX500_USDT": 0.0004,
+  "SPX_USDT": 0,
+  "SQQQ_USDT": 0.0002,
+  "STRK_USDT": 0,
+  "STX_USDT": 0.0004,
+  "SUI_USDT": 0,
+  "SYRUP_USDT": 0.0004,
+  "S_USDT": 0.0004,
+  "TAO_USDT": 0.0004,
+  "TIA_USDT": 0.0004,
+  "TQQQ_USDT": 0.0002,
+  "TRB_USDT": 0.0004,
+  "TRUMPOFFICIAL_USDT": 0,
+  "TRX_USDT": 0.0004,
+  "UAI_USDT": 0,
+  "UKOIL_USDT": 0.0002,
+  "UNITREE_USDT": 0.0004,
+  "UNI_USDT": 0,
+  "USDC_USDT": 0.0004,
+  "USELESS_USDT": 0.0002,
+  "USOIL_USDT": 0.0002,
+  "UVXY_USDT": 0.0002,
+  "VANA_USDT": 0.0004,
+  "VELVET_USDT": 0.0004,
+  "VIRTUAL_USDT": 0.0004,
+  "VVV_USDT": 0.0004,
+  "WIF_USDT": 0.0004,
+  "WLD_USDT": 0,
+  "WLFI_USDT": 0,
+  "XAUT_USDT": 0.0002,
+  "XAU_USDT": 0.0002,
+  "XLM_USDT": 0,
+  "XLV_USDT": 0.0002,
+  "XPD_USDT": 0.0004,
+  "XPL_USDT": 0,
+  "XPT_USDT": 0,
+  "XRP_USDT": 0.0002,
+  "XTZ_USDT": 0.0004,
+  "ZEC_USDT": 0.0002,
+  "ZKSYNC_USDT": 0.0004,
+  "ZRO_USDT": 0.0004
+ }
+}

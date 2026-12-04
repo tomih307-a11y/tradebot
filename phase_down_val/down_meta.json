@@ -1,0 +1,18 @@
+{
+ "episodes_before_dropna": 1673,
+ "episodes": 1671,
+ "dropped_missing_feature": 2,
+ "launches": 166,
+ "weeks": 10,
+ "symbols": 177,
+ "base_rate": 0.09934171154997008,
+ "first_j": 1790128800,
+ "last_j": 1795883400,
+ "sufficient": true,
+ "pass": {
+  "A": true,
+  "B": false,
+  "C": false
+ },
+ "hypothesis_passes": true
+}
