@@ -1,0 +1,37 @@
+name: momentum-origin
+on:
+  push:
+    branches: [claude/pmo-zero-crossing-strategy-tzs5l3]
+    paths: [".github/run-momentum-origin.txt"]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: momentum-origin
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-tests (synthetic only)
+        run: |
+          pip install -q numpy pandas scikit-learn
+          cd hunter/momentum_comparison && python3 momentum_discovery.py selftest && python3 momentum_origin.py selftest
+      - name: Reuse the already-fetched MEXC 15m data (no new download)
+        uses: actions/download-artifact@v4
+        with:
+          name: mexc-15m-data
+          path: data15
+          run-id: 47212073870
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Origin-anchored analysis (Dev and Val outputs are written separately; rules frozen in PREREG_ORIGIN_DISCOVERY.md)
+        run: |
+          set -o pipefail
+          cd hunter/momentum_comparison && python3 momentum_origin.py run ../../data15 ../../out_origin 2>&1 | tee ../../origin_log.txt | tail -20
+      - name: Store results (no raw candles)
+        run: |
+          git clone -q --depth 1 --branch pmo-results "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store
+          mkdir -p store/phase_origin && cp out_origin/* store/phase_origin/ && cp origin_log.txt store/phase_origin/
+          cd store && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -q -m "origin discovery results" && git push -q origin HEAD:pmo-results
