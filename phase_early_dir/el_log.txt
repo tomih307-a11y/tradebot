@@ -1,0 +1,67 @@
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/early_dir.py:37: RuntimeWarning: invalid value encountered in divide
+  pctb = np.where(kk >= 0, ((hc - (sm - 2 * sd)) / (4 * sd))[np.where(kk >= 0, kk, 0)], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/early_dir.py:37: RuntimeWarning: invalid value encountered in divide
+  pctb = np.where(kk >= 0, ((hc - (sm - 2 * sd)) / (4 * sd))[np.where(kk >= 0, kk, 0)], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/early_dir.py:37: RuntimeWarning: invalid value encountered in divide
+  pctb = np.where(kk >= 0, ((hc - (sm - 2 * sd)) / (4 * sd))[np.where(kk >= 0, kk, 0)], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/early_dir.py:37: RuntimeWarning: invalid value encountered in divide
+  pctb = np.where(kk >= 0, ((hc - (sm - 2 * sd)) / (4 * sd))[np.where(kk >= 0, kk, 0)], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/early_dir.py:37: RuntimeWarning: invalid value encountered in divide
+  pctb = np.where(kk >= 0, ((hc - (sm - 2 * sd)) / (4 * sd))[np.where(kk >= 0, kk, 0)], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/early_dir.py:37: RuntimeWarning: invalid value encountered in divide
+  pctb = np.where(kk >= 0, ((hc - (sm - 2 * sd)) / (4 * sd))[np.where(kk >= 0, kk, 0)], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: divide by zero encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/momentum_comparison.py:63: RuntimeWarning: invalid value encountered in divide
+  F = dict(t=t, o=o, h=h, l=l, c=c, v=v); F["a15"] = atr_of(h, l, c); F["vr"] = v / rmean(v, 96, 1)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/early_dir.py:37: RuntimeWarning: invalid value encountered in divide
+  pctb = np.where(kk >= 0, ((hc - (sm - 2 * sd)) / (4 * sd))[np.where(kk >= 0, kk, 0)], np.nan)
+/home/runner/work/tradebot/tradebot/hunter/momentum_comparison/early_dir.py:116: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  key = ["tf", "group", "dir"]; dv = P[P.split == "dev"].set_index(key); vl = P[P.split == "val"].set_index(key); V = dv.join(vl, lsuffix="_dev", rsuffix="_val")
+{
+ "replicated": [],
+ "n_primary": 18
+}
+ tf      group   dir  auc_dev  holm_dev  auc_val  lo_val  hi_val  holm_val  replicated
+15m A_ma_order  LONG    0.504     1.000    0.542   0.491   0.574     0.900       False
+15m A_ma_order SHORT    0.482     1.000    0.475   0.395   0.556     1.000       False
+15m  B_di_diff  LONG    0.551     0.054    0.577   0.519   0.613     0.208       False
+15m  B_di_diff SHORT    0.499     1.000    0.457   0.402   0.512     1.000       False
+15m    C_combo  LONG    0.557     0.068    0.560   0.506   0.603     0.396       False
+15m    C_combo SHORT    0.478     1.000    0.485   0.384   0.586     1.000       False
+ 1h A_ma_order  LONG    0.471     0.880    0.491   0.432   0.548     1.000       False
+ 1h A_ma_order SHORT    0.524     1.000    0.598   0.532   0.680     0.018       False
+ 1h  B_di_diff  LONG    0.503     1.000    0.578   0.517   0.614     0.228       False
+ 1h  B_di_diff SHORT    0.573     0.871    0.542   0.472   0.609     1.000       False
+ 1h    C_combo  LONG    0.548     0.128    0.583   0.524   0.623     0.126       False
+ 1h    C_combo SHORT    0.425     0.322    0.499   0.434   0.567     1.000       False
+ 4h A_ma_order  LONG    0.512     1.000    0.476   0.425   0.545     1.000       False
+ 4h A_ma_order SHORT    0.562     0.900    0.617   0.582   0.656     0.018       False
+ 4h  B_di_diff  LONG    0.538     0.984    0.511   0.453   0.589     1.000       False
+ 4h  B_di_diff SHORT    0.571     0.871    0.609   0.551   0.669     0.018       False
+ 4h    C_combo  LONG    0.544     0.255    0.522   0.474   0.581     1.000       False
+ 4h    C_combo SHORT    0.429     0.880    0.374   0.326   0.422     0.018       False
