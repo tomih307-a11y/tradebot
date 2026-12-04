@@ -1,0 +1,19 @@
+symbols 162
+built 0 1000BONK_USDT
+built 20 BCH_USDT
+built 40 ENA_USDT
+built 60 ICP_USDT
+built 80 MEME_USDT
+built 100 PEPE_USDT
+built 120 SILVER_USDT
+built 140 USDC_USDT
+built 160 ZKSYNC_USDT
+L4 signals 332683
+L12 signals 173497
+L35 signals 97839
+analysed L4 dev
+analysed L4 val
+analysed L12 dev
+analysed L12 val
+analysed L35 dev
+analysed L35 val
