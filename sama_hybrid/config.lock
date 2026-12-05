@@ -1,0 +1,4 @@
+sha256 67f49a98c9a9c085d773d09b6937ea4c09251460a72999a3f9ed7abbdb92c080
+file config.py
+method json.dumps(CONFIG, sort_keys=True, separators=(',',':'), ensure_ascii=False) -> utf-8 -> sha256
+version 1.0-spec
